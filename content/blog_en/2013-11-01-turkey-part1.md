@@ -35,8 +35,8 @@ about 6-7 hours, and arrived in Tbilisi bus station near 3pm. Of course, the fir
 had lived in Tbilisi earlier during four years, so I knew the city rather well, and it didn't take me too long to get to the center. After several iterations I finally changed currency to GEL (about $30), bought MAGTI phone card with 3G enabled and got fed in a local pub near the Tbilisi State University.
 
 {{< gallery hover-effect="none" caption-effect="appear" >}}
-{{< figure link="/images/2014-turkey-travel/pic1.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic2.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic1.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic2.jpg" >}}
 {{< /gallery >}}
 
 > The card with 3G enabled cost 20 GEL, it had 9 GEL on account and 500 MB of free 3G internet. Compared to Moscow, the pub was also rather cheap. The average price for Adjarian khachapuri was about 5-8 GEL depending on the size, khinkali was about 0.5-0.75 GEL apiece (usually about 10 is more than enough). The most expensive Georgian wine in that pub was 35 GEL for 750 ml, which is again pretty cheap for a pub.
@@ -46,7 +46,7 @@ visited, I'd definitely choose Tbilisi. Though, unfortunately, I never knew Geor
 
 After we got fed near the TSU, we took several long walks in old suburbs near the city center, visited Mtatsminda Park with its ferris wheel and funicular.
 
-![pic3](/images/2014-turkey-travel/pic3.jpg)
+![pic3](/tilde/images/2014-turkey-travel/pic3.jpg)
 
 > Funicular ticket was about 2 GEL, but in addition you had to buy a card for 2 GEL, in order to to use it for all attractions in the park. The Ferris wheel ticket was also 2 GEL.
 
@@ -60,48 +60,48 @@ As we were already quite tired, and the trip was going to last all night long, w
 
 At 6:45am the train arrived in Makhinjauri Railway Station (10km from Batumi). I was waiting for this moment quite a long, as I haven't visited the sea for about 4 years, and I turned the Dylan's "Knockin' on Heaven's Doors", it was a quite dramatic and sentimental moment in my life. Nonetheless, we needed to get somehow to Batumi after all, so I didn't really have time to fully enjoy that moment.
 
-![pic4](/images/2014-turkey-travel/pic4.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic4.jpg)
 
 There were, of course, several ways to get to Batumi: one could take a taxi or а public transport (bus, microbus). As enthusiastic "mavericks", we hitchhiked. The Batumi city near Miracles Park reminded the sceneries of elegantly cozy Italian towns at the coast of Mediterranean Sea. Early in the morning restaurants and cafes were closed, however, we managed to find a Turkish fast-food and eat a pork burger with Borjomi.
 
 {{< gallery hover-effect="none" caption-effect="appear" >}}
-{{< figure link="/images/2014-turkey-travel/pic5.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic6.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic7.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic8.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic5.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic6.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic7.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic8.jpg" >}}
 {{< /gallery >}}
 
 Trip to the south lay along the sea coast with nice rows of palm trees and orange bicycle track near the beach.
 
-![pic4](/images/2014-turkey-travel/pic9.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic9.jpg)
 
 Unfortunately, because of the lack of Georgian money, we didn't manage to rent bicycles (0.5 GEL for 15 minutes). But it would be a rather comfortable option of moving along the sea coast. After about an hour of walk we eventually got to southern part of Batumi, where the highway to Turkey was. Georgian guy, who was going to Akhaltsikhe agreed to hitchhike us to Sarpi, though his route was quite different. Sarpi is a small town separated by the border of Georgia and Turkey, where it is said to be a place of the most clean sea water of the whole Georgian Black Sea coast. And indeed it is! Though it was October, we swam a little bit in the sea right near the border, and then left Sarpi for a completely mysterious trip to Turkey.
 
 {{< gallery hover-effect="none" caption-effect="appear" >}}
-{{< figure link="/images/2014-turkey-travel/pic10.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic11.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic12.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic10.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic11.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic12.jpg" >}}
 {{< /gallery >}}
 
 > I strongly suggest buying Turkish currency before crossing the border, as I haven't met literally ANY currency exchange spots in Turkey during my trip. The Turkish visa (for those who're required) is 15 USD, or 10 EUR. The algorithm of getting visa is quite involved: you must first cross the border passing freely the passport control, buy the visa from a weird guy, who doesn't even look at you while giving a vise, after that you should go back to passport control to get a stamp and back again to ultimately pass the border. The whole process takes about 10 minutes, so it's not very irritating.
 
-![pic4](/images/2014-turkey-travel/pic13.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic13.jpg)
 
 As far as I understood by that moment, in Turkey they simply fuck the bureaucracy. It didn't take us too long to catch a guy heading to Rize, who gave us a hitchhike. During the whole trip he was telling us about his Kurdish identity, demonstrating Kurdish music etc. But we found another rather interesting and urgent activity – we simply slept.
 
-![pic4](/images/2014-turkey-travel/pic14.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic14.jpg)
 
 After about 2-3 hours of drive (and my hand injury right on the road) we switched a car from Rize, and were taken by a Turkish family, who gave us a ride all the way up to Trabzon city center. The elders in the family didn't talk English much, but the guy of about 5yo was asking all the questions and translating our answers to Turkish. Children were playfully asking "how are you?", "where are you from?" and "what is your name?" -like questions, elders, however, were just laughing and commenting our responses in Turkish.
 
-![pic4](/images/2014-turkey-travel/pic16.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic16.jpg)
 
 The first impression of Trabzon was just magnificent; I couldn't believe the city was in one of the poorest regions of Turkey. The variety of tourists, different stores, fast-foods, hotels and miscellaneous cafes and restaurants were indeed very impressive. We found a Turkish bath right near the Trabzon central square.
 
 > After a long hitchhiking trip bath is something you would really need. The price for a single bath is 18 TRY (about $9); extra services like traditional massage may cost extra 5 to 10 TRY. Turkish phone card with 3G cost about 20-40 TRY depending on provider (Vodafone or Turkcell).
 
 {{< gallery hover-effect="none" caption-effect="appear" >}}
-{{< figure link="/images/2014-turkey-travel/pic17.jpg" >}}
-{{< figure link="/images/2014-turkey-travel/pic18.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic17.jpg" >}}
+{{< figure link="/tilde/images/2014-turkey-travel/pic18.jpg" >}}
 {{< /gallery >}}
 
 As we were hungry, we quickly found a fast-food with Wi-Fi and chargers. The Georgian cook-guy who spoke Russian told us about Trabzon and other Turkish cities in general. He told us, that a lot of Georgian young men and women who knew Turkish at least a little bit moved to Turkey for a permanent residence, as life in Turkey was a lot more profitable and cheap, compared to their salary, than in Georgia. He also told us about Erzurum and Kars, and added that we should buy Turkish tasbih in Erzurum, where it's was made "by the reference of ancient arcane traditions".
@@ -114,6 +114,6 @@ He stopped by the place where the highway to Erzurum was starting near Rize and 
 
 We were soon picked up by another guy who drove us to the motel and showed the bus station, where the buses from Rize to Erzurum are moving out. The sleep was conquering our minds in spite of the loud music in the car, so in motel we didn't really haggle the price and gave $30 for a double room, later we grasped that it was far overpriced.
 
-![pic4](/images/2014-turkey-travel/pic19.jpg)
+![pic4](/tilde/images/2014-turkey-travel/pic19.jpg)
 
 {{< load-photoswipe >}}

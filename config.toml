@@ -3,8 +3,9 @@ enableEmoji = true
 footnotereturnlinkcontents = "↩"
 ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
 languageCode = "en-us"
-theme = "neoclassic"
 title = "~/"
+
+staticDir = "static"
 
 pluralizeListTitles = false
 

@@ -14,7 +14,7 @@ This library contains the full package of Wolfram Mathematica commands to work w
 
 > Russian manual can be found [here](/files/2013-genrel/GenRel_manual.pdf).
 
-<img src="/images/2013-genrel/pic1.jpeg" width="50%"/>
+<img src="/tilde/images/2013-genrel/pic1.jpeg" width="50%"/>
 
 First one needs to import this library by using:
 
