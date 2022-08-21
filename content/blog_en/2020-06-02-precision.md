@@ -130,7 +130,7 @@ $$
 This might sound counterintuitive, right? $$1/3$$ is a simple number. Why do we need infinite series? Well... because of the basis. Think of Fourier series; the functions in Fourier series are smooth, so representing even simple but pointy things like a step function (like the one shown below) will require infinitely many sine waves. Simply because you can't just add a few smooth functions and get something sharp. You'll have to add infinitely many. For the same reason you can't add a bunch $$1/10$$-s, $$1/100$$-s, $$1/1000$$-s etc and get something that's equal to $$1/3$$, you'll have to have infinitely many.
 
 <figure>
-<img src="/tilde/images/2020-precision/fourier.gif" alt="fourier">
+<img src="/images/2020-precision/fourier.gif" alt="fourier">
 <imgsrc><a href="https://sites.google.com/a/georgiasouthern.edu/julia-inozemtseva/teaching-math-animations-and-pics">Source</a></imgsrc>
 </figure>
 
@@ -213,6 +213,6 @@ So... if something doesn't make sense -- dig deeper.
 PS. Oh and... I couldn't resist to make this neat animation on what you've just read. Basically a tl;dr version of this text. Feel free to share.
 
 <figure class='gifplayer'>
-<img loading='lazy' class='gifa11y-paused' src="/tilde/images/2020-precision/anim.gif" alt="anim.gif">
+<img loading='lazy' class='gifa11y-paused' src="/images/2020-precision/anim.gif" alt="anim.gif">
 <imgsrc>Made with the <a href="https://github.com/3b1b/manim"><code class="highlighter-rouge">manim</code></a> animation library.</imgsrc>
 </figure>

@@ -8,6 +8,7 @@ title = "~/"
 staticDir = "static"
 
 pluralizeListTitles = false
+canonifyURLs = true
 
 [markup.goldmark.renderer]
   unsafe = true
