@@ -12,9 +12,14 @@
 
   <title>
     {{ if .Page.IsPage }}
-    {{ lower .Site.Title }}{{ .Page.Params.blog }} {{ .Page.Date.Format "2006-01-02" }}
+      {{ if .Page.Date }}
+        {{ $flat_title := replace (replace (index (split (lower (.Page.Title)) " [or] ") 0) " " "-") "\"" "`" }}
+        {{ lower .Site.Title }}{{ .Page.Params.blog }}/{{ $flat_title }}
+      {{ else }}
+        /usr/{{ lower .Page.Title }}
+      {{ end }}
     {{ else }}
-    {{ lower .Site.Title }}{{ replace (lower .Page.Title) "_" ":" }}
+      ~{{ replace (lower .Page.RelPermalink) "_" ":" }}
     {{ end }}
   </title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.1/photoswipe.min.css"

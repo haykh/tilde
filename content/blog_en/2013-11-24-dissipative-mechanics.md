@@ -24,9 +24,9 @@ The second unknown concept is “dissipative”. When you give an initial impuls
 
 So coming back to our topic, what is the characteristic feature of dissipative processes? One can notice, that, i.e., if you have a process where the dissipation is quite weak like colliding billiard balls, you can invert all the velocities of the balls, and they will come to their initial positions. Well, of course, if you neglect the tension with the table, these balls will never stop, but that’s not the point. However, the main thing is, that processes described by the laws of classical mechanics are time-invertible (the inversion of time is the same as the inversion of velocities)! That comes from the time-invariance of Newton’s law.
 
-\begin{equation}
+\begin{equation*}
 m\mathbf{a} = m\ddot{\mathbf{r}} = m\frac{\mathrm{d}^2\mathbf{r}}{\mathrm{d}t^2} = \mathbf{F}~~~(t\to -t~\mathrm{invariant})
-\end{equation}
+\end{equation*}
 
 On the other hand, one can consider a balloon with some gas bursting in a large room. No matter how long you wait, the gas will never come back to gather into the balloon. In physics this phenomena is called the second law of thermodynamics, or the law of the entropy increasing. Entropy in physics is effectively the measure of randomness and chaotic state of the system. The higher the entropy, the more chaotic the system is. And the second law of thermodynamics says, that in general physical systems the entropy can only increase, so the measure of chaos of the system can only get higher and higher by the time. Boltzmann was the first to derive this law in XIX century, and there is even further derivation from more general and precise ideas by Bogolyubov in 1946.
 

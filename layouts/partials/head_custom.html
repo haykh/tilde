@@ -11,14 +11,22 @@
       {{ $name := replace (lower .Name) ":" "_" }}
       <li
         class="pull-left {{ if eq $name $title }}current{{ else if eq $section $name }}current{{ else if eq $title (pluralize $name) }}current{{ end }}">
-        <a href="{{ .URL }}">~/{{ lower .Name }}</a>
+        <a href="{{ .ConfiguredURL }}">~/{{ lower .Name }}</a>
       </li>
       {{end}}
-
+    
+    {{ $url := lower .Page.RelPermalink }}
+    {{ $about := "/about/" }}
     {{ range .Site.Menus.about }}
-      <li class="pull-right">
-        <a href="{{ .URL }}">/usr/{{ lower .Name }}</a>
+      <li class="pull-right {{ if eq $url $about }}current{{ end }}">
+        <a href="{{ .ConfiguredURL }}">/usr/{{ lower .Name }}</a>
       </li>
+    {{ end }}
+
+    {{ range $page := .Site.Menus.extern }}
+    <li class="pull-right">
+      <a href="{{ .ConfiguredURL }}">/ext/{{ lower .Name }}</a>
+    </li>
     {{ end }}
     </ul>
   </nav>

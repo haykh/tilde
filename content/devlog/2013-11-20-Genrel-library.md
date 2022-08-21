@@ -105,9 +105,9 @@ SqRiemann[metric,coord]
 ### Example
 
 As an example we can consider the RWJ-metrics for a homogeneous and isotropic universe in spherical coordinates:
-\begin{equation}
+\begin{equation*}
 ds^2=-c^2\mathrm{d}t^2 + a^2(t)\left[\frac{\mathrm{d}r^2}{1-kr^2}+r^2\left(\mathrm{d}\theta^2 + \sin^2{\theta}\mathrm{d}\phi^2\right)\right]
-\end{equation}
+\end{equation*}
 
 Let’s first import our library, define the coordinate reference frame and metric:
 

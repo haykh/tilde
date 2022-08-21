@@ -17,30 +17,30 @@ This post is aimed for a little bit advanced reader, though those who have at le
 
 Let’s first define what a black hole is. Of course, speaking lyrically, black hole (BH) is a physical object so dense that even light can’t escape. BH has several parameters: mass $$M$$, angular momentum $$J$$ and charge $$Q$$; and there is a Hawking theorem which states that no additional parameters are demanded to describe physical properties of the BH. For more advanced ones, BH is a special solution (for a Schwarzschild case – spherically symmetric solution) of Einstein’s equation. Further in our consideration we will take BH with $$J=0$$ and $$Q=0$$, nonrotating and uncharged. This is the so-called Schwarzschild black hole, and the solution of Einstein’s equation (Schwarzschild metric) in spherical coordinates is given by the following equation:
 
-\begin{equation}
+\begin{equation*}
 \mathrm{d}s^2 = \left(1-\frac{r_g}{r}\right)\mathrm{d}t^2-\left(1-\frac{r_g}{r}\right)^{-1}\mathrm{d}r^2-r^2\mathrm{d}\Omega^2
-\end{equation}
+\end{equation*}
 
 Here and further I put $$c=1$$, $$r_g=2GM$$ ($$M$$ – physically, is the mass of BH). One can notice, that metric has singularity on a particular coordinate $$r=r_g$$. If you consider radial motion, hence put 0 on the right side where angular components of the metric are, you will find out that when passing through the $$r_g$$ the sign by time component and radial component invert. Speaking in a physical way, this means that time and space somehow exchange their roles inside this $$r_g$$ (which is also called the gravitational radius, or the BH event horizon). However, it should be mentioned, that a freely falling observer would not experience any kind of singularity in terms of gravitational force on $$r=r_g$$. But if you try to hang an astronaut from a distant spaceship and try to slowly bring him closer to the horizon, you’ll notice that the tension of the string is getting higher and higher until string finally breaks, when you get too close to the horizon. And one can easily obtain from general thoughts, that there are no physical trajectories going out of the event horizon.
 
 So more accessibly, you cannot get out of the event horizon of the black hole once you get inside. Moreover, once your r coordinate gets less than $$r_g$$, you cannot stop the r coordinate from the decrease, which means you cannot prevent your falling to the center of the BH (‘cannot’ means you’d require infinite energies or superluminal velocities). One way to demonstrate more visually these assertions is to do a convenient coordinates transformation, just to get things more visual. Those who are not familiar to coordinate transformations can skip this part, as it’s not so important to understand the further story. This convenient (conformal) transformation leads to Kruskal-Szekeres coordinates:
 
 
-<div>\begin{equation}
+<div>\begin{equation*}
 r>r_g:~
 \begin{cases}
 V&=(\frac{r}{r_g}-1)^{1/2}e^{r/2r_g}\sinh{\frac{t}{2r_g}}\\
 U&=(\frac{r}{r_g}-1)^{1/2}e^{r/2r_g}\cosh{\frac{t}{2r_g}}
 \end{cases}
-\end{equation}</div>
+\end{equation*}</div>
 
-<div>\begin{equation}
+<div>\begin{equation*}
 r_g>r>0:~
 \begin{cases}
 V=(1-\frac{r}{r_g})^{1/2}e^{r/2r_g}\cosh{\frac{t}{2r_g}}\\
 U=(1-\frac{r}{r_g})^{1/2}e^{r/2r_g}\sinh{\frac{t}{2r_g}}
 \end{cases}
-\end{equation}</div>
+\end{equation*}</div>
 
 Angular coordinates are not taken into consideration for simplicity. As one can notice, the point representing the center of the BH $$r=0$$, is transferred into (shaded) hyperbola, as in this case ($$r=0$$) $$V^2-U^2=1$$. And the event horizon $$r=r_g$$ is $$V^2=U^2$$ in new coordinates. So the black hole in Kruskal-Szekeres coordinates will look like a picture above (in $$V$$-$$U$$ coordinates).
 

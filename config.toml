@@ -52,6 +52,11 @@ canonifyURLs = true
   url = "/tags/"
   weight = 4
 
+[[menu.extern]]
+  name = "ratings"
+  url = "https://iownmydata.herokuapp.com/"
+  weight = 6
+
 [[menu.about]]
   name = "about"
   url = "/about/"
