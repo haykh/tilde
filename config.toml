@@ -1,0 +1,65 @@
+baseURL = 'https://haykh.github.io/tilde/'
+enableEmoji = true
+footnotereturnlinkcontents = "↩"
+ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
+languageCode = "en-us"
+theme = "neoclassic"
+title = "~/"
+
+pluralizeListTitles = false
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  anchorLineNos = false
+  codeFences = true
+  guessSyntax = false
+  hl_Lines = ""
+  lineAnchors = ""
+  lineNoStart = 1
+  lineNos = false
+  lineNumbersInTable = true
+  noClasses = true
+  style = "dracula"
+  tabWidth = 2
+
+[permalinks]
+  devlog = "/devlog/:year/:month/:day/:slug/"
+  blog_en = "/blog_en/:year/:month/:day/:slug/"
+  blog_ru = "/blog_ru/:year/:month/:day/:slug/"
+  about = "/about.md"
+
+[[menu.main]]
+  name = "devlog"
+  url = "/devlog/"
+  weight = 1
+
+[[menu.main]]
+  name = "blog:en"
+  url = "/blog_en/"
+  weight = 2
+
+[[menu.main]]
+  name = "blog:ru"
+  url = "/blog_ru/"
+  weight = 3
+
+[[menu.main]]
+  name = "tags"
+  url = "/tags/"
+  weight = 4
+
+[[menu.about]]
+  name = "about"
+  url = "/about/"
+  weight = 5
+
+[params]
+  customCSS = ["css/theme-override.css"]
+  blogs = ["devlog", "blog:en", "blog:ru"]
+  description = "A simple, minimal blog for those who love text."
+  footer = "-- <a href='https://github.com/haykh'>@morninbru</a>"
+
+[params.plugins]
+  useKatex = true

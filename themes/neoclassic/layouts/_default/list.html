@@ -1,0 +1,50 @@
+{{ partial "header.html" . }}
+
+<div class="content-wrapper">
+  {{ if .IsHome }}
+  {{ .Content }}
+  {{ end }}
+
+  {{ $pages := .Pages }}
+  {{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+  {{ range (.Site.Params.blogs) }}
+  {{ $blog := . }}
+  {{ $posts := where (where $pages "Section" "!=" "") "Params.blog" "==" $blog }}
+  {{ if gt (len $posts) 0 }}
+  <h3> {{ $blog }} </h3>
+  <ul class="blog-items">
+    {{ range $posts }}
+    <li>
+      {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
+      {{ $opacity := 1.0 }}
+      {{ if gt $ageMonths 0 }}
+        {{ $opacity = (div 50.0 $ageMonths) }}
+      {{ end }}
+      <span class="date">{{ .Date.Format "Jan 2 2006" }}:</span>
+      <a class="blog-item" style="opacity: {{ $opacity }}" href="{{ .RelPermalink }}">
+        {{ lower .Title | markdownify }}
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+  {{end}}
+  {{ end }}
+</div>
+{{ partial "footer.html" . }}
+
+      {{/*  {{ $ageDays := div (sub now.Unix .Date.Unix) 86400 }}
+      {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
+      <span class="date">
+      
+        {{ if eq $ageDays 0 }}
+        today
+        {{ else if lt $ageDays 31 }}
+        {{ $ageDays }}
+        {{ cond (eq $ageDays 1) "day" "days"}}
+        ago
+        {{ else }}
+        {{ $ageMonths }}
+        {{ cond (eq $ageMonths 1) "month" "months" }}
+        ago
+        {{ end }}
+      </span>  */}}

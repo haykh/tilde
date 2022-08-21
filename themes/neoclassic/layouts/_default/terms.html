@@ -1,0 +1,26 @@
+{{ partial "header.html" . }}
+
+<div class="terms">
+  {{ $terms := .Data.Terms }}
+  {{ $index := 0 }}
+  {{ range $data := $terms }}
+  <a class="tag" data-count="{{.Count}}" href="{{ .Page.Permalink }}">{{ .Page.Title }}</a>
+  ({{.Count}})
+  {{ $index = (add $index 1) }}
+  {{ if lt $index (len $terms)}},{{ end }}
+  {{ end }}
+</div>
+
+<script type="text/javascript">
+  { {/*  get a.tag elements and change their size according to data-count attribute    */ } }
+  const tags = document.getElementsByClassName("terms")[0].getElementsByClassName('tag');
+  const tag_counts = [...tags].map(t => Number(t.getAttribute('data-count')));
+  const max_count = Math.max(...tag_counts);
+  [...tags].forEach(t => {
+    const tc = Number(t.getAttribute('data-count'));
+    const size = Math.log(100 * tc / max_count) * 8;
+    t.style.fontSize = 'calc(min(max(' + size + 'px, 0.25rem), 3rem))';
+  });
+</script>
+
+{{ partial "footer.html" . }}

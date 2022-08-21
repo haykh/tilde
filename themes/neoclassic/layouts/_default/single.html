@@ -1,0 +1,44 @@
+{{ partial "header.html" . }}
+<div class="article-meta">
+  {{ $a := split (lower .Title) " [or] " }}
+  <h1>
+    <span class="title">
+      {{ index $a 0 | markdownify }}
+    </span>
+  </h1>
+  {{ if gt (len $a) 1 }}
+  <h2>
+    <span class="subtitle">
+      [or] {{ index $a 1 | markdownify }}
+    </span>
+  </h2>
+  {{ end }}
+  {{ with .Params.author }}
+  <h3 class="author">
+    {{ . }}
+  </h3>
+  {{ end }}
+  {{ if .Params.date }}
+  <span class="date">
+    {{ .Date.Format "2006/01/02" }}
+  </span>
+  {{ end }}
+  <p class="terms">
+    {{ range $i := (slice "categories" "tags") }}
+    {{ with ($.Param $i) }}
+    {{ $i | title }}: {{ range $k := . }}<a href="{{ relURL (print " /" $i "/" $k | urlize) }}">{{$k}}</a> {{ end }}
+    {{ end }}
+    {{ end }}
+  </p>
+</div>
+
+{{ if .Params.toc }}
+{{ .TableOfContents }}
+{{ end }}
+<div class="content-wrapper">
+  <main>
+    {{ .Content }}
+    <a href="/">cd ~</a>
+  </main>
+</div>
+{{ partial "footer.html" . }}
