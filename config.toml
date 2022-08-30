@@ -63,6 +63,7 @@ canonifyURLs = true
   weight = 5
 
 [params]
+  prefix = "tilde"
   customCSS = ["css/theme-override.css"]
   blogs = ["devlog", "blog:en", "blog:ru"]
   description = "A simple, minimal blog for those who love text."
