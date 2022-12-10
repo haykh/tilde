@@ -30,6 +30,7 @@ canonifyURLs = true
   devlog = "/devlog/:year/:month/:day/:slug/"
   blog_en = "/blog_en/:year/:month/:day/:slug/"
   blog_ru = "/blog_ru/:year/:month/:day/:slug/"
+  collections = "/collections.md"
   about = "/about.md"
 
 [[menu.main]]
@@ -52,9 +53,14 @@ canonifyURLs = true
   url = "/tags/"
   weight = 4
 
-[[menu.extern]]
-  name = "ratings"
-  url = "https://iownmydata.herokuapp.com/"
+# [[menu.extern]]
+#   name = "ratings"
+#   url = "https://iownmydata.herokuapp.com/"
+#   weight = 6
+
+[[menu.mount]]
+  name = "collections"
+  url = "/collections/"
   weight = 6
 
 [[menu.about]]

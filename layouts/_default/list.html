@@ -18,7 +18,7 @@
       {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
       {{ $opacity := 1.0 }}
       {{ if gt $ageMonths 0 }}
-        {{ $opacity = (div 50.0 $ageMonths) }}
+      {{ $opacity = (div 50.0 $ageMonths) }}
       {{ end }}
       <span class="date">{{ .Date.Format "Jan 2 2006" }}:</span>
       <a class="blog-item" style="opacity: {{ $opacity }}" href="{{ .RelPermalink }}">
@@ -32,19 +32,19 @@
 </div>
 {{ partial "footer.html" . }}
 
-      {{/*  {{ $ageDays := div (sub now.Unix .Date.Unix) 86400 }}
-      {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
-      <span class="date">
-      
-        {{ if eq $ageDays 0 }}
-        today
-        {{ else if lt $ageDays 31 }}
-        {{ $ageDays }}
-        {{ cond (eq $ageDays 1) "day" "days"}}
-        ago
-        {{ else }}
-        {{ $ageMonths }}
-        {{ cond (eq $ageMonths 1) "month" "months" }}
-        ago
-        {{ end }}
-      </span>  */}}
+{{/* {{ $ageDays := div (sub now.Unix .Date.Unix) 86400 }}
+{{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
+<span class="date">
+
+  {{ if eq $ageDays 0 }}
+  today
+  {{ else if lt $ageDays 31 }}
+  {{ $ageDays }}
+  {{ cond (eq $ageDays 1) "day" "days"}}
+  ago
+  {{ else }}
+  {{ $ageMonths }}
+  {{ cond (eq $ageMonths 1) "month" "months" }}
+  ago
+  {{ end }}
+</span> */}}

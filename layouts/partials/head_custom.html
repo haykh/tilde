@@ -23,6 +23,13 @@
       </li>
     {{ end }}
 
+    {{ range $page := .Site.Menus.mount }}
+    <li class="pull-right">
+      <a href="{{ .ConfiguredURL }}">/mnt/{{ lower .Name }}</a>
+    </li>
+    {{ end }}
+
+
     {{ range $page := .Site.Menus.extern }}
     <li class="pull-right">
       <a href="{{ .ConfiguredURL }}">/ext/{{ lower .Name }}</a>

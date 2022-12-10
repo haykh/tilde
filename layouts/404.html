@@ -1,5 +1,49 @@
 {{ partial "header.html" . }}
 
-404
+<div class="ascii-container">
+  <pre class="ascii-element">
+</pre>
+</div>
+
+<style>
+  .ascii-container {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .ascii-element {
+    margin-top: -100px;
+    margin-bottom: -65px;
+    color: var(--md-source);
+  }
+
+  @media (max-width: 600px) {
+    .ascii-element {
+      font-size: 0.75rem;
+      line-height: 0.75rem;
+    }
+  }
+</style>
+
+<script type="text/javascript">
+  var msgs = [
+    "nah... you're not supposed to be here",
+    "i mean it's a 404, just leave",
+    "ever heard of 404? en.wikipedia.org/wiki/HTTP_404",
+    "just click yourself away",
+    "waiting for some easter egg, aren't you?"
+  ];
+  window.onload = () => {
+    var num = Math.floor(Math.random() * msgs.length);
+    AsciiMorph.render([msgs[num]]);
+    num++;
+    setInterval(() => {
+      AsciiMorph.morph([msgs[num % msgs.length]]);
+      num++;
+    }, 5000);
+  }
+
+</script>
 
 {{ partial "footer.html" . }}
