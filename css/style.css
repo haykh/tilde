@@ -18,7 +18,7 @@ main {
   margin-right: auto;
   hyphens: auto;
   display: inline;
-  font-size: 1.1em;
+  font-size: 1.0em;
 }
 
 a {
@@ -91,7 +91,7 @@ a:hover {
   padding: 5px;
 }
 
-@media (max-width: 768px) {  
+@media (max-width: 768px) {
   [class*="col-sm-"] {
     width: calc(100% - 30px);
     padding: 15px;
@@ -194,6 +194,15 @@ footer {
 /* --------------------------------- special -------------------------------- */
 pre code {
   background: none;
+  font-size: 0.9em;
+}
+
+pre {
+  line-height: 1.2em;
+}
+
+pre code {
+  white-space: pre-wrap;
 }
 
 .katex-display {
@@ -277,10 +286,6 @@ td {
   padding: 5px;
 }
 
-tr:nth-child(even) {
-  background: #666
-}
-
 .content-wrapper {
   padding: 0px 12px 0px 12px;
 }
@@ -313,6 +318,40 @@ tr:nth-child(even) {
 @media (max-width: 768px) {
   #photo-arrow:after {
     content: "↑";
+  }
+}
+
+summary {
+  cursor: pointer;
+}
+
+details[open] summary,
+summary:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+}
+
+.ascii-image {
+  background: linear-gradient(to right, var(--md-sys-color-primary-dark),
+      var(--md-sys-color-secondary-dark),
+      var(--md-sys-color-tertiary-dark));
+  background-size: 600% 600%;
+  animation: animateBg 10s ease infinite;
+  color: var(--md-sys-color-background);
+  margin-right: 2rem;
+}
+
+@keyframes animateBg {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
   }
 }
 
