@@ -332,26 +332,31 @@ summary:hover {
 }
 
 .ascii-image {
-  background: linear-gradient(to right, var(--md-sys-color-primary-dark),
+  background: linear-gradient(to bottom, var(--md-sys-color-primary-dark),
       var(--md-sys-color-secondary-dark),
       var(--md-sys-color-tertiary-dark));
-  background-size: 600% 600%;
+  background-size: 200% 200%;
+  background-repeat: repeat;
   animation: animateBg 10s ease infinite;
   color: var(--md-sys-color-background);
-  margin-right: 2rem;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-background-clip: text;
+  -moz-text-fill-color: transparent;
 }
 
 @keyframes animateBg {
   0% {
-    background-position: 0% 50%
+    background-position: 50% 0%
   }
 
   50% {
-    background-position: 100% 50%
+    background-position: 50% 100%
   }
 
   100% {
-    background-position: 0% 50%
+    background-position: 50% 0%
   }
 }
 
