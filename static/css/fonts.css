@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,400;0,700;1,100;1,400;1,700&family=JetBrains+Mono:ital,wght@0,100;0,400;0,700;1,100;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,400;0,700;1,100;1,400;1,700&family=JetBrains+Mono:ital,wght@0,100;0,400;0,700;1,100;1,400;1,700&family=JetBrains+Mono:ital,wght@0,100;0,400;0,700;1,100;1,400;1,700&display=swap');
 
 :root {
   --font-family-base: 'IBM Plex Sans', sans-serif;
@@ -19,11 +19,11 @@ code {
 }
 
 .ascii-image {
-  font-family: monospace;
+  font-family: var(--font-family-monospace);
   font-variant-ligatures: none;
   font-weight: bolder;
   text-align: center;
-  font-size: 0.55rem;
+  font-size: 0.5rem;
   line-height: 0.64rem;
 }
 
