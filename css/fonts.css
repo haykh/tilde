@@ -23,14 +23,14 @@ code {
   font-variant-ligatures: none;
   font-weight: bolder;
   text-align: center;
-  font-size: 0.5rem;
-  line-height: 0.64rem;
+  font-size: 0.4rem;
+  line-height: 0.54rem;
 }
 
 @media(max-width: 768px) {
   .ascii-image {
-    font-size: 0.45rem;
-    line-height: 0.55rem;
+    font-size: 0.35rem;
+    line-height: 0.45rem;
   }
 }
 
