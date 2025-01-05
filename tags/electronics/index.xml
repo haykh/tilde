@@ -1,17 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>electronics on ~/</title><link>https://haykh.github.io/tilde/tags/electronics/</link><description>Recent content in electronics on ~/</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 09 Mar 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://haykh.github.io/tilde/tags/electronics/index.xml" rel="self" type="application/rss+xml"/><item><title>Dummy-friendly micro-computers [or] How not to overkill</title><link>https://haykh.github.io/tilde/devlog/2020/03/09/dummy-friendly-micro-computers-or-how-not-to-overkill/</link><pubDate>Mon, 09 Mar 2020 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2020/03/09/dummy-friendly-micro-computers-or-how-not-to-overkill/</guid><description>&lt;p>&lt;strong>&amp;lt;tl;dr&amp;gt;&lt;/strong>&lt;/p>
-&lt;p>You should not think of Raspberry as a reliable desktop alternative (just yet), but rather as a powerful tool for DIY fantasies. However, keep in mind that for the vast majority (like 99%) of DIY projects (weather station, lightweight rest API, LED controller, motor controller, robot,&amp;hellip; name it) an Arduino chip is more than enough, and any Raspberry (even the smallest one) is a tremendous overkill. Sure RPi is easier, since you don&amp;rsquo;t write a C++ code, but&amp;hellip; c&amp;rsquo;mon&amp;hellip; for an extra $5-10 you could have already learned to code.&lt;/p>
-&lt;p>&lt;strong>&amp;lt;/ tl;dr&amp;gt;&lt;/strong>&lt;/p>
-&lt;p>In the future I might write about some cool stuff you can do with Raspberries and Arduinos (I actually had &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/">a few tutorials&lt;/a> on Arduinos earlier), but in this post I wanted to outline a few precautions on Raspberries, what they can and cannot do, and how to use them properly. These are gonna debunks of some of the most popular misconceptions about Raspberries (which I found online myself and was pissed off when figured they&amp;rsquo;re actually bullshit). So&amp;hellip; here we go.&lt;/p></description></item><item><title>IOT for dummies | part 4 [or] Untethered serial monitor</title><link>https://haykh.github.io/tilde/devlog/2019/08/02/iot-for-dummies-part-4-or-untethered-serial-monitor/</link><pubDate>Fri, 02 Aug 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/08/02/iot-for-dummies-part-4-or-untethered-serial-monitor/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/files/2019-nodemcu/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Electronics on ~/</title><link>https://haykh.github.io/tilde/tags/electronics/</link><description>Recent content in Electronics on ~/</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 09 Mar 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://haykh.github.io/tilde/tags/electronics/index.xml" rel="self" type="application/rss+xml"/><item><title>Dummy-friendly micro-computers [or] How not to overkill</title><link>https://haykh.github.io/tilde/devlog/2020/03/09/dummy-friendly-micro-computers-or-how-not-to-overkill/</link><pubDate>Mon, 09 Mar 2020 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2020/03/09/dummy-friendly-micro-computers-or-how-not-to-overkill/</guid><description>&lt;p>&lt;strong>&amp;lt;tl;dr&amp;gt;&lt;/strong>&lt;/p>
+&lt;p>You should not think of Raspberry as a reliable desktop alternative (just yet), but rather as a powerful tool for DIY fantasies. However, keep in mind that for the vast majority (like 99%) of DIY projects (weather station, lightweight rest API, LED controller, motor controller, robot,&amp;hellip; name it) an Arduino chip is more than enough, and any Raspberry (even the smallest one) is a tremendous overkill. Sure RPi is easier, since you don&amp;rsquo;t write a C++ code, but&amp;hellip; c&amp;rsquo;mon&amp;hellip; for an extra $5-10 you could have already learned to code.&lt;/p></description></item><item><title>IOT for dummies | part 4 [or] Untethered serial monitor</title><link>https://haykh.github.io/tilde/devlog/2019/08/02/iot-for-dummies-part-4-or-untethered-serial-monitor/</link><pubDate>Fri, 02 Aug 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/08/02/iot-for-dummies-part-4-or-untethered-serial-monitor/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/">First steps&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/">Coding over-the-air&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/">Putting files into SPIFFS&lt;/a>&lt;/li>
 &lt;li>&lt;strong>Untethered serial monitor&lt;/strong>&lt;/li>
 &lt;/ol>
-&lt;p>Ok, so this time whatever we are going to do, I promise we won&amp;rsquo;t be tethering our microcontroller to the laptop. Everything is going to happen over-the-air. We will upload a website with a script that will accept &lt;code>POST&lt;/code> commands from our Arduino-operated server and will display the content of the serial monitor. On the controller side, we will write a simple function that instead of printing the text to serial monitor, sends it as a &lt;code>POST&lt;/code> request to the client.&lt;/p>
-&lt;p>Here I will assume that you already have your Arduino programmed with wifi connection, OTA and file uploader (if not, please check the previous lessons).&lt;/p>
-&lt;img src="https://haykh.github.io/tilde/images/2019-nodemcu-04/result.gif" alt="terminal on arduino">
-&lt;p>&lt;em>After this lesson we will have an analogy of serial monitor that can be accessed from your browser for debugging purposes when programming on your Arduino.&lt;/em>&lt;/p></description></item><item><title>IOT for dummies | part 2 [or] Coding over-the-air</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/files/2019-nodemcu/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+&lt;p>Ok, so this time whatever we are going to do, I promise we won&amp;rsquo;t be tethering our microcontroller to the laptop. Everything is going to happen over-the-air. We will upload a website with a script that will accept &lt;code>POST&lt;/code> commands from our Arduino-operated server and will display the content of the serial monitor. On the controller side, we will write a simple function that instead of printing the text to serial monitor, sends it as a &lt;code>POST&lt;/code> request to the client.&lt;/p></description></item><item><title>IOT for dummies | part 2 [or] Coding over-the-air</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/">First steps&lt;/a>&lt;/li>
 &lt;li>&lt;strong>Coding over-the-air&lt;/strong>&lt;/li>
@@ -20,8 +15,27 @@
 &lt;/ol>
 &lt;p>In this lesson we will learn how to connect to our Arduino through WiFi network, as well as program it over-the-air. Being tethered sucks, doesn&amp;rsquo;t it? This thing is crucial if you&amp;rsquo;ve already placed your Arduino inside a case, or into an evil robotic brain you&amp;rsquo;re making in your backyard and it&amp;rsquo;s no longer reachable through a USB adapter, but you still want to be able to tweak the code if needed.&lt;/p>
 &lt;p>Of course, you can find dozens of nice tutorials online on how to do this, but here I will teach you one bonus thing which I actually couldn&amp;rsquo;t find online myself (over-the-air &lt;code>serial monitor&lt;/code>).&lt;/p>
-&lt;img src="https://haykh.github.io/tilde/images/2019-nodemcu-02/result.gif" alt="OTA setting">
-_This is the final result of this lesson which you will see in your serial monitor (yes, my wifi `SSID` is `DIReX`, and, no, I couldn't have come up with anything better)._</description></item><item><title>IOT for dummies | part 3 [or] Putting files into SPIFFS</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/files/2019-nodemcu/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+
+ 
+ 
+ 
+ 
+ 
+ &lt;figure class="figure" style="margin:0 auto;">
+ &lt;video 
+ class="video captioned"
+ autoplay loop muted 
+ width="100%" height="100%" 
+ alt="OTA-setting"
+ >
+ &lt;source type="video/webm" src="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/images/result.webm">
+ &lt;/video>
+ &lt;figcaption class="caption">
+ &lt;small>
+ This is the final result of this lesson which you will see in your serial monitor (yes, my wifi &lt;code>SSID&lt;/code> is &lt;code>DIReX&lt;/code>, and, no, I couldn&amp;rsquo;t have come up with anything better).
+ &lt;/small>
+ &lt;/figcaption>
+ &lt;/figure></description></item><item><title>IOT for dummies | part 3 [or] Putting files into SPIFFS</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/">First steps&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/">Coding over-the-air&lt;/a>&lt;/li>
@@ -32,14 +46,31 @@ _This is the final result of this lesson which you will see in your serial monit
 &lt;p>If we want our Arduino to work as a fully functional server we need to teach it how to upload and write files to the non-volatile memory, namely the &lt;code>html&lt;/code> pages, &lt;code>js&lt;/code> scripts, databases, etc.&lt;/p>
 &lt;p>And again, since we&amp;rsquo;re lazy and don&amp;rsquo;t want to tether Arduino too much, we&amp;rsquo;ll just do it once to upload &amp;ldquo;the uploader&amp;rdquo; itself, an &lt;code>html&lt;/code> website that will serve as a file uploader in the future! And then we&amp;rsquo;ll teach Arduino how to treat the uploaded files and write them to SPIFFS. For more details you can actually read this &lt;a href="https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html">guy&lt;/a> who seems to understand a lot more in the matter than I do. And here I&amp;rsquo;ll just try to adapt his solution to a more user-friendly manner and finally provide you a promised over-the-air debugger!&lt;/p>
 &lt;p>Now this might sound a bit tricky and difficult, and it actually is&amp;hellip; But bare with me, as the results totally worth it! Let&amp;rsquo;s move on.&lt;/p>
-&lt;img src="https://haykh.github.io/tilde/images/2019-nodemcu-03/result.gif" width="100%" alt="result-pt3">
-&lt;p>&lt;em>So the result for this lesson would be to set up a server that will handle file uploading to the SPIFFS memory.&lt;/em>&lt;/p></description></item><item><title>IOT for dummies | part 1 [or] First steps</title><link>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/files/2019-nodemcu/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+
+ 
+ 
+ 
+ 
+ 
+ &lt;figure class="figure" style="margin:0 auto;">
+ &lt;video 
+ class="video captioned"
+ autoplay loop muted 
+ width="100%" height="100%" 
+ alt="result-pt3"
+ >
+ &lt;source type="video/webm" src="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/images/result.webm">
+ &lt;/video>
+ &lt;figcaption class="caption">
+ &lt;small>
+ So the result for this lesson would be to set up a server that will handle file uploading to the SPIFFS memory.
+ &lt;/small>
+ &lt;/figcaption>
+ &lt;/figure></description></item><item><title>IOT for dummies | part 1 [or] First steps</title><link>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</guid><description>&lt;p>All lessons (and the project &lt;a href="files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;strong>First steps&lt;/strong>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/">Coding over-the-air&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/">Putting files into SPIFFS&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/08/02/iot-for-dummies-part-4-or-untethered-serial-monitor/">Untethered serial monitor&lt;/a>&lt;/li>
 &lt;/ol>
-&lt;p>First thing to emphasize before moving anywhere forward, and this has to be taken seriously, is that I am nowhere near an expert in what I&amp;rsquo;m going to write about in this and the following few posts. So keep in mind that the motivation behind these texts is purely to (a) collect and publish in one place, share and save for the future what I&amp;rsquo;ve learned recently spending hours googling at different sources, (b) motivate and convince people that to make cool and awesome stuff one doesn&amp;rsquo;t really have to be a first-class programmer and (c) learn/share a lot of things for myself in the very process of writing this!&lt;/p>
-&lt;img src="https://haykh.github.io/tilde/images/2019-nodemcu-01/result.gif" alt="result-pt1">
-_Our goal for this lesson is to learn how and why the thing on the picture above works._</description></item></channel></rss>
+&lt;p>First thing to emphasize before moving anywhere forward, and this has to be taken seriously, is that I am nowhere near an expert in what I&amp;rsquo;m going to write about in this and the following few posts. So keep in mind that the motivation behind these texts is purely to (a) collect and publish in one place, share and save for the future what I&amp;rsquo;ve learned recently spending hours googling at different sources, (b) motivate and convince people that to make cool and awesome stuff one doesn&amp;rsquo;t really have to be a first-class programmer and (c) learn/share a lot of things for myself in the very process of writing this!&lt;/p></description></item></channel></rss>
