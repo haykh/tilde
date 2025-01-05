@@ -41,7 +41,7 @@ To make sure the drivers are loaded on boot, I also added "`wl`" to `/etc/module
 {{< img
   src="images/wifi.png"
   alt="wifi"
-  style="width:60%;"
+  width="60%"
 >}}
 
 ## Webcam drivers

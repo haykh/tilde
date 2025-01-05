@@ -10,7 +10,7 @@ tags = ["science", "thoughts", "physics"]
 {{< img 
   src="images/pic4.jpg" 
   alt="pic4" 
-  style="width:60%;" 
+  width="60%" 
 >}}
 
 Now we're ready to turn directly to the Unruh effect. But first, we need to discuss how we're going to detect the affect of this phenomena. Further, you will understand how important it is.
@@ -22,7 +22,7 @@ Imagine, you're an experimenter and you have to think of some hypothetic physica
 {{< img 
   src="images/pic5.webp" 
   alt="pic5" 
-  style="width:40%;" 
+  width="40%" 
 >}}
 
 To understand how this detector works, let's consider a simple vacuum with no particles and no quantum fluctuations. In this case, the media can be reviewed as being in a thermal equilibrium with {{< katex "0" true />}} temperature. So, as our detector should be in a thermal equilibrium with the media (vacuum), thus, we got a {{< katex "0" true />}} temperature for particles in this system either, and all {{< katex "N" true />}} particles are on a {{< katex "E_1" true />}} energy level. If we raise the temperature of a vacuum (by pouring in some other particles or turning the fields on) we will get a thermal equilibrium with a nonzero temperature, hence the particles in the detector will have a nontrivial distribution (specifically Maxwell-Boltzmann distribution if quantum interactions between particles are neglected). So in this case most of them will be on the level {{< katex "E_1" true />}}, but a tiny amount (less by the factor {{< katex "e^{-(E_2-E_1)/T}" true />}} will be on the level with energy {{< katex "E_2" true />}}. The media with a constant temperature is called a thermostat. Placed in thermostat, any physical object with thermodynamic properties (like our double-level detector) will get a distribution with the same temperature as thermostat.
@@ -50,7 +50,8 @@ Separately, Unruh effect is not very interesting, because the approximation of a
 {{< img
   src="images/pic6.webp"
   alt="pic6"
-  style="width:60%;background-color:white;"
+  style="background-color:white;"
+  width="60%"
 >}}
 
 So back to our Unruh effect, if we place the detector to a gravitational field, mathematically, this would be the same as the constant acceleration, and the media will again play a role of a thermostat with a temperature {{< katex "T = g / 2\pi" true />}}. But of course, if a gravitational acceleration {{< katex "g" true />}} is not large enough, this temperature will be very low. So one should consider a system, where there is a large gravitational acceleration… like black holes. Close to the surface of black holes, where {{< katex "g" true />}} has it's maximum value, vacuum emits particles with a temperature, mentioned above. This result was first obtained in 1975 by S. Hawking independently from Unruh effect. Further this radiation was called the Hawking radiation.
@@ -66,7 +67,7 @@ However, in my opinion, the most impressive demonstration of the Unruh effect in
 {{< img
   src="images/pic7.png"
   alt="pic7"
-  style="width:75%;"
+  width="75%"
 >}}
 
 In this case, of course, we have two energy levels (the same as in the double-level detector): spin along field and inversely. Here we can consider that a spin along the field is the level with higher energy {{< katex "E_2" true />}}, so if we keep spinning our particles in the accelerator we expect all of them to finally get down to the level where spins of all particles point opposite the field. The spin-flip process of transition from one energy state to another is followed by a synchrotron radiation.
@@ -74,7 +75,7 @@ In this case, of course, we have two energy levels (the same as in the double-le
 {{< img
   src="images/pic8.png"
   alt="pic8"
-  style="width:75%;"
+  width="75%"
 >}}
 
 Literally the same thing as in case of the double-level detector in rest or in a constant speed movement. But when done an experiment in 1971, they found that not all the electron spins are pointing opposite to the field, but asymptotically, after a large period of time there still is a small fraction of particles that is on the upper energy level. Which means, as it was in case of accelerating double-level detector, there is a nonzero vacuum temperature!

@@ -10,7 +10,7 @@ This post is aimed for a little bit advanced reader, though those who have at le
 {{< img
   src="images/pic1.webm"
   alt="pic1"
-  style="width:60%;"
+  width="60%"
 >}}
 
 ## Schwarzschild Black Hole & Kruskal-Szekeres Coordinates
@@ -50,7 +50,7 @@ At first, it would be complicated to understand how this stuff works and how to 
 {{< img
   src="images/pic2.png"
   alt="pic2"
-  style="width:60%;"
+  width="60%"
 >}}
 
 This is the so-called causality principle (or the light cone), which means, that the whole "life" of the particle in the red point is restricted by the red shaded area. How sad, isn't it? But let's review now a more interesting possible motion of the particle that is inside the BH horizon. As seen on the picture below (purple point and cone), the possible trajectories inside the BH are pretty restricted, as any kind of trajectory leads to the ultimate falling to the center of the BH for a finite time (finiteness of fall time simply means that the length of the trajectory is finite in terms of {{< katex "U" true />}}-{{< katex "V" true />}} coordinates). So once you're inside the black hole, you're pretty much doomed to hit the singularity after some period of time. One should also keep in mind, that once particle moves from purple point even infinitesimally, it would then have a new 'purple' light cone that restricts its further motion.
@@ -58,7 +58,7 @@ This is the so-called causality principle (or the light cone), which means, that
 {{< img
   src="images/pic3.png"
   alt="pic3"
-  style="width:60%;"
+  width="60%"
 >}}
 
 ## Hyperbolic Tangent Transformation
@@ -68,7 +68,7 @@ Now let's forget for a little while about our black hole, and just review a kind
 {{< img
   src="images/pic4.png"
   alt="pic4"
-  style="width:60%;"
+  width="60%"
 >}}
 
 The motion of, say, photon with the speed of light along this trajectory can be represented in {{< katex "t" true />}}-{{< katex "r" true />}} coordinates by the plot below. Two curves – purple and blue – represent two kinds of trajectories with {{< katex "b=0" true />}}, and nonzero {{< katex "b" true />}} (here we assume that at {{< katex "t=0" true />}} light passes through the closest point from coordinate origin). Thus the intersection of light trajectory ('blue' and 'purple') with {{< katex "r" true />}} coordinate axis is the {{< katex "(b,0)" true />}} point. The equation of light trajectory with arbitrary {{< katex "b" true />}} is represented on a plot.
@@ -76,7 +76,7 @@ The motion of, say, photon with the speed of light along this trajectory can be 
 {{< img
   src="images/pic5.png"
   alt="pic5"
-  style="width:60%;"
+  width="60%"
 >}}
 
 Now we want to do a coordinate transformation {{< katex "T^+=t+r" true />}} and {{< katex "T^-=t-r" true />}}, the new coordinate axes are represented above in red. These new coordinates are called the lightlike coordinates, as light moves along them in 4-dimensional space (if {{< katex "b=0" true />}}). The one bad thing for these coordinates is that we can't really represent the infinity on our plot, thus it's not quite convenient to use them and we want to conformally<sup id="a2">[[2]](#f2)</sup> transform and squeeze our infinity into something limited, hence representable on the plot. The good function we may use for this purpose is a hyperbolic tangent that transforms the {{< katex "x" true />}} from {{< katex "-\infty" true />}} to {{< katex "\infty" true />}}, to the {{< katex "\tanh{x}" true />}} interval {{< katex "-1" true />}} to {{< katex "1" true />}}. And for every single {{< katex "y=\tanh{x}" true />}} there is only one {{< katex "x=\tan^{-1}{x}" true />}}.
@@ -84,7 +84,7 @@ Now we want to do a coordinate transformation {{< katex "T^+=t+r" true />}} and 
 {{< img
   src="images/pic6.png"
   alt="pic6"
-  style="width:60%;"
+  width="60%"
 >}}
 
 So we do a tanh transformation {{< katex "U^+=\tanh{T^+}" true />}} and {{< katex "U^-=\tanh{T^-}" true />}} (surely, we could have used an arctan transformation, that is also restricted between {{< katex "-\pi/2" true />}} and {{< katex "\pi/2" true />}}, so one should keep in mind that there's nothing special with {{< katex "\tanh" true />}}, it's just a function that is usually used). And now we're happy, because in this coordinates we can visually represent the infinity on our plot.
@@ -94,7 +94,8 @@ Here we have several important things to notice on our diagram. Our infinity is 
 {{< img
   src="images/pic7.png"
   alt="pic7"
-  style="width:60%;background-color:white;"
+  style="background-color:white;"
+  width="60%"
 >}}
 
 ---

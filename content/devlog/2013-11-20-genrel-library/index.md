@@ -12,7 +12,7 @@ This library contains the full package of Wolfram Mathematica commands to work w
 {{< img
   src="images/pic1.jpeg"
   alt="pic1"
-  style="width:50%;"
+  width="50%"
 >}}
 
 First one needs to import this library by using:

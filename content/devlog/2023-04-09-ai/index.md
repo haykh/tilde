@@ -129,7 +129,7 @@ plt.show()
 {{< img
   src="images/1-chatgpt.png"
   alt="brownian motion chatgpt"
-  style="width:80%;"
+  width="80%"
 >}}
 
 #### Bing Chat
@@ -180,7 +180,7 @@ plt.show()
 {{< img
   src="images/1-bing.png"
   alt="brownian motion bing"
-  style="width:80%;"
+  width="80%"
 >}}
 
 #### My solution
@@ -208,7 +208,7 @@ plt.gca().set_aspect("equal")
 {{< img
   src="images/1-me.png"
   alt="brownian motion me"
-  style="width:80%;"
+  width="80%"
 >}}
 
 ---
@@ -380,7 +380,7 @@ plt.show()
 {{< img
   src="images/2-bing.png"
   alt="perlin bing"
-  style="width:80%;"
+  width="80%"
 >}}
 
 #### "My" solution
@@ -424,7 +424,7 @@ plt.imshow(noise, cmap="viridis")
 {{< img
   src="images/2-me.png"
   alt="perlin me"
-  style="width:80%;"
+  width="80%"
 >}}
 
 ---

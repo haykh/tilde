@@ -10,7 +10,7 @@ In this post I would like to introduce a rather interesting topic especially for
 {{< img
   src="images/pic1.webm"
   alt="pic1"
-  style="width:75%;"
+  width="75%"
 >}}
 
 For those not majoring in physics, there may appear several unknown words in the title, so let’s first review all of them before moving forward to the problem itself.
@@ -20,7 +20,7 @@ What is “statistical mechanics”? As you probably know from school, mechanics
 {{< img
   src="images/pic2.jpg"
   alt="pic2"
-  style="width:60%;"
+  width="60%"
 >}}
 
 The second unknown concept is “dissipative”. When you give an initial impulse to a piece of wood on the table, it would stop soon after being pushed, losing its initial energy. Without going deep into the reasons of stop, we will call this stopping process the dissipation. The same phenomena can be observed by simply putting a glass of hot water on the kitchen table. After a while it will lose heat getting colder and colder until it finally gets the room temperature. This process of energy spill is called the dissipation process, when the energy from smaller parts of our system are being permeated into the whole macroscopic system.
@@ -44,7 +44,7 @@ Another more visual explanation of the paradox was demonstrated by one of my pro
 {{< img
   src="images/pic3.png"
   alt="pic3"
-  style="width:60%;"
+  width="60%"
 >}}
 
 If you push one of these bobs, you will see an interesting kind of motion. During some time, one of these bobs will oscillate intensively, and the other one will nearly rest. After that, the one resting will start to oscillate, and the other one will nearly stop, reversing this process back and forth. So talking physically, we’ll say that these bobs are oscillating with opposite phases. Graphically this fact can be represented by this plot of the position of two bobs during time. As you can see, when one of these bobs is nearly at rest, the amplitude of the other one is in its highest value.
@@ -56,7 +56,7 @@ I made an animation of this pendulum system in Wolfram Mathematica ([link](files
 {{< img
   src="images/pic6.webm"
   alt="pic6"
-  style="width:60%;"
+  width="60%"
 >}}
 
 But how is this connected with the problem of dissipative statistical mechanics and Poincaré recurrence time? Well, the one thing you need to do in order to understand it, is to put a light bulb on one of these bobs and turn off the environment light in the room. What will happen is that you’ll see the motion of just one of these bobs, and for a person who’s not aware of the second bob, the motion of the light one will appear very strange and will definitely look something that is very like to dissipation. But then hey, after it stops, it starts oscillating again! This weird motion is incredibly hard to explain without any idea about the second bob.
@@ -64,7 +64,7 @@ But how is this connected with the problem of dissipative statistical mechanics 
 {{< img
   src="images/pic7.webm"
   alt="pic7"
-  style="width:75%;"
+  width="75%"
 >}}
 
 So returning to the questions of Poincaré recurrence, what if there is some another non-observable degree of freedom (like the second bob in the coupled pendulum), that will make our system to dissipate and then get back to its normal motion repeatedly. And what if that second bob in our case is so heavy, that we can’t even observe its motion. Well, nobody knows this certainly, but this idea and its visual interpretation seemed to me interesting, and definitely worth sharing with others.

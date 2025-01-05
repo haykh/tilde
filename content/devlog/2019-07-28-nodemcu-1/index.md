@@ -98,13 +98,13 @@ Choose the name for your project and the relevant board (in my case it's `NodeMC
 {{< img
   src="images/step2.png"
   alt="step2"
-  style="width:60%;"
+  width="60%"
 >}}
 This will create a generic directory for your project and populate it with a bunch of service files and folders. We'll look at some of them shortly.
 {{< img
   src="images/files.png"
   alt="files"
-  style="width:40%;"
+  width="40%"
 >}}
 
 ##### 2. Heart of the code
@@ -158,7 +158,7 @@ Connect your NodeMCU through USB-microUSB adapter to your laptop and click `uplo
 {{< img
   src="images/upload.png"
   alt="upload"
-  style="width:40%;"
+  width="40%"
 >}}
 
 ##### 4. What have we just done?
@@ -178,7 +178,7 @@ You can also notice that we `print` something through the serial monitor, but ho
 {{< img
   src="images/serial.png"
   alt="upload"
-  style="width:80%;"
+  width="80%"
 >}}
 
 Now you should see that every 2 seconds Arduino prints something, in this case it prints `ON` and `OFF` as we specified in the code, isn't that lit? I usually use this `serial monitor` to debug the code, it comes in pretty useful.

@@ -34,7 +34,7 @@ This procedure is easy to be done if you consider the trajectory of an incoming 
 {{< img
   src="images/pic10.png"
   alt="pic10"
-  style="width:75%;"
+  width="75%"
 >}}
 
 At an any particular moment of time our shell is a sphere infalling with the speed of light. The horizon nonetheless exists firstly in the interior of the shell even before the shell itself meets it, so even before the BH is formed physically, there is a region of no escape. As one can accord from this diagram, there is a moment of time (red point in the picture below), when the shell enters the horizon. So this is the no-return point of time. Before shell meets the horizon, you can put spherical mirrors and reflect the shell, so that it’s not trapped inside the horizon and the BH is not formed. However, once the shell enters the horizon, there’s no way back, it’s doomed – you can do anything you want, the shell will collapse into the singularity anyway.
@@ -44,7 +44,7 @@ The one pretty crazy and nonintuitive thing to be concluded from this diagram is
 {{< img
   src="images/pic11.png"
   alt="pic11"
-  style="width:60%;"
+  width="60%"
 >}}
 
 Well, one can play around and suppose different scenarios in this geometry, like, whether someone can prevent the shell from falling still being inside the horizon, or can someone in the interior of the shell know whether the shell is collapsing etc. The only thing you should remember, is that any observer can only move inside the light cone, and you should also get used to {{< katex "r=const" true />}} and {{< katex "t=const" true />}} hyperspheres and these complicated infinities.

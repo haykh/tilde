@@ -1,14 +1,27 @@
-.image.captioned,
-video.captioned {
-  display: flex;
-}
+figure {
+  width: 100%;
 
-.caption small {
-  font-size: 1.0em;
-}
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 
-.caption {
-  padding: 0.2em 0.4em;
-  background: var(--md-ref-palette-neutral20);
-  border-radius: 0 0 4px 4px;
+    &.captioned {
+      display: flex;
+    }
+  }
+
+  .caption {
+    padding: 0.2em 0.4em;
+    background: var(--md-ref-palette-neutral20);
+    border-radius: 0 0 4px 4px;
+
+    small {
+      font-size: 1.0em;
+    }
+
+  }
 }

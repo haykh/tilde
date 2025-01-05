@@ -51,7 +51,7 @@ Now we need to somehow put this file into our Arduino SPI flash memory. And this
 {{< img
   src="images/flash.png"
   alt="flash"
-  style="width:60%;"
+  width="60%"
 >}}
 
 > If you don't have the appropriate board, you can easily install it by going to `Tools > Board > Board Manager...` and selecting the `esp8266` one. If you still struggle to `Verify` the code and get the `Error compiling ...` message, please check [this link](https://arduino-esp8266.readthedocs.io/en/latest/faq/a04-board-generic-is-unknown.html) for resolution.
@@ -179,7 +179,7 @@ Once the upload is done you can enter the following link in your browser `192.16
 {{< img
   src="images/upload.png"
   alt="upload"
-  style="width:80%;"
+  width="80%"
 >}}
 
 > Of course, since our humble server uses an `http` protocol, the browser complains that the connection is not secure.

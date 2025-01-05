@@ -39,9 +39,9 @@ And below is the formula and the plot representing the Maxwell-Boltzmann distrib
 {{< img
    src="images/pic2.webp"
    alt="pic2"
-   style="width:75%;background:white;"
+   style="background:white;"
+  width="75%"
 >}}
-    
 
 > Speaking more physically, the temperature is a factor showing how much work dA you should do in the adiabatic process ({{< katex "\mathrm{d}Q=0" true />}}, without energy inflow or outflow) to increase the entropy by {{< katex "\mathrm{d}S" true />}}, so that {{< katex "T\mathrm{d}S = -\mathrm{d}A" true />}}. The most important keyword in all this stuff is the equilibrium state of our system, which is strongly required for the distribution and all the following parameters like temperature, pressure etc. to be defined.
 
@@ -50,7 +50,8 @@ The distribution of an ideal gas, without any sort of interaction between partic
 {{< img
    src="images/pic3.webp"
    alt="pic3"
-   style="width:75%;background:white;"
+   style="background:white;"
+   width="75%"
 >}}
 
 So concluding, the temperature is simply a parameter of an energy distribution of our system in a thermal equilibrium. For Bose-Einstein (or Planck) distribution it shows how spread are the particles from the zero energy state. The larger the temperature of the photon gas, the more particles appear in high energy levels.

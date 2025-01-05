@@ -4,8 +4,10 @@
   {{ $caption := $.Get `caption` }}
   {{ $viewable := $.Get `viewable` | default false }}
   {{ $controls := $.Get `controls` | default false }}
+  {{ $width := $.Get `width` | default "100%" }}
+  {{ $width := $width | strings.TrimRight "%" | cast.ToFloat }}
   {{- with $i := $.Page.Resources.Get . }}
-    <figure class="figure" style="{{- $.Get `style` | safeCSS -}}margin:0 auto;">
+    <figure class="figure" style="margin:0 auto;">
       {{- if $viewable }}
         {{- $gallery := $.Get `gallery` | default `` }}
         <a href="{{ .RelPermalink }}" 
@@ -22,14 +24,17 @@
             <source type="video/webm" src="{{ .RelPermalink }}">
           </video>
         {{- else }}
-          {{- $newwidth := (math.Min $i.Width 900) | cast.ToInt -}}
-          {{- $webp := partial "img-convert.html" (dict "ImageSrc" $i "ImgParam" (printf "%dx webp q80" $newwidth)) -}}
-          <img 
-            class="image{{ if $.Get `caption`}} captioned{{end}}" 
-            src="{{ $webp }}" 
-            width="100%" height="100%" 
-            alt="{{ $alt }}"
-          />
+          {{- $newwidth := (math.Div (math.Mul 900.0 $width) 100.0) | cast.ToInt }}
+          {{- $webp := partial "img-convert.html" (dict "ImageSrc" $i "ImgParam" (printf "%dx webp q90" $newwidth)) -}}
+          {{- with $webp.img }}
+            <img 
+              style="{{- $.Get `style` | safeCSS -}}"
+              class="image{{ if $.Get `caption`}} captioned{{end}}" 
+              src="{{ .RelPermalink }}" 
+              width="{{ .Width }}" height="{{ .Height }}" 
+              alt="{{ $alt }}"
+            />
+          {{ end }}
         {{- end }}
       {{- if $viewable }}
         </a>

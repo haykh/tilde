@@ -8,4 +8,4 @@
   {{ $image = $image_url.RelPermalink }}             
 {{end}}
 
-{{return $image}}
+{{return (dict "src" $image "img" $image_url) }}
