@@ -7,14 +7,10 @@
 {{ partial "katex/assets/css" . }}
 {{ partial "katex/assets/js" . }}
 
-<script src="{{ `modules/fancybox/fancybox.umd.js` | relURL }}"></script>
+<script src="{{ `modules/fancybox/fancybox.umd.js` | relURL }}" defer></script>
+<script src="{{ `js/script.js` | relURL }}"></script>
 
-{{ with resources.Get "js/script.js" }}
-  {{ $opts := dict "minify" true }}
-  {{ with . | js.Build $opts | fingerprint }}
-    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
-  {{ end }}
-{{ end }}
+<link rel="stylesheet" href="{{ `modules/fancybox/fancybox.css` | relURL }}"/>
 
 </body>
 

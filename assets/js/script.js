@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   Fancybox.bind("[data-fancybox]", {
     Toolbar: {
       display: {
@@ -17,7 +17,5 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
   });
-  new Freezeframe('.overlay', {
-    overlay: true
-  });
+  console.log("Fancybox initialized");
 });
