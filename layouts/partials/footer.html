@@ -7,10 +7,37 @@
 {{ partial "katex/assets/css" . }}
 {{ partial "katex/assets/js" . }}
 
-<script src="{{ `modules/fancybox/fancybox.umd.js` | relURL }}" defer></script>
-<script src="{{ `js/script.js` | relURL }}"></script>
+{{ if .Page.Params.fancybox | default false }}
+  {{ with resources.Get `modules/fancybox/fancybox.umd.js` }}
+    {{ with . | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{ else }}
+      {{ errorf "Failed to process modules/fancybox/fancybox.umd.js" }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "Unable to find modules/fancybox/fancybox.umd.js" }}
+  {{ end }}
 
-<link rel="stylesheet" href="{{ `modules/fancybox/fancybox.css` | relURL }}"/>
+  {{ with resources.Get `js/script.js` }}
+    {{ with . | js.Build (dict "minify" true) | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{ else }}
+      {{ errorf "Failed to minify js/script.js" }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "Unable to find js/script.js" }}
+  {{ end }}
+
+  {{ with resources.Get "modules/fancybox/fancybox.css" }}
+    {{ with . | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{ else }}
+      {{ errorf "Failed to minify modules/fancybox/fancybox.css" }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "Unable to find modules/fancybox/fancybox.css" }}
+  {{ end }}
+{{ end }}
 
 </body>
 

@@ -116,4 +116,3 @@ We were soon picked up by another guy who drove us to the motel and showed the b
 
 ![pic4](/images/2014-turkey-travel/pic19.jpg)
 
-{{< load-photoswipe >}}

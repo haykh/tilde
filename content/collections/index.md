@@ -1,6 +1,7 @@
----
-title: "collections"
----
++++
+title = "collections"
+fancybox = true
++++
 
 ### Best scientific visualizations
 

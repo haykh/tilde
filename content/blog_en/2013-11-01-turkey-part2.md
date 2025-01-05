@@ -128,5 +128,4 @@ In the morning, again, we were amazingly fortunate! A guy heading to Yerevan tol
 
 ![pic4](/images/2014-turkey-travel/pic42.jpg)
 
-{{< load-photoswipe >}}
 

@@ -119,4 +119,3 @@ Here are a few tips I can think of, which are pretty obvious, until you realize 
 
 > Niagara Falls has this legendary boat called Maid of the Myst which approaches the main fall from below. A trip is like $20 per person, but there is a hack. You can actually go down the elevator to the pier all the way to the guy who checks the tickets. If you say something like, "oh, we have online tickets, let me grab the phone from my bag", he will most likely just let you go through without even checking (if he checks, just say, "oh, sry no connection", and buy the ticket online in a minute, it's not that hard).
 
-{{< load-photoswipe >}}
