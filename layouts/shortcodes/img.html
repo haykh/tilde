@@ -1,0 +1,50 @@
+{{- with $.Get `src` }}
+  {{ $iswebm := (or (findRE `\.gif$` .) (findRE `\.webm$` .)) }}
+  {{ $alt := $.Get `alt` | default (replaceRE `images/|\.png|\.jpg|\.gif|\.jpeg|\.webm|\.webp` `` .) }}
+  {{ $caption := $.Get `caption` }}
+  {{ $viewable := $.Get `viewable` | default false }}
+  {{ $controls := $.Get `controls` | default false }}
+  {{- with $i := $.Page.Resources.Get . }}
+    <figure class="figure" style="{{- $.Get `style` | safeCSS -}}margin:0 auto;">
+      {{- if $viewable }}
+        {{- $gallery := $.Get `gallery` | default `` }}
+        <a href="{{ .RelPermalink }}" 
+            data-fancybox="{{ $gallery }}"
+            data-caption="{{ $caption | markdownify }}">
+      {{- end }}
+        {{- if $iswebm }}
+          <video 
+            class="video{{ if $.Get `caption`}} captioned{{end}}"
+            autoplay loop muted {{ if $controls }}controls{{end}} 
+            width="100%" height="100%" 
+            alt="{{ $alt }}"
+          >
+            <source type="video/webm" src="{{ .RelPermalink }}">
+          </video>
+        {{- else }}
+          {{- $newwidth := (math.Min $i.Width 900) | cast.ToInt -}}
+          {{- $webp := partial "img-convert.html" (dict "ImageSrc" $i "ImgParam" (printf "%dx webp q80" $newwidth)) -}}
+          <img 
+            class="image{{ if $.Get `caption`}} captioned{{end}}" 
+            src="{{ $webp }}" 
+            width="100%" height="100%" 
+            alt="{{ $alt }}"
+          />
+        {{- end }}
+      {{- if $viewable }}
+        </a>
+      {{- end }}
+      {{- if $caption }}
+        <figcaption class="caption">
+          <small>
+            {{ $.Get `caption` | markdownify }}
+          </small>
+        </figcaption>
+      {{- end }}
+    </figure>
+  {{- else }}
+    {{- errorf "The %q shortcode did not find the image %s" $.Name . }}
+  {{- end }}
+{{- else }}
+  {{- errorf "The %q shortcode requires `src`" $.Name }}
+{{- end }}

@@ -1,0 +1,50 @@
+pre code {
+  background: none;
+  font-size: 0.9em;
+}
+
+p > code, li > code {
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  background-color: var(--md-ref-palette-neutral-variant20);
+}
+
+blockquote > p > code {
+  background-color: var(--md-ref-palette-secondary30);
+}
+
+pre {
+  line-height: 1.2em;
+}
+
+pre code {
+  white-space: pre-wrap;
+}
+
+code {
+  font-family: var(--font-family-monospace);
+  font-optical-sizing: auto;
+  font-size: 85%;
+}
+
+.highlight {
+  background: #282a36;
+  font-family: var(--font-family-monospace);
+  margin: 25px 0px 25px 0px;
+  overflow: auto;
+}
+
+.highlight pre,
+.highlight>div {
+  margin: 0;
+  background: none !important;
+}
+
+.highlight>pre {
+  padding: 10px 20px 10px 26px;
+}
+
+.highlight td {
+  padding: 10px 0px 10px 0px !important;
+}
+

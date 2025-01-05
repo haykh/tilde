@@ -5,6 +5,9 @@
   {{ .Content }}
   {{ end }}
 
+  <h1 style="text-decoration:underline;text-align: center">** Site is under construction **</h1>
+  <h2 style="text-align: center">Some of the blogposts are not rendered properly</h2>
+
   {{ $pages := .Pages }}
   {{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
   {{ range (.Site.Params.blogs) }}
@@ -31,20 +34,3 @@
   {{ end }}
 </div>
 {{ partial "footer.html" . }}
-
-{{/* {{ $ageDays := div (sub now.Unix .Date.Unix) 86400 }}
-{{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
-<span class="date">
-
-  {{ if eq $ageDays 0 }}
-  today
-  {{ else if lt $ageDays 31 }}
-  {{ $ageDays }}
-  {{ cond (eq $ageDays 1) "day" "days"}}
-  ago
-  {{ else }}
-  {{ $ageMonths }}
-  {{ cond (eq $ageMonths 1) "month" "months" }}
-  ago
-  {{ end }}
-</span> */}}

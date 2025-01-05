@@ -1,0 +1,10 @@
+summary {
+  cursor: pointer;
+}
+
+details[open] summary,
+summary:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+}
+

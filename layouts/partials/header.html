@@ -3,16 +3,34 @@
 
 <head>
 
-  <link rel="manifest" href="/images/site.webmanifest">
+  <link rel="manifest" href="{{ `images/site.webmanifest` | relURL }}">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description"
     content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.Description }}{{ end }}">
-  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
-  <link rel="icon" type="image/png" href="/favicon/favicon.png">
 
+  <link rel="icon" type="image/svg+xml" href="{{ `favicon/favicon.svg` | relURL }}">
+  <link rel="icon" type="image/png" href="{{ `favicon/favicon.png` | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Slabo+27px&display=swap" rel="stylesheet">
+
+  <link
+    rel="stylesheet"
+    href="{{ `modules/fancybox/fancybox.css` | relURL }}"
+  />
+
+  {{ with resources.Get "scss/style.scss" | toCSS (dict 
+    "transpiler" "libsass" 
+    "targetPath" "css/style.css"
+    "includePaths" (slice "assets/scss")
+    ) | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ else }}
+    {{ errorf "Failed to process SCSS for style.scss" }}
+  {{ end }}
 
   <title>
     {{ if .Page.IsPage }}
@@ -26,21 +44,45 @@
       ~{{ replace (lower .Page.RelPermalink) "_" ":" }}
     {{ end }}
   </title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.1/photoswipe.min.css"
-    integrity="sha256-sCl5PUOGMLfFYctzDW3MtRib0ctyUvI9Qsmq2wXOeBY=" crossorigin="anonymous" />
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.1/default-skin/default-skin.min.css"
-    integrity="sha256-BFeI1V+Vh1Rk37wswuOYn5lsTcaU96hGaI7OUVCLjPc=" crossorigin="anonymous" />
 
-  <link rel="stylesheet" href="{{ "/css/gallery.css" | relURL }}">
-  {{ range .Site.Params.customCSS -}}
-  <link rel="stylesheet" href="{{ . | absURL }}">
-  {{- end }}
-  {{ partial "head_custom.html" . }}
+  <header>
+    <nav>
+      <ul>
+        {{ $title := lower .Title }}
+        {{ $section := lower .Section }}
+        <li class="pull-left {{ if .IsHome }}current{{ end }}">
+          <a href="{{ .Site.BaseURL }}">{{ lower .Site.Title}}</a>
+        </li>
+        {{ range .Site.Menus.main }}
+        {{ $name := replace (lower .Name) ":" "_" }}
+        <li
+          class="pull-left {{ if eq $name $title }}current{{ else if eq $section $name }}current{{ else if eq $title (pluralize $name) }}current{{ end }}">
+          <a href="{{ .ConfiguredURL }}">~/{{ lower .Name }}</a>
+        </li>
+        {{end}}
+      
+      {{ $url := lower .Page.RelPermalink }}
+      {{ $about := "/about/" }}
+      {{ range .Site.Menus.about }}
+        <li class="pull-right {{ if eq $url $about }}current{{ end }}">
+          <a href="{{ .ConfiguredURL }}">/usr/{{ lower .Name }}</a>
+        </li>
+      {{ end }}
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.6/dist/katex.min.css"
-    integrity="sha384-ZPe7yZ91iWxYumsBEOn7ieg8q/o+qh/hQpSaPow8T6BwALcXSCS6C6fSRPIAnTQs" crossorigin="anonymous">
-  <link rel="stylesheet" href={{ "/css/style.css" | relURL }} />
+      {{ range $page := .Site.Menus.mount }}
+      <li class="pull-right">
+        <a href="{{ .ConfiguredURL }}">/mnt/{{ lower .Name }}</a>
+      </li>
+      {{ end }}
+
+      {{ range $page := .Site.Menus.extern }}
+      <li class="pull-right">
+        <a href="{{ .ConfiguredURL }}">/ext/{{ lower .Name }}</a>
+      </li>
+      {{ end }}
+      </ul>
+    </nav>
+  </header>
 </head>
 
 <body>

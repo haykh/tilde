@@ -1,0 +1,3 @@
+- [x] GIF controller (`gifcontrols=true`)
+- [ ] image gallery
+- [ ] footnote

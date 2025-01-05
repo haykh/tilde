@@ -26,7 +26,7 @@
   <p class="terms">
     {{ range $i := (slice "categories" "tags") }}
     {{ with ($.Param $i) }}
-    {{ $i | title }}: {{ range $k := . }}<a href="{{ relURL (print " /" $i "/" $k | urlize) }}">{{$k}}</a> {{ end }}
+    {{ $i | title }}: {{ range $k := . }}<a href="{{ printf "tags/%s" $k | relURL }}">{{$k}}</a> {{ end }}
     {{ end }}
     {{ end }}
   </p>
@@ -38,7 +38,7 @@
 <div class="content-wrapper">
   <main>
     {{ .Content }}
-    <a href="/">cd ~</a>
+    <a class="back-to-top" href="{{ .Site.BaseURL }}">cd ~</a>
   </main>
 </div>
 {{ partial "footer.html" . }}

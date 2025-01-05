@@ -1,0 +1,14 @@
+.image.captioned,
+video.captioned {
+  display: flex;
+}
+
+.caption small {
+  font-size: 1.0em;
+}
+
+.caption {
+  padding: 0.2em 0.4em;
+  background: var(--md-ref-palette-neutral20);
+  border-radius: 0 0 4px 4px;
+}

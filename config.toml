@@ -1,79 +1,82 @@
-baseURL                    = 'https://haykh.github.io/tilde/'
-enableEmoji                = true
-footnotereturnlinkcontents = "↩"
-ignoreFiles                = ["\\.Rmd$", "_files$", "_cache$"]
-languageCode               = "en-us"
-title                      = "~/"
+baseURL      = "https://haykh.github.io/tilde/"
+languageCode = "en-us"
+title        = "~/"
+enableEmoji  = true
 
-staticDir = "static"
+# pluralizeListTitles = false
 
-pluralizeListTitles = false
-canonifyURLs        = true
+# footnotereturnlinkcontents = "↩"
+# ignoreFiles                = ["\\.Rmd$", "_files$", "_cache$"]
+# canonifyURLs = true
 
-[markup.goldmark.renderer]
-unsafe = true
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
 
-[markup.highlight]
-anchorLineNos      = false
-codeFences         = true
-guessSyntax        = false
-hl_Lines           = ""
-lineAnchors        = ""
-lineNoStart        = 1
-lineNos            = false
-lineNumbersInTable = true
-noClasses          = true
-style              = "dracula"
-tabWidth           = 2
+  [markup.highlight]
+    anchorLineNos      = false
+    codeFences         = true
+    guessSyntax        = false
+    hl_Lines           = ""
+    lineAnchors        = ""
+    lineNoStart        = 1
+    lineNos            = false
+    lineNumbersInTable = true
+    noClasses          = true
+    style              = "dracula"
 
 [permalinks]
-devlog      = "/devlog/:year/:month/:day/:slug/"
-blog_en     = "/blog_en/:year/:month/:day/:slug/"
-blog_ru     = "/blog_ru/:year/:month/:day/:slug/"
-collections = "/collections.md"
-about       = "/about.md"
+  devlog      = "/devlog/:year/:month/:day/:slug/"
+  blog_en     = "/blog_en/:year/:month/:day/:slug/"
+  blog_ru     = "/blog_ru/:year/:month/:day/:slug/"
+  collections = "/collections"
+  about       = "/about.md"
 
 [[menu.main]]
-name   = "devlog"
-url    = "/devlog/"
-weight = 1
+  name   = "devlog"
+  url    = "/devlog/"
+  weight = 1
 
 [[menu.main]]
-name   = "blog:en"
-url    = "/blog_en/"
-weight = 2
+  name   = "blog:en"
+  url    = "/blog_en/"
+  weight = 2
 
 [[menu.main]]
-name   = "blog:ru"
-url    = "/blog_ru/"
-weight = 3
+  name   = "blog:ru"
+  url    = "/blog_ru/"
+  weight = 3
 
 [[menu.main]]
-name   = "tags"
-url    = "/tags/"
-weight = 4
-
-# [[menu.extern]]
-#   name = "ratings"
-#   url = "https://iownmydata.herokuapp.com/"
-#   weight = 6
-
-[[menu.mount]]
-name   = "collections"
-url    = "/collections/"
-weight = 6
+  name   = "tags"
+  url    = "/tags/"
+  weight = 4
 
 [[menu.about]]
-name   = "about"
-url    = "/about/"
-weight = 5
+  name   = "about"
+  url    = "/about/"
+  weight = 5
+
+[[menu.mount]]
+  name   = "collections"
+  url    = "/collections/"
+  weight = 6
 
 [params]
-prefix      = "tilde"
-customCSS   = ["css/theme-override.css"]
-blogs       = ["devlog", "blog:en", "blog:ru"]
-description = "A simple, minimal blog for those who love text."
-footer      = "-- <a href='https://github.com/haykh'>@morninbru</a>"
+  prefix    = "tilde"
+  customCSS = ["css/theme-override.css"]
+  blogs     = ["devlog", "blog:en", "blog:ru"]
+  footer    = "-- [@morninbru](https://github.com/haykh)"
 
-[params.plugins]
-useKatex = true
+  [params.icons]
+    throw_on_error = true
+
+[module]
+  [[module.imports]]
+    path = 'github.com/hugomods/katex'
+  [[module.imports]]
+    path = 'github.com/hugomods/icons/vendors/font-awesome'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'

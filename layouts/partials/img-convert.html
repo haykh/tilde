@@ -1,0 +1,11 @@
+{{ $image := "" }} 
+
+{{ $image_url := .ImageSrc }}
+{{ $img_param := .ImgParam }}
+
+{{ if $image_url }} 
+  {{ $image_url = $image_url.Resize $img_param }}
+  {{ $image = $image_url.RelPermalink }}             
+{{end}}
+
+{{return $image}}
