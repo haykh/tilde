@@ -28,12 +28,17 @@
  
  
  
- &lt;figure class="figure" style="margin:0 auto;">&lt;img 
+ 
+ 
+ &lt;figure class="figure" style="margin:0 auto;">
+ &lt;img 
+ style=""
  class="image" 
- src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu16052315009106866226.webp" 
- width="100%" height="100%" 
+ src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu2830095455957247939.webp" 
+ width="900" height="513" 
  alt="pic1"
  />
+ 
  &lt;/figure>
 
 &lt;p>So firstly, as always, I&amp;rsquo;ll need to do a small off-topic to make several important notes about related topics, that I&amp;rsquo;ll use later.&lt;/p></description></item><item><title>Penrose diagrams - quick review [part 2]</title><link>https://haykh.github.io/tilde/blog_en/2013/11/28/penrose-diagrams-quick-review-part-2/</link><pubDate>Thu, 28 Nov 2013 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2013/11/28/penrose-diagrams-quick-review-part-2/</guid><description>&lt;p>In this post I’ll finish my brief introduction to Penrose diagrams and the process of compactification. &lt;a href="https://haykh.github.io/tilde/blog_en/2013/11/27/penrose-diagrams-quick-review-part-1/">Last time&lt;/a> we found out how to compactify the free space, and this simple trick helped us to represent infinite trajectories (four-dimensional) on our limited plot. Now we’ll try to build this kind of Carter-Penrose diagram for more physically interesting cases and analyze what we got.&lt;/p>
@@ -88,12 +93,17 @@
  
  
  
- &lt;figure class="figure" style="width:50%;margin:0 auto;">&lt;img 
+ 
+ 
+ &lt;figure class="figure" style="margin:0 auto;">
+ &lt;img 
+ style=""
  class="image" 
- src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu4292960816488867037.webp" 
- width="100%" height="100%" 
+ src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu8019567032566215553.webp" 
+ width="450" height="550" 
  alt="pic1"
  />
+ 
  &lt;/figure>
 
 &lt;p>First one needs to import this library by using:&lt;/p>

@@ -39,6 +39,8 @@
  
  
  
+ 
+ 
  &lt;figure class="figure" style="margin:0 auto;">
  &lt;video 
  class="video captioned"
@@ -65,6 +67,8 @@
 &lt;p>And again, since we&amp;rsquo;re lazy and don&amp;rsquo;t want to tether Arduino too much, we&amp;rsquo;ll just do it once to upload &amp;ldquo;the uploader&amp;rdquo; itself, an &lt;code>html&lt;/code> website that will serve as a file uploader in the future! And then we&amp;rsquo;ll teach Arduino how to treat the uploaded files and write them to SPIFFS. For more details you can actually read this &lt;a href="https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html">guy&lt;/a> who seems to understand a lot more in the matter than I do. And here I&amp;rsquo;ll just try to adapt his solution to a more user-friendly manner and finally provide you a promised over-the-air debugger!&lt;/p>
 &lt;p>Now this might sound a bit tricky and difficult, and it actually is&amp;hellip; But bare with me, as the results totally worth it! Let&amp;rsquo;s move on.&lt;/p>
 
+ 
+ 
  
  
  
@@ -101,12 +105,17 @@
  
  
  
- &lt;figure class="figure" style="width:50%;margin:0 auto;">&lt;img 
+ 
+ 
+ &lt;figure class="figure" style="margin:0 auto;">
+ &lt;img 
+ style=""
  class="image" 
- src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu4292960816488867037.webp" 
- width="100%" height="100%" 
+ src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu8019567032566215553.webp" 
+ width="450" height="550" 
  alt="pic1"
  />
+ 
  &lt;/figure>
 
 &lt;p>First one needs to import this library by using:&lt;/p>
