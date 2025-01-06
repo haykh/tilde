@@ -9,7 +9,15 @@
   <h2 style="text-align: center">Some of the blogposts are not rendered properly</h2>
 
   {{ $pages := .Pages }}
-  {{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+  {{- if .IsHome -}}
+    {{ $pages = .Site.RegularPages }}
+  {{- else -}}
+    {{- if not .IsSection -}}
+      <h2>posts with tag 
+        <span class="active-tag">{{ math.Add "`" .Name "`" | markdownify }}</span>
+      </h2>
+    {{- end -}}
+  {{- end -}}
   {{ range (.Site.Params.blogs) }}
   {{ $blog := . }}
   {{ $posts := where (where $pages "Section" "!=" "") "Params.blog" "==" $blog }}

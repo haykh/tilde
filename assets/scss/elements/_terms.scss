@@ -2,3 +2,10 @@
   font-family: var(--font-family-monospace);
   font-size: 85%;
 }
+
+.active-tag {
+  padding: 0.1em 0.2em;
+  border-radius: 0.25em;
+  color: var(--md-ref-palette-tertiary80);
+  background-color: var(--md-ref-palette-neutral20);
+}
