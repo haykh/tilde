@@ -17,62 +17,64 @@
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#6272a4">&lt;/span>&lt;span style="color:#ff79c6">print&lt;/span> &lt;span style="color:#ff79c6">*&lt;/span>, &lt;span style="color:#bd93f9">0.1&lt;/span> &lt;span style="color:#ff79c6">+&lt;/span> &lt;span style="color:#bd93f9">0.2&lt;/span>
 &lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#6272a4">! 0.300000012
 &lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>But why? Typical answer I got when asking people about this is, well, &amp;ldquo;what a silly question, that just a roundoff error or a precision for you arythmetic&amp;rdquo;&amp;hellip;&lt;/p></description></item><item><title>Road trip in the Eastern US [or] Parks and falls, y'all</title><link>https://haykh.github.io/tilde/blog_en/2019/08/12/road-trip-in-the-eastern-us-or-parks-and-falls-yall/</link><pubDate>Mon, 12 Aug 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2019/08/12/road-trip-in-the-eastern-us-or-parks-and-falls-yall/</guid><description>&lt;p>You know that I hate traveling right? You might also know that I love doing things I hate the most. Anyway, recently I&amp;rsquo;ve decided to do the craziest road trip on a rented car with Arina and two of my friends. The trip itself took about 2300 miles (3700 km), 5 days, 11 states (NJ, MD, VA, WV, NC, TN, KY, OH, NY, MA, CT) and tons of cold beverages (including alcoholic). Here I&amp;rsquo;ll share a few thoughts and tons of photos on this amazing trip.&lt;/p></description></item><item><title>About "IT" [or] Don’t expect what IT’s not</title><link>https://haykh.github.io/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/</link><pubDate>Sun, 08 Oct 2017 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/</guid><description>&lt;p>If you want a quick opinion — it’s absolutely worth watching, but don’t expect a masterpiece or anything special. “It” is more a tribute movie to King, the 80’s and to what used to terrify kids back then. The film was never designed to be a horror movie, so no wonder it didn’t work as one. But otherwise, the atmosphere, the picture and setting were really good. For more words on that keep reading!&lt;/p>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;img 
+&lt;figure class="figure" style="margin:0 auto;">&lt;picture 
+ class="image">&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/images/pic1_hu1308984416961450209.webp"
+ media="(min-width: 900px)"
  style=""
- class="image" 
- src="https://haykh.github.io/tilde/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/images/pic1_hu1308984416961450209.webp" 
- width="900" height="450" 
+ />&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/images/pic1_hu12506301659760957645.webp"
+ media="(min-width: 700px)"
+ style=""
+ />&lt;img
+ src="https://haykh.github.io/tilde/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/images/pic1_hu1889443082836147073.webp"
  alt="pic1"
- />
- 
- &lt;/figure></description></item><item><title>GRE Physics imho</title><link>https://haykh.github.io/tilde/blog_en/2014/01/24/gre-physics-imho/</link><pubDate>Fri, 24 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/24/gre-physics-imho/</guid><description>&lt;p>Due to many-many-many (about 2) requests from my friends and faculty mates, finally, I’m writing this post now, as the dates of the GRE subject tests are getting closer and closer (first quarter of April).&lt;/p>
+ style=""
+ />&lt;/picture>&lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2017/10/08/about-it-or-dont-expect-what-its-not/images/pic1.png" 
+ download="images/pic1.png">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;/figure></description></item><item><title>GRE Physics imho</title><link>https://haykh.github.io/tilde/blog_en/2014/01/24/gre-physics-imho/</link><pubDate>Fri, 24 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/24/gre-physics-imho/</guid><description>&lt;p>Due to many-many-many (about 2) requests from my friends and faculty mates, finally, I’m writing this post now, as the dates of the GRE subject tests are getting closer and closer (first quarter of April).&lt;/p>
 &lt;p>As my specialization is physics and I’m applying to the graduate schools in the US, I was required to pass the GRE physics test. Due to idiocy of the Armenian government, I’m only allowed to enter top 10 universities of the world. So I really wanted to get as much as I can, in order to have at least any chance to enter.&lt;/p>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;img 
+&lt;figure class="figure" style="margin:0 auto;">&lt;picture 
+ class="image">&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2014/01/24/gre-physics-imho/images/pic1_hu13307395949663551750.webp"
+ media="(min-width: 900px)"
  style=""
- class="image" 
- src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/24/gre-physics-imho/images/pic1_hu13307395949663551750.webp" 
- width="900" height="407" 
- alt="pic1"
- />
- 
- &lt;/figure></description></item><item><title>The Unruh effect [or] On the beauty of theoretical physics [part 2]</title><link>https://haykh.github.io/tilde/blog_en/2014/01/16/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-2/</link><pubDate>Thu, 16 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/16/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-2/</guid><description>&lt;p>&lt;a href="https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/">Last time&lt;/a> in my post I introduced two basic ideas that are strongly required to know in order to understand my further review. Firstly, we understood that our ordinary concept of vacuum is not quite correct, as basic vacuum is full of pairs of creating and annihilating particles (likewise to electron-positron pairs) on extremely tiny scales, caused by the quantum fluctuations of some hypothetic field. Secondly, it was important to grasp that the temperature is a statistical characteristic of a distribution, not a property of a single particle. And actually the temperature shows how far particles can get from the zero energy level.&lt;/p></description></item><item><title>The Unruh effect [or] On the beauty of theoretical physics [part 1]</title><link>https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/</link><pubDate>Wed, 01 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/</guid><description>&lt;p>This post is intended to introduce in a popular way the effect from quantum field theory to those, who are not even familiar with theoretical physics. I will try to demonstrate the physical beauty of the so-called Unruh effect and will try to give an idea how this effect is related to, say, the Sokolov-Ternov effect from quantum electrodynamics and the Hawking radiation of black holes.&lt;/p>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;img 
+ />&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2014/01/24/gre-physics-imho/images/pic1_hu15332809641949081924.webp"
+ media="(min-width: 700px)"
  style=""
- class="image" 
- src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu2830095455957247939.webp" 
- width="900" height="513" 
+ />&lt;img
+ src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/24/gre-physics-imho/images/pic1_hu302639496755639990.webp"
  alt="pic1"
- />
- 
- &lt;/figure>
-
+ style=""
+ />&lt;/picture>&lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/01/24/gre-physics-imho/images/pic1.webp" 
+ download="images/pic1.webp">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;/figure></description></item><item><title>The Unruh effect [or] On the beauty of theoretical physics [part 2]</title><link>https://haykh.github.io/tilde/blog_en/2014/01/16/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-2/</link><pubDate>Thu, 16 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/16/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-2/</guid><description>&lt;p>&lt;a href="https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/">Last time&lt;/a> in my post I introduced two basic ideas that are strongly required to know in order to understand my further review. Firstly, we understood that our ordinary concept of vacuum is not quite correct, as basic vacuum is full of pairs of creating and annihilating particles (likewise to electron-positron pairs) on extremely tiny scales, caused by the quantum fluctuations of some hypothetic field. Secondly, it was important to grasp that the temperature is a statistical characteristic of a distribution, not a property of a single particle. And actually the temperature shows how far particles can get from the zero energy level.&lt;/p></description></item><item><title>The Unruh effect [or] On the beauty of theoretical physics [part 1]</title><link>https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/</link><pubDate>Wed, 01 Jan 2014 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/</guid><description>&lt;p>This post is intended to introduce in a popular way the effect from quantum field theory to those, who are not even familiar with theoretical physics. I will try to demonstrate the physical beauty of the so-called Unruh effect and will try to give an idea how this effect is related to, say, the Sokolov-Ternov effect from quantum electrodynamics and the Hawking radiation of black holes.&lt;/p>
+&lt;figure class="figure" style="margin:0 auto;">&lt;picture 
+ class="image">&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu2830095455957247939.webp"
+ media="(min-width: 900px)"
+ style=""
+ />&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu12991571001268578661.webp"
+ media="(min-width: 700px)"
+ style=""
+ />&lt;img
+ src="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1_hu7962326310765161239.webp"
+ alt="pic1"
+ style=""
+ />&lt;/picture>&lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/01/01/the-unruh-effect-or-on-the-beauty-of-theoretical-physics-part-1/images/pic1.jpg" 
+ download="images/pic1.jpg">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;/figure>
 &lt;p>So firstly, as always, I&amp;rsquo;ll need to do a small off-topic to make several important notes about related topics, that I&amp;rsquo;ll use later.&lt;/p></description></item><item><title>Penrose diagrams - quick review [part 2]</title><link>https://haykh.github.io/tilde/blog_en/2013/11/28/penrose-diagrams-quick-review-part-2/</link><pubDate>Thu, 28 Nov 2013 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_en/2013/11/28/penrose-diagrams-quick-review-part-2/</guid><description>&lt;p>In this post I’ll finish my brief introduction to Penrose diagrams and the process of compactification. &lt;a href="https://haykh.github.io/tilde/blog_en/2013/11/27/penrose-diagrams-quick-review-part-1/">Last time&lt;/a> we found out how to compactify the free space, and this simple trick helped us to represent infinite trajectories (four-dimensional) on our limited plot. Now we’ll try to build this kind of Carter-Penrose diagram for more physically interesting cases and analyze what we got.&lt;/p>
 &lt;h2 id="compactification-and-penrose-diagrams">Compactification and Penrose Diagrams&lt;/h2>
 &lt;p>Ok, we’re now armed with our 

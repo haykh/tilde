@@ -15,29 +15,22 @@
 &lt;/ol>
 &lt;p>In this lesson we will learn how to connect to our Arduino through WiFi network, as well as program it over-the-air. Being tethered sucks, doesn&amp;rsquo;t it? This thing is crucial if you&amp;rsquo;ve already placed your Arduino inside a case, or into an evil robotic brain you&amp;rsquo;re making in your backyard and it&amp;rsquo;s no longer reachable through a USB adapter, but you still want to be able to tweak the code if needed.&lt;/p>
 &lt;p>Of course, you can find dozens of nice tutorials online on how to do this, but here I will teach you one bonus thing which I actually couldn&amp;rsquo;t find online myself (over-the-air &lt;code>serial monitor&lt;/code>).&lt;/p>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;video 
+&lt;figure class="figure" style="margin:0 auto;">&lt;video 
  class="video captioned"
  autoplay loop muted 
- width="100%" height="100%" 
- alt="OTA-setting"
- >
+ width="900"
+ alt="OTA-setting">
  &lt;source type="video/webm" src="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/images/result.webm">
- &lt;/video>
- &lt;figcaption class="caption">
+ &lt;/video>&lt;a href="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/images/result.webm" 
+ download="images/result.webm">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;figcaption class="caption">
  &lt;small>
  This is the final result of this lesson which you will see in your serial monitor (yes, my wifi &lt;code>SSID&lt;/code> is &lt;code>DIReX&lt;/code>, and, no, I couldn&amp;rsquo;t have come up with anything better).
  &lt;/small>
- &lt;/figcaption>
- &lt;/figure></description></item><item><title>IOT for dummies | part 3 [or] Putting files into SPIFFS</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+ &lt;/figcaption>&lt;/figure></description></item><item><title>IOT for dummies | part 3 [or] Putting files into SPIFFS</title><link>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</link><pubDate>Mon, 29 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/</guid><description>&lt;p>All lessons (and the project &lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/">First steps&lt;/a>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/">Coding over-the-air&lt;/a>&lt;/li>
@@ -48,29 +41,22 @@
 &lt;p>If we want our Arduino to work as a fully functional server we need to teach it how to upload and write files to the non-volatile memory, namely the &lt;code>html&lt;/code> pages, &lt;code>js&lt;/code> scripts, databases, etc.&lt;/p>
 &lt;p>And again, since we&amp;rsquo;re lazy and don&amp;rsquo;t want to tether Arduino too much, we&amp;rsquo;ll just do it once to upload &amp;ldquo;the uploader&amp;rdquo; itself, an &lt;code>html&lt;/code> website that will serve as a file uploader in the future! And then we&amp;rsquo;ll teach Arduino how to treat the uploaded files and write them to SPIFFS. For more details you can actually read this &lt;a href="https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html">guy&lt;/a> who seems to understand a lot more in the matter than I do. And here I&amp;rsquo;ll just try to adapt his solution to a more user-friendly manner and finally provide you a promised over-the-air debugger!&lt;/p>
 &lt;p>Now this might sound a bit tricky and difficult, and it actually is&amp;hellip; But bare with me, as the results totally worth it! Let&amp;rsquo;s move on.&lt;/p>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;video 
+&lt;figure class="figure" style="margin:0 auto;">&lt;video 
  class="video captioned"
  autoplay loop muted 
- width="100%" height="100%" 
- alt="result-pt3"
- >
+ width="900"
+ alt="result-pt3">
  &lt;source type="video/webm" src="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/images/result.webm">
- &lt;/video>
- &lt;figcaption class="caption">
+ &lt;/video>&lt;a href="https://haykh.github.io/tilde/tilde/devlog/2019/07/29/iot-for-dummies-part-3-or-putting-files-into-spiffs/images/result.webm" 
+ download="images/result.webm">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;figcaption class="caption">
  &lt;small>
  So the result for this lesson would be to set up a server that will handle file uploading to the SPIFFS memory.
  &lt;/small>
- &lt;/figcaption>
- &lt;/figure></description></item><item><title>IOT for dummies | part 1 [or] First steps</title><link>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</guid><description>&lt;p>All lessons (and the project &lt;a href="files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
+ &lt;/figcaption>&lt;/figure></description></item><item><title>IOT for dummies | part 1 [or] First steps</title><link>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/devlog/2019/07/28/iot-for-dummies-part-1-or-first-steps/</guid><description>&lt;p>All lessons (and the project &lt;a href="files/lesson-1_files.zip">files&lt;/a>):&lt;/p>
 &lt;ol>
 &lt;li>&lt;strong>First steps&lt;/strong>&lt;/li>
 &lt;li>&lt;a href="https://haykh.github.io/tilde/devlog/2019/07/29/iot-for-dummies-part-2-or-coding-over-the-air/">Coding over-the-air&lt;/a>&lt;/li>
@@ -81,32 +67,23 @@
 &lt;blockquote>
 &lt;p>Russian manual can be found &lt;a href="files/GenRel_manual.pdf">here&lt;/a>.&lt;/p>
 &lt;/blockquote>
-
- 
- 
- 
- 
- 
- 
- 
- &lt;figure class="figure" style="margin:0 auto;">
- &lt;img 
+&lt;figure class="figure" style="margin:0 auto;">&lt;picture 
+ class="image">&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu8019567032566215553.webp"
+ media="(min-width: 900px)"
  style=""
- class="image" 
- src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu8019567032566215553.webp" 
- width="450" height="550" 
+ />&lt;source
+ srcset="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu10171625917817343525.webp"
+ media="(min-width: 700px)"
+ style=""
+ />&lt;img
+ src="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1_hu15733847943194299807.webp"
  alt="pic1"
- />
- 
- &lt;/figure>
-
-&lt;p>First one needs to import this library by using:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-mathematica" data-lang="mathematica">&lt;span style="display:flex;">&lt;span>Get[&lt;span style="color:#f1fa8c">&amp;#34;full/path/to/GenRel.m&amp;#34;&lt;/span>]
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>or simply:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-mathematica" data-lang="mathematica">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#ff79c6">&amp;lt;&amp;lt;&lt;/span> full&lt;span style="color:#ff79c6">/&lt;/span>path&lt;span style="color:#ff79c6">/&lt;/span>to&lt;span style="color:#ff79c6">/&lt;/span>GenRel.m
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The following text should appear after that:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-mathematica" data-lang="mathematica">&lt;span style="display:flex;">&lt;span>&amp;#34;GenRel functions are: IMetric, Christoffel, ChristoffelCmp, RiemannCmp,
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>Riemann, Ricci, SCurvature, EinsteinTensor, SqRicci, SqRiemann.&amp;#34;
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>Enter helpGenRel for this list of funcions
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>These are all the functions represented in this library.&lt;/p></description></item></channel></rss>
+ style=""
+ />&lt;/picture>&lt;a href="https://haykh.github.io/tilde/tilde/devlog/2013/11/20/manual-for-the-genrel.m-library/images/pic1.jpeg" 
+ download="images/pic1.jpeg">
+ &lt;span class="download">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>&lt;/svg>
+ &lt;/span>
+ &lt;/a>&lt;/figure>
+&lt;p>First one needs to import this library by using:&lt;/p></description></item></channel></rss>
