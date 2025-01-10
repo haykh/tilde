@@ -1,14 +1,18 @@
 {{ partial "header.html" . }}
 
-<div class="terms-sized">
-  {{ $terms := .Data.Terms }}
-  {{ $index := 0 }}
-  {{ range $data := $terms }}
-  <a class="tag" data-count="{{.Count}}" href="{{ .Page.Permalink }}">{{ .Page.Title }}</a>
-  ({{.Count}})
-  {{ $index = (add $index 1) }}
-  {{ if lt $index (len $terms)}},{{ end }}
-  {{ end }}
+<div class="content-wrapper">
+  <main>
+    <div class="terms-sized">
+      {{ $terms := .Data.Terms }}
+      {{ $index := 0 }}
+      {{ range $data := $terms }}
+      <a class="tag" data-count="{{.Count}}" href="{{ .Page.Permalink }}">{{ .Page.Title }}</a>
+      ({{.Count}})
+      {{ $index = (add $index 1) }}
+      {{ if lt $index (len $terms)}},{{ end }}
+      {{ end }}
+    </div>
+  </main>
 </div>
 
 <script type="text/javascript">

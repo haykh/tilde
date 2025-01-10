@@ -1,3 +1,6 @@
 - [x] GIF controller (`gifcontrols=true`)
-- [ ] image gallery
+- [x] image gallery
 - [ ] footnote
+- [x] h titles -> responsive anchors
+- [x] responsive tags page
+- [ ] responsive images

@@ -1,0 +1,27 @@
+{{- with $imgsrc := $.Get `src` -}}
+  {{- with $label := $.Get `label` -}}
+    <figure class="figure" style="margin:0 auto;">
+    <div class="titleimage-container">
+    {{- if strings.HasPrefix $imgsrc "http" -}}
+      {{- with resources.GetRemote $imgsrc -}}
+        {{ partial "img-convert.html" (dict 
+          "img" .
+          "alt" "alt"
+          "caption" false
+          "style" ""
+          ) }}
+          <h1 class="titleimage-label">{{ $label }}</h1>
+      {{- else -}}
+        {{- errorf "Titleimage shortcode was unable to download image" -}}
+      {{- end -}}
+    {{- else -}}
+    {{ print "..." }}
+    {{- end -}}
+    </div>
+    </figure>
+  {{- else -}}
+    {{- errorf "Titleimage shortcode needs label" -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "Titleimage shortcode needs src" -}}
+{{- end -}}

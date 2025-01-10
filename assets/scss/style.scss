@@ -1,15 +1,16 @@
 @import 'normalize';
 @import 'fonts';
 @import 'colors';
+@import 'sizes';
+
+@import 'elements/coloring';
+@import 'elements/text';
+@import 'elements/borders';
+@import 'elements/geometry';
+@import 'elements/sizing';
+@import 'elements/effects';
+
 @import 'elements/ascii-image';
-@import 'elements/code';
-@import 'elements/header-footer';
-@import 'elements/table';
-@import 'elements/blockquote';
-@import 'elements/details';
-@import 'elements/fancybox';
-@import 'elements/body';
-@import 'elements/terms';
 @import 'elements/images';
 
 /* -- modifiers -- */

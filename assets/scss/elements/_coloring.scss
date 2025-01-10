@@ -1,0 +1,131 @@
+/* main */
+
+body {
+  color: white;
+  background-color: var(--md-sys-color-background);
+}
+
+a {
+  color: var(--md-sys-color-primary);
+}
+
+/* generics */
+
+header {
+  background: var(--md-sys-color-secondary-container);
+  border-bottom-color: var(--md-sys-color-secondary);
+
+  & a {
+    color: white;
+  }
+
+  & .current a {
+    color: var(--md-sys-color-secondary);
+  }
+}
+
+footer {
+  background-color: var(--md-sys-color-tertiary-container);
+  border-top-color: var(--md-sys-color-tertiary);
+
+  a {
+    color: var(--md-sys-color-tertiary);
+  }
+}
+
+.heading-container {
+
+  & .heading-anchor-lg,
+  & .heading-anchor-sm {
+    & a {
+      text-decoration: none;
+    }
+  }
+}
+
+.article-meta {
+  color: white;
+  background-color: var(--md-sys-color-primary-container);
+  border-bottom-color: var(--md-sys-color-primary);
+
+  .subtitle {
+    color: var(--md-ref-palette-primary80);
+  }
+}
+
+/* elements */
+
+.blog-items .blog-item:hover {
+  opacity: 1.0 !important;
+}
+
+table {
+  border-top-color: #666;
+  border-bottom-color: #666;
+
+  & thead th {
+    border-bottom-color: #666;
+  }
+
+  tbody tr:nth-child(odd) td {
+    background-color: var(--md-ref-palette-neutral20);
+  }
+
+  tbody tr td[rowspan] {
+    background-color: transparent;
+  }
+}
+
+blockquote {
+  background-color: var(--md-sys-color-on-secondary);
+  border-left-color: #ccc;
+}
+
+figure {
+  .caption {
+    background-color: var(--md-ref-palette-neutral20);
+  }
+
+  span.download {
+    &:hover svg {
+      opacity: 0.75;
+    }
+
+    svg {
+      color: white;
+      opacity: 0.1;
+    }
+  }
+}
+
+p,
+li {
+  &>code {
+    background-color: var(--md-ref-palette-neutral-variant20);
+  }
+}
+
+.active-tag {
+  color: var(--md-ref-palette-tertiary80);
+  background-color: var(--md-ref-palette-neutral20);
+}
+
+blockquote>p>code {
+  background-color: var(--md-ref-palette-secondary30);
+}
+
+.highlight {
+  background-color: #282a36;
+}
+
+details[open] summary,
+summary:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.gallery,
+.gallery-short {
+  & .gal-item {
+    border-color: var(--md-ref-palette-neutral10);
+  }
+}

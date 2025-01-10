@@ -7,17 +7,6 @@ figure {
     top: 0;
     right: 0;
     padding: 10px 10px;
-
-    &:hover {
-      svg {
-        opacity: 0.75;
-      }
-    }
-
-    svg {
-      color: white;
-      opacity: 0.1;
-    }
   }
 
   img,
@@ -35,12 +24,111 @@ figure {
 
   .caption {
     padding: 0.2em 0.4em;
-    background: var(--md-ref-palette-neutral20);
-    border-radius: 0 0 4px 4px;
 
-    small {
-      font-size: 1.0em;
+  }
+}
+
+.titleimage-container {
+  position: relative;
+  max-width: 100%;
+
+  & .titleimage-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.gallery,
+.gallery-short {
+  margin-bottom: 1rem;
+}
+
+@function pow($base, $exponent) {
+  $result: 1;
+
+  @if $exponent >0 {
+    @for $i from 1 through $exponent {
+      $result: $result * $base;
+    }
+  }
+
+  @else if $exponent < 0 {
+    @for $i from 1 through -$exponent {
+      $result: $result / $base;
+    }
+  }
+
+  @return $result;
+}
+
+
+$gutter: 0px;
+
+.gallery {
+
+  @media (min-width: $main-width) {
+    .gal-sizer {
+      width: calc(20% - #{$gutter});
     }
 
+    @for $i from 1 through 3 {
+      $i_value: 20.0 * pow(2.0, $i - 1);
+
+      .gal-item--width#{$i} {
+        width: calc(#{$i_value * 1%} - #{$gutter});
+
+      }
+    }
+  }
+
+  @media (max-width: $main-width) {
+    .gal-sizer {
+      width: calc(50% - #{$gutter});
+    }
+
+    .gal-item--width1 {
+      width: calc(50% - #{$gutter});
+    }
+
+    .gal-item--width2 {
+      width: calc(50% - #{$gutter});
+    }
+
+    .gal-item--width3 {
+      width: calc(50% - #{$gutter});
+    }
+
+  }
+}
+
+.gallery-short {
+  .gal-sizer {
+    width: calc(50% - #{$gutter});
+  }
+
+  .gal-item--width1 {
+    width: calc(50% - #{$gutter});
+  }
+
+  .gal-item--width2 {
+    width: calc(50% - #{$gutter});
+  }
+
+  .gal-item--width3 {
+    width: calc(50% - #{$gutter});
+  }
+}
+
+.gal-item {
+  float: left;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+
+  & img {
+    display: block;
+    max-width: 100%;
   }
 }

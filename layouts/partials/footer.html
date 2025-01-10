@@ -7,7 +7,8 @@
 {{ partial "katex/assets/css" . }}
 {{ partial "katex/assets/js" . }}
 
-{{ if .Page.Params.fancybox | default false }}
+{{ if (or (.Page.Params.fancybox | default false) 
+          (.Page.Params.masonry) | default false) }}
   {{ with resources.Get `modules/fancybox/fancybox.umd.js` }}
     {{ with . | fingerprint }}
       <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
@@ -18,15 +19,29 @@
     {{ errorf "Unable to find modules/fancybox/fancybox.umd.js" }}
   {{ end }}
 
-  {{ with resources.Get `js/script.js` }}
-    {{ with . | js.Build (dict "minify" true) | fingerprint }}
-      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
-    {{ else }}
-      {{ errorf "Failed to minify js/script.js" }}
-    {{ end }}
-  {{ else }}
-    {{ errorf "Unable to find js/script.js" }}
-  {{ end }}
+  <script crossorigin="anonymous" defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      Fancybox.bind("[data-fancybox]", {
+        Toolbar: {
+          display: {
+            left: ["infobar"],
+            middle: [
+              "reset",
+              "zoomIn",
+              "zoomOut",
+              "toggle1to1",
+              "rotateCCW",
+              "rotateCW",
+              "flipX",
+              "flipY",
+            ],
+            right: ["download", "thumbs", "close"],
+          },
+        },
+      });
+      console.log("Fancybox initialized");
+    });
+  </script>
 
   {{ with resources.Get "modules/fancybox/fancybox.css" }}
     {{ with . | fingerprint }}
@@ -37,6 +52,44 @@
   {{ else }}
     {{ errorf "Unable to find modules/fancybox/fancybox.css" }}
   {{ end }}
+{{ end }}
+
+{{ if .Page.Params.masonry | default false }}
+  {{ with resources.Get `modules/masonry/masonry.pkgd.min.js` }}
+    {{ with . | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{ else }}
+      {{ errorf "Failed to process modules/masonry/masonry.pkgd.min.js" }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "Unable to find modules/masonry/masonry.pkgd.min.js" }}
+  {{ end }}
+
+  {{ with resources.Get `modules/imagesloaded/imagesloaded.pkgd.min.js` }}
+    {{ with . | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{ else }}
+      {{ errorf "Failed to process modules/imagesloaded/imagesloaded.pkgd.min.js" }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "Unable to find modules/imagesloaded/imagesloaded.pkgd.min.js" }}
+  {{ end }}
+
+  <script crossorigin="anonymous" defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[class^='gallery']").forEach((gallery) => {
+        imagesLoaded(gallery, () => {
+          console.log(gallery);
+          new Masonry(gallery, {
+            itemSelector: '.gal-item',
+            columnWidth: '.gal-sizer',
+            percentPosition: true,
+          });
+        });
+      });
+      console.log("Masonry initialized");
+    });
+  </script>
 {{ end }}
 
 </body>

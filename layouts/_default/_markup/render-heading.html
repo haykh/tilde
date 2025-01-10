@@ -1,0 +1,21 @@
+{{- if le .Level 3 -}}
+<div class="heading-container">
+  <h{{.Level}} class="heading-anchor-lg" >
+    <a href="#{{ .Anchor | safeURL }}">
+      #
+    </a>
+  </h{{.Level}}>
+  <h{{ .Level }} class="heading-content" id="{{ .Anchor | safeURL }}">
+    {{ .Text | safeHTML }}
+  </h{{ .Level }}>
+  <h{{.Level}} class="heading-anchor-sm" >
+    <a href="#{{ .Anchor | safeURL }}">
+      {{ partial "icons/icon" (dict "vendor" "fas" "name" "link") }}
+    </a>
+  </h{{.Level}}>
+</div>
+{{- else -}}
+<h{{ .Level }} class="heading-content" id="{{ .Anchor | safeURL }}">
+  {{ .Text | safeHTML }}
+</h{{ .Level }}>
+{{- end -}}

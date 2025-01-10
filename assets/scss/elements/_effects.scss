@@ -1,0 +1,29 @@
+/* generics */
+
+.heading-container {
+
+  & .heading-anchor-lg,
+  & .heading-anchor-sm {
+    opacity: 0.1;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  @media (max-width: $main-width) {
+    & .heading-anchor-lg {
+      display: none;
+    }
+  }
+
+  @media (min-width: $main-width) {
+    & .heading-anchor-sm {
+      display: none;
+    }
+  }
+}
+
+summary {
+  cursor: pointer;
+}

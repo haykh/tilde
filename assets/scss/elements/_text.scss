@@ -1,0 +1,120 @@
+/* main */
+body {
+  line-height: 1.555rem;
+}
+
+main {
+  font-size: 1.1rem;
+  hyphens: auto;
+}
+
+a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* generics */
+
+header {
+  font-size: 1rem;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+.article-meta,
+footer {
+  text-align: center;
+}
+
+.article-meta {
+  text-decoration: none;
+
+  & .title {
+    line-height: 1.2em;
+    text-transform: lowercase;
+  }
+
+  & .date {
+    font-family: var(--font-family-title);
+  }
+}
+
+@for $i from 1 through 6 {
+
+  .content-wrapper h#{$i},
+  .article-meta h#{$i} {
+    font-family: var(--font-family-title);
+  }
+}
+
+h5,
+h6 {
+  font-size: 1.1rem;
+}
+
+header,
+footer,
+.terms,
+.back-to-top {
+  font-family: var(--font-family-monospace);
+  font-optical-sizing: auto;
+}
+
+.content-wrapper {
+  font-family: var(--font-family-base);
+}
+
+/* elements */
+
+.fancybox__container {
+  font-family: var(--font-family-base);
+}
+
+figure .caption small {
+  font-size: 1rem;
+}
+
+.titleimage-container {
+  text-align: center;
+
+  & .titleimage-label {
+    line-height: 1;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.6);
+  }
+}
+
+code,
+.highlight,
+.terms-sized {
+  font-family: var(--font-family-monospace);
+  font-optical-sizing: auto;
+}
+
+code,
+.terms-sized {
+  font-size: 85%;
+}
+
+.terms-sized {
+  text-align: center;
+}
+
+code:not([class]),
+code[class=""] {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terms {
+  font-size: 0.9rem;
+}
+
+details[open] summary,
+summary:hover {
+  text-decoration: underline;
+}

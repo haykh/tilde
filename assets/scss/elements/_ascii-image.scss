@@ -7,7 +7,7 @@
   line-height: 0.54rem;
 }
 
-@media(max-width: 768px) {
+@media(max-width: $main-width) {
   .ascii-image {
     font-size: 0.35rem;
     line-height: 0.45rem;

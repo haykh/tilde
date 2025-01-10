@@ -4,15 +4,15 @@
   {{- $caption := $.Get `caption` -}}
   {{- $viewable := $.Get `viewable` | default false -}}
   {{- $controls := $.Get `controls` | default false -}}
-  {{- $width := $.Get `width` | default "100%" -}}
-  {{- $width := $width | strings.TrimRight "%" | cast.ToFloat -}}
+  {{- $width := $.Get `width` | default "100%" | strings.TrimRight "%" | cast.ToFloat -}}
+  {{- $style := $.Get `style` | default "" -}}
   {{- with $i := $.Page.Resources.Get . -}}
     <figure class="figure" style="margin:0 auto;">
       {{- if $viewable -}}
-        {{- $gallery := $.Get `gallery` | default `` -}}
         <a href="{{ .RelPermalink }}" 
-            data-fancybox="{{ $gallery }}"
-            data-caption="{{ $caption | markdownify }}">
+          aria-label="View {{ index (split ($i.Name) "/" | last 1) 0 }}"
+          data-fancybox="{{ $.Get `gallery` | default `` }}"
+          data-caption="{{ $caption | markdownify }}">
       {{- end -}}
         {{- if $isvideo -}}
           {{- $newwidth := (math.Div (math.Mul 900.0 $width) 100.0) | cast.ToInt -}}
@@ -24,48 +24,22 @@
             <source type="video/webm" src="{{ .RelPermalink }}">
           </video>
         {{- else -}}
-          {{- $maxwidth := (math.Div (math.Mul 900.0 $width) 100.0) | cast.ToInt -}}
-          {{- $midwidth := (math.Div (math.Mul 700.0 $width) 100.0) | cast.ToInt -}}
-          {{- $minwidth := (math.Div (math.Mul 500.0 $width) 100.0) | cast.ToInt -}}
-          {{- $maxwebp := partial "img-convert.html" 
-                          (dict "ImageSrc" $i 
-                                "ImgParam" (printf "%dx webp q90" $maxwidth)) -}}
-          {{- $midwebp := partial "img-convert.html" 
-                          (dict "ImageSrc" $i 
-                                "ImgParam" (printf "%dx webp q90" $midwidth)) -}}
-          {{- $minwebp := partial "img-convert.html" 
-                          (dict "ImageSrc" $i 
-                                "ImgParam" (printf "%dx webp q90" $minwidth)) -}}
-          <picture 
-            class="image{{ if $.Get `caption`}} captioned{{end}}">
-            {{- with $maxwebp.img -}}
-              <source
-                srcset="{{ .RelPermalink }}"
-                media="(min-width: 900px)"
-                style="{{- $.Get `style` | safeCSS -}}"
-              />
-            {{- end -}}
-            {{- with $midwebp.img -}}
-              <source
-                srcset="{{ .RelPermalink }}"
-                media="(min-width: 700px)"
-                style="{{- $.Get `style` | safeCSS -}}"
-              />
-            {{- end -}}
-            {{- with $minwebp.img -}}
-              <img
-                src="{{ .RelPermalink }}"
-                alt="{{ $alt }}"
-                style="{{- $.Get `style` | safeCSS -}}"
-              />
-            {{- end -}}
-          </picture>
+
+        {{ partial "img-convert.html" (dict 
+          "img" $i 
+          "alt" $alt 
+          "width" $width 
+          "caption" $caption 
+          "style" $style
+          ) }}
+
         {{- end -}}
       {{- if $viewable -}}
         </a>
       {{- else -}}
         <a href="{{ $i.RelPermalink }}" 
-          download="{{ $i.Name }}">
+          aria-label="Download {{ index (split ($i.Name) "/" | last 1) 0 }}"
+          download="{{ index (split ($i.Name) "/" | last 1) 0 }}">
           <span class="download">
             {{ partial "icons/icon" (dict "vendor" "fas" "name" "download") }}
           </span>

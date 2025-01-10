@@ -1,0 +1,14 @@
+{{- if strings.ContainsNonSpace .Inner -}}
+  <thead 
+    {{- if .Get "id" -}}
+      id="{{ .Get "id" }}"
+    {{- end -}}
+    {{- if .Get "class" -}}
+      class="{{ .Get "class" }}"
+    {{- end -}}
+  >
+  {{ .Inner }}
+  </thead>
+{{- else -}}
+  {{- errorf "table-head shortcode requires a non-empty inner block" -}}
+{{- end -}}

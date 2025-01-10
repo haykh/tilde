@@ -1,11 +1,62 @@
-{{ $image := "" }} 
+{{- $params := .params | default "" -}}
+{{- $fraction := .width | default 100 | cast.ToInt -}}
+{{- $size_lg := 900 -}}
+{{- $size_md := 768 -}}
+{{- $size_sm := 320 -}}
+{{- $gap := mul 12 2 -}}
 
-{{ $image_url := .ImageSrc }}
-{{ $img_param := .ImgParam }}
+{{- $srcset := "" -}}
+{{- $sizes := "" -}}
 
-{{ if $image_url }} 
-  {{ $image_url = $image_url.Resize $img_param }}
-  {{ $image = $image_url.RelPermalink }}             
-{{end}}
+{{- $img_legacy := `` -}}
+{{- $img_width := `` -}}
+{{- $img_height := `` -}}
 
-{{return (dict "src" $image "img" $image_url) }}
+{{- with .img -}}
+  {{- $orig_width := .Width -}}
+  {{- /* smallest size */ -}}
+  {{- $w := math.Min $size_sm $orig_width | cast.ToInt -}}
+  {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
+    {{- $srcset = add $srcset (printf "%s %dw" .RelPermalink $w) -}}
+    {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_md $fraction $gap) -}}
+  {{- else -}}
+    {{- errorf "Failed to resize image %s" .RelPermalink -}}
+  {{- end -}}
+  {{- /* medium size */ -}}
+  {{- $w = math.Min $size_md $orig_width | cast.ToInt -}}
+  {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
+    {{- if gt $orig_width $size_sm -}}
+      {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
+    {{- end -}}
+    {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_lg $fraction $gap) -}}
+  {{- else -}}
+    {{- errorf "Failed to resize image %s" .RelPermalink -}}
+  {{- end -}}
+    {{- /* large size */ -}}
+    {{- $w = math.Min $size_lg $orig_width | cast.ToInt -}}
+    {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
+      {{- $img_legacy = . -}}
+      {{- if gt $orig_width $size_md -}}
+        {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
+      {{- end -}}
+      {{- $w = mul $size_lg (div ($fraction | cast.ToFloat) 100.0) | cast.ToInt -}}
+      {{- $img_width = sub $w $gap -}}
+      {{- $img_height = (mul (div ($img_width | cast.ToFloat) ($img_legacy.Width | cast.ToFloat)) ($img_legacy.Height | cast.ToFloat)) | cast.ToInt -}}
+      {{- $sizes = add $sizes (printf "%dpx" $w) -}}
+    {{- else -}}
+      {{- errorf "Failed to resize image %s" .RelPermalink -}}
+    {{- end -}}
+{{- else -}}
+  {{- errorf "The %q shortcode did not find the image %s" $.Name . -}}
+{{- end -}}
+
+<img
+  srcset="{{ $srcset }}"
+  sizes="{{ $sizes }}"
+  alt="{{ .alt }}"
+  style="max-width:{{- $fraction -}}%;{{- .style | safeCSS -}}"
+  class="image{{ if .caption}} captioned{{end}}"
+  src="{{ $img_legacy.RelPermalink }}"
+  height="{{ $img_height }}"
+>
+
