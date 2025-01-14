@@ -5,6 +5,7 @@ date = "2013-11-15"
 blog = "blog:en"
 tags = ["travel"]
 masonry = true
+dither = false
 +++
 
 This post is all about my experience and impression about the trip from Armenia to southern Georgia and east-northern Turkey. It may be

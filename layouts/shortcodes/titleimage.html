@@ -1,4 +1,5 @@
 {{- with $imgsrc := $.Get `src` -}}
+  {{- $nodither := $.Get `nodither` | default (not ($.Page.Params.dither | default true)) -}}
   {{- with $label := $.Get `label` -}}
     <figure class="figure" style="margin:0 auto;">
     <div class="titleimage-container">
@@ -9,6 +10,7 @@
           "alt" "alt"
           "caption" false
           "style" ""
+          "nodither" $nodither
           ) }}
           <h1 class="titleimage-label">{{ $label }}</h1>
       {{- else -}}

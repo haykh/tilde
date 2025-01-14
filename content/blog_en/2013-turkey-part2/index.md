@@ -5,6 +5,7 @@ date = "2013-11-16"
 blog = "blog:en"
 tags = ["travel"]
 masonry = true
+dither = false
 +++
 
 This post is all about my experience and impression about the trip from Armenia to southern Georgia and eastnorthern Turkey. It may be quite useful for those who’re up to make such a low cost hitchhiking trip in this region.

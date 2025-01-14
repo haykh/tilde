@@ -5,6 +5,7 @@ date = "2013-11-20"
 blog = "blog:en"
 tags = ["science", "physics", "thoughts"]
 fancybox = true
+dither = false
 +++
 
 In this post I would like to introduce a rather interesting topic especially for those who’re concerned about how nature works but are not majoring in theoretical physics. I do not hold any degree in physics yet, so this post is going to be just a glance of a pretty much amateur, fresh undergrad, who is currently working on several very narrow theoretical physics problems. Hence, of course, I want to obtain an adequate feedback and harsh criticism, as I believe there are many people who know these topics better than I do. The main purpose of this outline is to provoke a discussion between those who care.
@@ -51,23 +52,12 @@ Another more visual explanation of the paradox was demonstrated by one of my pro
 
 If you push one of these bobs, you will see an interesting kind of motion. During some time, one of these bobs will oscillate intensively, and the other one will nearly rest. After that, the one resting will start to oscillate, and the other one will nearly stop, reversing this process back and forth. So talking physically, we’ll say that these bobs are oscillating with opposite phases. Graphically this fact can be represented by this plot of the position of two bobs during time. As you can see, when one of these bobs is nearly at rest, the amplitude of the other one is in its highest value.
 
-{{< img  
-  src="images/pic4.png"
-  viewable=true
-  gallery="sine"
-  width="40%"
+{{< gallery 
+  "images/pic4.png"
+  "images/pic5.png"
 >}}
 
-{{< img  
-  src="images/pic5.png"
-  viewable=true
-  gallery="sine"
-  width="40%"
->}}
-
-<!-- gallery dir="/images/2013-dissipative-mech/slider/" -->
-
-I made an animation of this pendulum system in Wolfram Mathematica ([link]("files/coupled pendulum.nb") to `.nb` file). The spring is represented by a dashed line between two black bobs.
+I made an animation of this pendulum system in Wolfram Mathematica ([link](files/coupled_pendulum.nb) to `.nb` file). The spring is represented by a dashed line between two black bobs.
 
 {{< img
   src="images/pic6.webm"

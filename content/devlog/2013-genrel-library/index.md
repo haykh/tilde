@@ -14,6 +14,7 @@ This library contains the full package of Wolfram Mathematica commands to work w
   src="images/pic1.jpeg"
   alt="pic1"
   width="50%"
+  nodither=true
 >}}
 
 First one needs to import this library by using:

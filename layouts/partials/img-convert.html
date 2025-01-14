@@ -12,39 +12,60 @@
 {{- $img_width := `` -}}
 {{- $img_height := `` -}}
 
+{{- $nodither := .nodither -}}
+
 {{- with .img -}}
-  {{- $orig_width := .Width -}}
-  {{- /* smallest size */ -}}
-  {{- $w := math.Min $size_sm $orig_width | cast.ToInt -}}
-  {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
-    {{- $srcset = add $srcset (printf "%s %dw" .RelPermalink $w) -}}
-    {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_md $fraction $gap) -}}
-  {{- else -}}
-    {{- errorf "Failed to resize image %s" .RelPermalink -}}
-  {{- end -}}
-  {{- /* medium size */ -}}
-  {{- $w = math.Min $size_md $orig_width | cast.ToInt -}}
-  {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
-    {{- if gt $orig_width $size_sm -}}
-      {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
+  {{- $dither := `` -}}
+  {{- $img := . -}}
+  {{- if not $nodither -}}
+    {{- $tempimg := .Resize "900x Lanczos q100" -}}
+    {{- $second_color := "bbb" -}}
+    {{- $third_color := "999" -}}
+    {{- if ge (len .Colors) 2 -}}
+      {{- $second_color = (index .Colors 1) -}}
     {{- end -}}
-    {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_lg $fraction $gap) -}}
-  {{- else -}}
-    {{- errorf "Failed to resize image %s" .RelPermalink -}}
+    {{- if ge (len .Colors) 3 -}}
+      {{- $third_color = (index .Colors 2) -}}
+    {{- end -}}
+    {{- $palette := (slice "000" "333" "666" $third_color $second_color (index .Colors 0)) -}}
+    {{- $dither = images.Dither (dict "method" "Atkinson" "colors" $palette) -}}
+    {{- $img = $tempimg | images.Filter $dither -}}
   {{- end -}}
-    {{- /* large size */ -}}
-    {{- $w = math.Min $size_lg $orig_width | cast.ToInt -}}
+
+  {{- with $img -}}
+    {{- $orig_width := .Width -}}
+    {{- /* smallest size */ -}}
+    {{- $w := math.Min $size_sm $orig_width | cast.ToInt -}}
     {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
-      {{- $img_legacy = . -}}
-      {{- if gt $orig_width $size_md -}}
-        {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
-      {{- end -}}
-      {{- $w = mul $size_lg (div ($fraction | cast.ToFloat) 100.0) | cast.ToInt -}}
-      {{- $img_width = sub $w $gap -}}
-      {{- $img_height = (mul (div ($img_width | cast.ToFloat) ($img_legacy.Width | cast.ToFloat)) ($img_legacy.Height | cast.ToFloat)) | cast.ToInt -}}
-      {{- $sizes = add $sizes (printf "%dpx" $w) -}}
+      {{- $srcset = add $srcset (printf "%s %dw" .RelPermalink $w) -}}
+      {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_md $fraction $gap) -}}
     {{- else -}}
       {{- errorf "Failed to resize image %s" .RelPermalink -}}
+    {{- end -}}
+    {{- /* medium size */ -}}
+    {{- $w = math.Min $size_md $orig_width | cast.ToInt -}}
+    {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
+      {{- if gt $orig_width $size_sm -}}
+        {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
+      {{- end -}}
+      {{- $sizes = add $sizes (printf "(max-width: %dpx) calc(%dvw - %dpx), " $size_lg $fraction $gap) -}}
+    {{- else -}}
+      {{- errorf "Failed to resize image %s" .RelPermalink -}}
+    {{- end -}}
+      {{- /* large size */ -}}
+      {{- $w = math.Min $size_lg $orig_width | cast.ToInt -}}
+      {{- with .Resize (printf "%dx webp Lanczos q90" $w)  -}}
+        {{- $img_legacy = . -}}
+        {{- if gt $orig_width $size_md -}}
+          {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
+        {{- end -}}
+        {{- $w = mul $size_lg (div ($fraction | cast.ToFloat) 100.0) | cast.ToInt -}}
+        {{- $img_width = sub $w $gap -}}
+        {{- $img_height = (mul (div ($img_width | cast.ToFloat) ($img_legacy.Width | cast.ToFloat)) ($img_legacy.Height | cast.ToFloat)) | cast.ToInt -}}
+        {{- $sizes = add $sizes (printf "%dpx" $w) -}}
+      {{- else -}}
+        {{- errorf "Failed to resize image %s" .RelPermalink -}}
+      {{- end -}}
     {{- end -}}
 {{- else -}}
   {{- errorf "The %q shortcode did not find the image %s" $.Name . -}}

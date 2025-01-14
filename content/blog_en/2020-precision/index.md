@@ -4,6 +4,7 @@ title = "Weirdness of number systems [or] Why 0.1 + 0.2 is not 0.3?"
 date = "2020-02-06"
 blog = "blog:en"
 tags = ["science", "code", "thoughts"]
+dither = false
 +++
 
 Could try something for me? Open up any interactive console, like `python`, `js` console in your web browser, `ghci` terminal for `haskell`, or even write a short code on `c++`/`fortran` or whatever you love (you can actually do directly in your web browser using this [website](https://repl.it)). Now type `0.1 + 0.2` and hit `enter`. Here's what you will most likely see:

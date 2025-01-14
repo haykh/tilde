@@ -4,6 +4,7 @@ title = "Penrose diagrams - quick review [part 1]"
 date = "2013-11-27"
 blog = "blog:en"
 tags = ["science", "physics"]
+dither = false
 +++
 
 This post is aimed for a little bit advanced reader, though those who have at least any interest towards theoretical physics will find it interesting and rather useful. Here I'm going to introduce an interesting physics apparatus called Penrose diagrams, which is intensively used in general theory of relativity and especially in black hole thermodynamics. As I didn't find any quick and detailed explanation, once I really required it, I now decided to write a brief review on how to derive and use right this pretty necessary stuff.

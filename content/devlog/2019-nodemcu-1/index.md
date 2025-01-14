@@ -4,6 +4,7 @@ title = "IOT for dummies | part 1 [or] First steps"
 date = "2019-07-28"
 blog = "devlog"
 tags = ["code", "diy", "electronics"]
+dither = false
 +++
 
 All lessons (and the project [files](files/lesson-1_files.zip)):
@@ -17,7 +18,7 @@ First thing to emphasize before moving anywhere forward, and this has to be take
 {{< img
   src="images/result.webm"
   alt="result-pt1"
-caption="Our goal for this lesson is to learn how and why the thing on the picture above works."
+  caption="Our goal for this lesson is to learn how and why the thing on the picture above works."
 >}}
 
 So in this and the following few posts I'll be sharing a lot of handy "how-to"-s on working with the so-called NodeMCU Arduino board. If you don't know what that is, don't worry, I'll spend a couple of paragraphs explaining the terms, how things work in general, and what you'll need to have to get started. If you're a more advanced user, you can feel free to skip all these beginner details and go straight to the code and recipes.

@@ -4,6 +4,7 @@ title = "Hitchhiking trip from Armenia to Turkey and Georgia [pt 3]"
 date = "2013-11-17"
 blog = "blog:en"
 tags = ["travel"]
+dither = false
 +++
 
 In this post I’ll write some information that one would really need to know for the sake of convience, when hitchhiking in Georgia, Armenia or Turkey.

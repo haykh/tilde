@@ -6,6 +6,7 @@
   {{- $controls := $.Get `controls` | default false -}}
   {{- $width := $.Get `width` | default "100%" | strings.TrimRight "%" | cast.ToFloat -}}
   {{- $style := $.Get `style` | default "" -}}
+  {{- $nodither := $.Get `nodither` | default (not ($.Page.Params.dither | default true)) -}}
   {{- with $i := $.Page.Resources.Get . -}}
     <figure class="figure" style="margin:0 auto;">
       {{- if $viewable -}}
@@ -31,6 +32,7 @@
           "width" $width 
           "caption" $caption 
           "style" $style
+          "nodither" $nodither
           ) }}
 
         {{- end -}}

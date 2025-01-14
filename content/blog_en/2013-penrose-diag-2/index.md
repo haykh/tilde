@@ -4,6 +4,7 @@ title = "Penrose diagrams - quick review [part 2]"
 date = "2013-11-28"
 blog = "blog:en"
 tags = ["science", "physics"]
+dither = false
 +++
 
 In this post I’ll finish my brief introduction to Penrose diagrams and the process of compactification. [Last time]({{% ref "2013-penrose-diag-1" %}}) we found out how to compactify the free space, and this simple trick helped us to represent infinite trajectories (four-dimensional) on our limited plot. Now we’ll try to build this kind of Carter-Penrose diagram for more physically interesting cases and analyze what we got.

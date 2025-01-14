@@ -4,6 +4,7 @@ title = "IOT for dummies | part 2 [or] Coding over-the-air"
 date = "2019-07-29"
 blog = "devlog"
 tags = ["code", "diy", "electronics"]
+dither = false
 +++
 
 All lessons (and the project [files]({{% ref "2019-nodemcu-1" %}}files/lesson-1_files.zip)):

@@ -5,6 +5,7 @@ date = "2019-08-12"
 blog = "blog:en"
 tags = ["travel"]
 masonry = true
+dither = false
 +++
 
 You know that I hate traveling right? You might also know that I love doing things I hate the most. Anyway, recently I've decided to do the craziest road trip on a rented car with Arina and two of my friends. The trip itself took about 2300 miles (3700 km), 5 days, 11 states (NJ, MD, VA, WV, NC, TN, KY, OH, NY, MA, CT) and tons of cold beverages (including alcoholic). Here I'll share a few thoughts and tons of photos on this amazing trip.

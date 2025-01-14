@@ -4,6 +4,7 @@ title = "IOT for dummies | part 3 [or] Putting files into SPIFFS"
 date = "2019-07-30"
 blog = "devlog"
 tags = ["code", "diy", "electronics"]
+dither = false
 +++
 
 All lessons (and the project [files]({{% ref "2019-nodemcu-1" %}}files/lesson-1_files.zip)):

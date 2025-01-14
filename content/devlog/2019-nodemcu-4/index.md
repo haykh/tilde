@@ -4,6 +4,7 @@ title = "IOT for dummies | part 4 [or] Untethered serial monitor"
 date = "2019-08-02"
 blog = "devlog"
 tags = ["code", "diy", "electronics"]
+dither = false
 +++
 
 All lessons (and the project [files]({{% ref "2019-nodemcu-1" %}}files/lesson-1_files.zip)):

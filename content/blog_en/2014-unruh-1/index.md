@@ -4,6 +4,7 @@ title = "The Unruh effect [or] On the beauty of theoretical physics [part 1]"
 date = "2014-01-01"
 blog = "blog:en"
 tags = ["science", "thoughts", "physics"]
+dither = false
 +++
 
 This post is intended to introduce in a popular way the effect from quantum field theory to those, who are not even familiar with theoretical physics. I will try to demonstrate the physical beauty of the so-called Unruh effect and will try to give an idea how this effect is related to, say, the Sokolov-Ternov effect from quantum electrodynamics and the Hawking radiation of black holes.
@@ -38,9 +39,9 @@ So we can calculate the {{< katex "T" true />}} from here. And that's wrong, of 
 And below is the formula and the plot representing the Maxwell-Boltzmann distribution. As you can see, the temperature is just a parameter in the exponential term, indicating the position of the distribution maximum {{< katex "n_{\epsilon}\propto \exp^{-\epsilon/kT}" true />}}.
 
 {{< img
-   src="images/pic2.webp"
-   alt="pic2"
-   style="background:white;"
+  src="images/pic2.webp"
+  alt="pic2"
+  style="background:white;"
   width="75%"
 >}}
 
@@ -49,10 +50,10 @@ And below is the formula and the plot representing the Maxwell-Boltzmann distrib
 The distribution of an ideal gas, without any sort of interaction between particles, in the potential well is called the Maxwell-Boltzmann distribution. However, in the real world on low energies, hence temperatures, quantum effects start playing significant role and the spin-statistics is required to be considered. So the fermions (spin-half particles) are considered to have a Fermi-Dirac distribution, and the bosons (integer-spin particles) have a Bose-Einstein distribution. What we are interested in, is the so-called Planck distribution, which is the Bose-Einstein distribution for photons. Yes, photons also can be in the equilibrium state and can also be represented as a photon gas with a given temperature and energy distribution<sup id="a1">[[1]](#f1)</sup>. The plot and the formula for this distribution (with the comparison to Maxwell-Boltzmann distribution for energy) is given below. One can see, that for extremely high temperatures, the 1 in the denominator can be neglected with only the exponential term leaving, which is exactly the Maxwell-Boltzmann distribution.
 
 {{< img
-   src="images/pic3.webp"
-   alt="pic3"
-   style="background:white;"
-   width="75%"
+  src="images/pic3.webp"
+  alt="pic3"
+  style="background:white;"
+  width="75%"
 >}}
 
 So concluding, the temperature is simply a parameter of an energy distribution of our system in a thermal equilibrium. For Bose-Einstein (or Planck) distribution it shows how spread are the particles from the zero energy state. The larger the temperature of the photon gas, the more particles appear in high energy levels.

@@ -4,6 +4,7 @@ title = "The Unruh effect [or] On the beauty of theoretical physics [part 2]"
 date = "2014-01-16"
 blog = "blog:en"
 tags = ["science", "thoughts", "physics"]
+dither = false
 +++
 
 [Last time]({{% ref "2014-unruh-1" %}}) in my post I introduced two basic ideas that are strongly required to know in order to understand my further review. Firstly, we understood that our ordinary concept of vacuum is not quite correct, as basic vacuum is full of pairs of creating and annihilating particles (likewise to electron-positron pairs) on extremely tiny scales, caused by the quantum fluctuations of some hypothetic field. Secondly, it was important to grasp that the temperature is a statistical characteristic of a distribution, not a property of a single particle. And actually the temperature shows how far particles can get from the zero energy level.

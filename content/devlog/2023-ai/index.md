@@ -4,6 +4,7 @@ title = "Sentient AI [or] Over-hyped regression model"
 date = "2023-04-09"
 blog = "devlog"
 tags = ["code", "ai", "machine learning", "neural networks"]
+dither = false
 +++
 
 I recently came across [this paper](https://arxiv.org/abs/2303.12712) by the team in Microsoft experiment with the ChatGPT-4 model. The authors went through putting the model through a series of tests: from simple coding exercises, to philosophical discourses, mathematical problems etc. The results are quite impressive, I'll be honest. Even though I have had no access to the GPT-4 model so far, I tried running some tests of my own with the GPT-3 model both on the [OpenAI ChatGPT](https://beta.openai.com/chat) interface, and the [Bing chat](https://www.bing.com/) to see for myself just how well can the model perform on tasks that I would consider useful for my own specific needs. 

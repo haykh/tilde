@@ -4,6 +4,7 @@ title = "Dummy-friendly micro-computers [or] How not to overkill"
 date = "2020-03-09"
 blog = "devlog"
 tags = ["code", "diy", "electronics"]
+dither = false
 +++
 
 __<tl;dr>__

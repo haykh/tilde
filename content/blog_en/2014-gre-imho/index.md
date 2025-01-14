@@ -4,6 +4,7 @@ title = "GRE Physics imho"
 date = "2014-01-24"
 blog = "blog:en"
 tags = ["thoughts", "physics", "experience"]
+dither = false
 +++
 
 Due to many-many-many (about 2) requests from my friends and faculty mates, finally, I’m writing this post now, as the dates of the GRE subject tests are getting closer and closer (first quarter of April).
