@@ -1,6 +1,7 @@
 +++
 title = "collections"
 fancybox = true
+dither = false
 +++
 
 ### Best scientific visualizations
