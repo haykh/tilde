@@ -1,6 +1,7 @@
 {{- with $.Get `src` -}}
   {{- $isvideo := (or (findRE `\.gif$` .) (findRE `\.webm$` .)) -}}
-  {{- $alt := $.Get `alt` | default (replaceRE `images/|\.png|\.jpg|\.gif|\.jpeg|\.webm|\.webp` `` .) -}}
+  {{- $isvector := (findRE `\.svg$` .) -}}
+  {{- $alt := $.Get `alt` | default (replaceRE `images/|\.png|\.jpg|\.gif|\.jpeg|\.webm|\.webp|\.svg` `` .) -}}
   {{- $caption := $.Get `caption` -}}
   {{- $viewable := $.Get `viewable` | default false -}}
   {{- $controls := $.Get `controls` | default false -}}
@@ -26,14 +27,23 @@
           </video>
         {{- else -}}
 
-        {{ partial "img-convert.html" (dict 
-          "img" $i 
-          "alt" $alt 
-          "width" $width 
-          "caption" $caption 
-          "style" $style
-          "nodither" $nodither
-          ) }}
+        {{- if not $isvector -}}
+          {{ partial "img-convert.html" (dict 
+            "img" $i 
+            "alt" $alt 
+            "width" $width 
+            "caption" $caption 
+            "style" $style
+            "nodither" $nodither
+            ) }}
+        {{- else -}}
+          <img 
+            src="{{ .RelPermalink }}" 
+            alt="{{ $alt }}" 
+            style="max-width:{{- $width -}}%;{{- $style | safeCSS -}}" 
+            class="image{{ if $caption}} captioned{{end}}"
+          >
+        {{- end -}}
 
         {{- end -}}
       {{- if $viewable -}}
