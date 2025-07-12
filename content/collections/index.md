@@ -2,11 +2,45 @@
 title = "collections"
 fancybox = true
 dither = false
+extra_scss = ["extra_fonts", "components/font-present"]
 +++
 
-### Best scientific visualizations
+## Fonts
 
-#### Selection criteria
+For a very long time, fonts have been a passion of mine. I often find myself spending unreasonable amount of time picking just the right ones for the illustrations I make, presentations, or any type of text document where I have that freedom. Just like picking the right color combination, fonts can massively alter the perception of any text adding an invisible dimension and depth to its content. 
+
+Below, I present a collection of fonts I love, which I often use in different contexts. Send ones you think I might like [to my e-mail](mailto:haykh.astro+nicefonts@gmail.com).
+
+<script>
+const setFont = (btn, font, id) => {
+  const font_low = font.toLowerCase().replaceAll(" ", "-")
+  for (let gr of document.getElementsByClassName("font-group")) {
+    for (let b of gr.getElementsByTagName("button")) {
+      b.classList.remove("active");
+    }
+  }
+  btn.classList.add('active');
+  const font_present = document.getElementById(id);
+  font_present.classList.remove(...font_present.classList);
+  font_present.classList.add('font-present', font_low);
+};
+</script>
+
+{{< font-present 
+      title_fonts="Podkova,Slabo 13px" 
+      serif_fonts="EB Garamond,Triptych Roman,Hershey Complex"
+      sans_serif_fonts="IBM Plex Sans,Proxima Nova"
+      mono_fonts="JetBrains Mono,MonaspaceKr,MonaspaceRn"
+      quirky_fonts="Hershey Simplex,Hershey Duplex,xkcd Script"
+>}}
+
+<br>
+
+---
+
+## Best scientific visualizations
+
+### Selection criteria
 
 1. Self-explanatory: (almost) no additional caption needed to understand the visualization.
 2. Human-made: telescope images and nature photography are not allowed. Simulation images are allowed.

@@ -1,5 +1,5 @@
 ---
-title: "about"
+title: "whoami"
 ---
 
 hi, i'm hayk. i wrote these random notes you are about to read in this blog.

@@ -34,7 +34,7 @@ enableEmoji  = true
   blog_en     = "/blog_en/:year/:slug"
   blog_ru     = "/blog_ru/:year/:slug"
   collections = "/collections"
-  about       = "/about.md"
+  whoami       = "/whoami.md"
 
 [[menu.main]]
   name   = "devlog"
@@ -56,9 +56,9 @@ enableEmoji  = true
   url    = "/tags/"
   weight = 4
 
-[[menu.about]]
-  name   = "about"
-  url    = "/about/"
+[[menu.whoami]]
+  name   = "whoami"
+  url    = "/whoami/"
   weight = 5
 
 [[menu.mount]]

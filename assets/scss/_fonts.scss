@@ -1,5 +1,9 @@
+@import "fonts/podkova";
+@import "fonts/ibm_plex_sans";
+@import "fonts/jetbrains_mono";
+
 :root {
-  --font-family-title: "Podkova", serif;
-  --font-family-base: 'IBM Plex Sans', sans-serif;
-  --font-family-monospace: 'JetBrains Mono', monospace;
+  --font-family-title: "Podkova", Courier, serif;
+  --font-family-base: "IBM Plex Sans", Courier, sans-serif;
+  --font-family-monospace: "JetBrains Mono", Courier, monospace;
 }

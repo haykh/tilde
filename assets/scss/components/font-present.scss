@@ -1,0 +1,84 @@
+.font-switchers {
+  .font-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    padding-bottom: 0.5em;
+  }
+
+  h4 {
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--md-sys-color-primary);
+    padding: 0px;
+
+    &:hover {
+      text-decoration: underline;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    &.active {
+      text-decoration: underline;
+    }
+  }
+}
+
+.font-present {
+  border: 1px dashed var(--md-sys-color-outline);
+  padding: 0.5em;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.1em;
+    font-size: 1.5em;
+    text-transform: capitalize;
+    font-variant: small-caps;
+  }
+
+  p {
+    margin-bottom: 0.25em;
+
+    &:last-child {
+      font-size: 0.75em;
+    }
+  }
+
+  h3,
+  p {
+    font-family: Times, serif;
+  }
+}
+
+$fonts: (
+  podkova: "Podkova",
+  slabo-13px: "Slabo 13px",
+
+  eb-garamond: "EB Garamond",
+  triptych-roman: "Triptych Roman",
+  hershey-complex: "Hershey Complex",
+
+  ibm-plex-sans: "IBM Plex Sans",
+  proxima-nova: "Proxima Nova",
+
+  jetbrains-mono: "JetBrains Mono",
+  monaspacekr: "MonaspaceKr",
+  monaspacern: "MonaspaceRn",
+
+  hershey-simplex: "Hershey Simplex",
+  hershey-duplex: "Hershey Duplex",
+  xkcd-script: "xkcd Script",
+);
+
+@each $class, $font in $fonts {
+  .font-present.#{$class} {
+    h3,
+    p {
+      font-family: $font, Courier;
+    }
+  }
+}
