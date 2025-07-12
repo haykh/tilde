@@ -26,8 +26,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2019/documentaries/images/pic1_hu7898361502677845334.webp"
  height="624"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/documentaries/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -37,17 +36,13 @@
  &lt;/a>&lt;/figure></description></item><item><title>Природа решает гиперболические уравнения [or] Чему я научился пока писал свой пик код</title><link>https://haykh.github.io/tilde/blog_ru/2019/hyperbolic-nature/</link><pubDate>Tue, 18 Jun 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_ru/2019/hyperbolic-nature/</guid><description>&lt;p>Вообще, сам того не ожидая, я начал замечать очень много интересных деталей и смотреть на вещи совершенно по-новому, когда сам своими руками написал пик код. В этом посте я хочу поделиться одним интересным наблюдением про уравнения Максвелла, которое некоторым может помочь взглянуть на них немного с другой более интуитивной стороны, а для некоторых это будет, что-то в духе &amp;ldquo;пффф, да я всегда это знал, новость он мне тут рассказывает&amp;rdquo;. Поэтому заранее хочу оговориться: мне похуй. И так поехали.&lt;/p></description></item><item><title>Chernobyl от HBO [or] Про контекст и ошибки</title><link>https://haykh.github.io/tilde/blog_ru/2019/chernobyl/</link><pubDate>Wed, 12 Jun 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_ru/2019/chernobyl/</guid><description>&lt;p>На Индикаторе вышла недавно классная (ну&amp;hellip; местами) &lt;a href="https://indicator.ru/article/2019/06/11/chernobyl-berezin/">статья&lt;/a> про ключевые исторические неточности в сериале HBO про Чернобыль. Советую почитать: не везде, но в основном всё makes sense.&lt;/p>
 &lt;p>В частности, ключевой момент сериала, тот факт что недостатки реакторов РБМК скрывались от инженеров — это миф. Есть письмо главного конструктора этих реакторов, адресованное директорам всех АЭС, на которых работали эти реакторы. В том числе и Брюханову в ЧАЭС. Прилагаю письмо внизу (&lt;a href="http://accidont.ru/PS_letter.html">источник&lt;/a>).&lt;/p>
 &lt;div class="gallery-short">
- &lt;div class="gal-sizer">&lt;/div>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width1">
+ &lt;div class="gal-sizer">&lt;/div>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1_hu9245170018117738893.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width2">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2_hu10818038599720904962.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width1">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3_hu18089010336941523748.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width2">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4_hu799965875346303595.webp" alt="alt" />
  &lt;/div>&lt;/a>&lt;/div>
 
@@ -63,8 +58,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/russian-rap/images/pic1_hu84970089683368235.webp"
  height="322"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/russian-rap/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -81,8 +75,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/russian-science/images/pic1_hu7337290951832735930.webp"
  height="635"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/russian-science/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -98,8 +91,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/charlie-hebdo/images/pic1_hu11445168800993164906.webp"
  height="757"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/charlie-hebdo/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -115,8 +107,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/homophobia/images/pic1_hu1258865766508996765.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/homophobia/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -132,8 +123,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/metal-frankenstein/images/pic1_hu13725905669808634061.webp"
  height="516"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/metal-frankenstein/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -149,8 +139,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/tolerant-psychopath/images/pic1_hu4734259707931549865.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/tolerant-psychopath/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -165,8 +154,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/chocolate-slab/images/pic1_hu1124678858672744138.webp"
  height="434"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/chocolate-slab/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -184,8 +172,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_en/2014/gre-imho/images/pic1_hu4212148817896417545.webp"
  height="395"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/gre-imho/images/pic1.webp" 
  aria-label="Download pic1.webp"
  download="pic1.webp">
@@ -201,8 +188,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_en/2014/unruh-pt1/images/pic1_hu1619422962580799941.webp"
  height="499"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/unruh-pt1/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -222,8 +208,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2013/arendt-review/images/pic1_hu4226647912167093516.webp"
  height="657"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2013/arendt-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">

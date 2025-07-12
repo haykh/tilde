@@ -28,8 +28,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2019/documentaries/images/pic1_hu7898361502677845334.webp"
  height="624"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/documentaries/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -105,17 +104,13 @@
 &lt;p>First thing to emphasize before moving anywhere forward, and this has to be taken seriously, is that I am nowhere near an expert in what I&amp;rsquo;m going to write about in this and the following few posts. So keep in mind that the motivation behind these texts is purely to (a) collect and publish in one place, share and save for the future what I&amp;rsquo;ve learned recently spending hours googling at different sources, (b) motivate and convince people that to make cool and awesome stuff one doesn&amp;rsquo;t really have to be a first-class programmer and (c) learn/share a lot of things for myself in the very process of writing this!&lt;/p></description></item><item><title>Природа решает гиперболические уравнения [or] Чему я научился пока писал свой пик код</title><link>https://haykh.github.io/tilde/blog_ru/2019/hyperbolic-nature/</link><pubDate>Tue, 18 Jun 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_ru/2019/hyperbolic-nature/</guid><description>&lt;p>Вообще, сам того не ожидая, я начал замечать очень много интересных деталей и смотреть на вещи совершенно по-новому, когда сам своими руками написал пик код. В этом посте я хочу поделиться одним интересным наблюдением про уравнения Максвелла, которое некоторым может помочь взглянуть на них немного с другой более интуитивной стороны, а для некоторых это будет, что-то в духе &amp;ldquo;пффф, да я всегда это знал, новость он мне тут рассказывает&amp;rdquo;. Поэтому заранее хочу оговориться: мне похуй. И так поехали.&lt;/p></description></item><item><title>Chernobyl от HBO [or] Про контекст и ошибки</title><link>https://haykh.github.io/tilde/blog_ru/2019/chernobyl/</link><pubDate>Wed, 12 Jun 2019 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/blog_ru/2019/chernobyl/</guid><description>&lt;p>На Индикаторе вышла недавно классная (ну&amp;hellip; местами) &lt;a href="https://indicator.ru/article/2019/06/11/chernobyl-berezin/">статья&lt;/a> про ключевые исторические неточности в сериале HBO про Чернобыль. Советую почитать: не везде, но в основном всё makes sense.&lt;/p>
 &lt;p>В частности, ключевой момент сериала, тот факт что недостатки реакторов РБМК скрывались от инженеров — это миф. Есть письмо главного конструктора этих реакторов, адресованное директорам всех АЭС, на которых работали эти реакторы. В том числе и Брюханову в ЧАЭС. Прилагаю письмо внизу (&lt;a href="http://accidont.ru/PS_letter.html">источник&lt;/a>).&lt;/p>
 &lt;div class="gallery-short">
- &lt;div class="gal-sizer">&lt;/div>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width1">
+ &lt;div class="gal-sizer">&lt;/div>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic1_hu9245170018117738893.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width2">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic2_hu10818038599720904962.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width1">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic3_hu18089010336941523748.webp" alt="alt" />
- &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4.png" 
- data-fancybox=gal-3482589732>&lt;div class="gal-item gal-item--width2">
+ &lt;/div>&lt;/a>&lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4.png" data-fancybox="gal-3301361581">&lt;div class="gal-item gal-item--width1">
  &lt;img src="https://haykh.github.io/tilde/tilde/blog_ru/2019/chernobyl/images/pic4_hu799965875346303595.webp" alt="alt" />
  &lt;/div>&lt;/a>&lt;/div>
 
@@ -128,8 +123,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2019/us-by-peele/images/pic1_hu5452596572365376002.webp"
  height="442"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2019/us-by-peele/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -145,8 +139,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/dark-matter/images/pic1_hu15317005578033642426.webp"
  height="582"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/dark-matter/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -164,8 +157,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_en/2017/it-movie/images/pic1_hu8571625034274735224.webp"
  height="438"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2017/it-movie/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -184,8 +176,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/russian-rap/images/pic1_hu84970089683368235.webp"
  height="322"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/russian-rap/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -201,8 +192,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/john-wick-review/images/pic1_hu14114293775292315800.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/john-wick-review/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -219,8 +209,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/112263-review/images/pic1_hu7798513569961688739.webp"
  height="328"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/112263-review/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -237,8 +226,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/taboo-review/images/pic1_hu5533480409388712811.webp"
  height="409"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/taboo-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -254,8 +242,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2017/broen-review/images/pic1_hu5075071316506638705.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2017/broen-review/images/pic1.png" 
  aria-label="Download pic1.png"
  download="pic1.png">
@@ -271,8 +258,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2016/dark-matter-story/images/pic1_hu8613653848392519082.webp"
  height="623"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2016/dark-matter-story/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -289,8 +275,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/saul-review/images/pic1_hu610394651793718167.webp"
  height="670"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/saul-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -306,8 +291,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/russian-science/images/pic1_hu7337290951832735930.webp"
  height="635"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/russian-science/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -323,8 +307,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/persona-review/images/pic1_hu2166968150803302971.webp"
  height="812"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/persona-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -340,8 +323,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/conversation-review/images/pic1_hu7816607921132329165.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/conversation-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -357,8 +339,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/leviathan-review/images/pic1_hu14708694821415007303.webp"
  height="364"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/leviathan-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -374,8 +355,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/birdman-review/images/pic1_hu2130934727144940762.webp"
  height="604"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/birdman-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -391,8 +371,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/hotel-budapest-review/images/pic1_hu1335118647979914399.webp"
  height="459"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/hotel-budapest-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -408,8 +387,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2015/charlie-hebdo/images/pic1_hu11445168800993164906.webp"
  height="757"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2015/charlie-hebdo/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -425,8 +403,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/interstellar-review/images/pic1_hu7136493871236121003.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/interstellar-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -442,8 +419,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/homophobia/images/pic1_hu1258865766508996765.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/homophobia/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -459,8 +435,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/metal-frankenstein/images/pic1_hu13725905669808634061.webp"
  height="516"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/metal-frankenstein/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -476,8 +451,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/tolerant-psychopath/images/pic1_hu4734259707931549865.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/tolerant-psychopath/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -492,8 +466,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/chocolate-slab/images/pic1_hu1124678858672744138.webp"
  height="434"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/chocolate-slab/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -509,8 +482,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/true-detective-s1/images/pic1_hu3427451265213065288.webp"
  height="492"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/true-detective-s1/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -526,8 +498,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2014/her-review/images/pic1_hu16998117561940639600.webp"
  height="631"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2014/her-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -545,8 +516,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_en/2014/gre-imho/images/pic1_hu4212148817896417545.webp"
  height="395"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/gre-imho/images/pic1.webp" 
  aria-label="Download pic1.webp"
  download="pic1.webp">
@@ -562,8 +532,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_en/2014/unruh-pt1/images/pic1_hu1619422962580799941.webp"
  height="499"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_en/2014/unruh-pt1/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -583,8 +552,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/blog_ru/2013/arendt-review/images/pic1_hu4226647912167093516.webp"
  height="657"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/blog_ru/2013/arendt-review/images/pic1.jpg" 
  aria-label="Download pic1.jpg"
  download="pic1.jpg">
@@ -659,8 +627,7 @@
  class="image"
  src="https://haykh.github.io/tilde/tilde/devlog/2013/manual-for-genrel_m/images/pic1_hu4419426001715630450.webp"
  height="521"
->
-
+/>
 &lt;a href="https://haykh.github.io/tilde/tilde/devlog/2013/manual-for-genrel_m/images/pic1.jpeg" 
  aria-label="Download pic1.jpeg"
  download="pic1.jpeg">
@@ -698,7 +665,21 @@ quite useful for those who&amp;rsquo;re up to make such a low cost hitchhiking t
 &lt;p>Important data about the trip itself will be highlighted.&lt;/p>
 &lt;iframe src="https://www.google.com/maps/embed?pb=!1m76!1m12!1m3!1d1150437.3802215755!2d42.40887841117605!3d41.107166553127854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m61!3e0!4m5!1s0x406aa2dab8fc8b5b%3A0x3d1479ae87da526a!2sYerevan%2C+Armenia!3m2!1d40.1791857!2d44.4991029!4m5!1s0x40440cd7e64f626b%3A0x61d084ede2576ea3!2sTbilisi%2C+Georgia!3m2!1d41.7151377!2d44.827096!4m5!1s0x406786304ea2d221%3A0x7a3053a9e12ea967!2sBatumi%2C+Georgia!3m2!1d41.6167547!2d41.636745499999996!4m5!1s0x40643c066bf2ec89%3A0xc4390aca748c2b71!2sTrabzon%2C+Ortahisar%2FTrabzon%2C+Turkey!3m2!1d41.0026969!2d39.7167633!4m5!1s0x40667ac3f7b24237%3A0x15900b899fb9b54!2sRize%2C+Rize+Merkez%2FRize%2C+Turkey!3m2!1d41.025511!2d40.517666!4m5!1s0x406e5f28a5eb94f1%3A0x10e3fd56abbfb86!2sErzurum%2C+Turkey!3m2!1d39.905499299999995!2d41.2658236!4m5!1s0x406967304b851627%3A0x6e2460b2c28c567d!2zU2FyxLFrYW3EscWfLCAzNjUwMCBTYXLEsWthbcSxxZ8vS2FycywgVHVya2V5!3m2!1d40.333400999999995!2d42.5904789!4m5!1s0x40698ed9cd732267%3A0x46d5117e984d216!2sKars%2C+36000+Kars+Merkez%2FKars%2C+Turkey!3m2!1d40.601337799999996!2d43.097452499999996!4m5!1s0x4042da8d2d3dd9a1%3A0x177cd54d58eb951b!2sAkhaltsikhe%2C+Georgia!3m2!1d41.6434293!2d42.9934449!4m5!1s0x406aa2dab8fc8b5b%3A0x3d1479ae87da526a!2sYerevan%2C+Armenia!3m2!1d40.1791857!2d44.4991029!5e0!3m2!1sen!2sus!4v1527213906489" width="100%" height="500px" frameborder="0" style="border:0" allowfullscreen>&lt;/iframe>
 &lt;blockquote>
-&lt;p>Just in case: primarily, I was planning to visit Tbilisi, stay there for 3-4 days and get back to Yerevan. But things went more complicated and amazing when I suddenly decided to hit the road to the west.&lt;/p></description></item><item><title>about</title><link>https://haykh.github.io/tilde/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/about/</guid><description>&lt;p>hi, i&amp;rsquo;m hayk. i wrote these random notes you are about to read in this blog.&lt;/p>
+&lt;p>Just in case: primarily, I was planning to visit Tbilisi, stay there for 3-4 days and get back to Yerevan. But things went more complicated and amazing when I suddenly decided to hit the road to the west.&lt;/p></description></item><item><title>collections</title><link>https://haykh.github.io/tilde/collections/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/collections/</guid><description>&lt;div class="heading-container">
+ &lt;h2 class="heading-anchor-lg" >
+ &lt;a href="#fonts">
+ #
+ &lt;/a>
+ &lt;/h2>
+ &lt;h2 class="heading-content" id="fonts">
+ Fonts
+ &lt;/h2>
+ &lt;h2 class="heading-anchor-sm" >
+ &lt;a href="#fonts">
+ &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 640 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/>&lt;/svg>
+ &lt;/a>
+ &lt;/h2>
+&lt;/div>&lt;p>For a very long time, fonts have been a passion of mine. I often find myself spending unreasonable amount of time picking just the right ones for the illustrations I make, presentations, or any type of text document where I have that freedom. Just like picking the right color combination, fonts can massively alter the perception of any text adding an invisible dimension and depth to its content.&lt;/p></description></item><item><title>whoami</title><link>https://haykh.github.io/tilde/whoami/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/whoami/</guid><description>&lt;p>hi, i&amp;rsquo;m hayk. i wrote these random notes you are about to read in this blog.&lt;/p>
 &lt;!-- &lt;div class="row"> -->
 &lt;!-- &lt;div class="col-6 col-sm-6"> -->
 &lt;!-- &lt;div class="ascii-image"> -->
@@ -746,26 +727,4 @@ quite useful for those who&amp;rsquo;re up to make such a low cost hitchhiking t
 &lt;!-- &lt;/div> -->
 &lt;!-- &lt;div class="col-6 col-sm-6"> -->
 &lt;!-- &lt;span id="photo-arrow">&lt;/span> yes, this is me. -->
-&lt;!-- &lt;/div> --></description></item><item><title>collections</title><link>https://haykh.github.io/tilde/collections/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://haykh.github.io/tilde/collections/</guid><description>&lt;div class="heading-container">
- &lt;h3 class="heading-anchor-lg" >
- &lt;a href="#best-scientific-visualizations">
- #
- &lt;/a>
- &lt;/h3>
- &lt;h3 class="heading-content" id="best-scientific-visualizations">
- Best scientific visualizations
- &lt;/h3>
- &lt;h3 class="heading-anchor-sm" >
- &lt;a href="#best-scientific-visualizations">
- &lt;svg aria-hidden="true" class="hi-svg-inline" fill="currentColor" height="1em" viewBox="0 0 640 512" width="1em" xmlns="http://www.w3.org/2000/svg">&lt;!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->&lt;path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/>&lt;/svg>
- &lt;/a>
- &lt;/h3>
-&lt;/div>&lt;h4 class="heading-content" id="selection-criteria">
- Selection criteria
-&lt;/h4>&lt;ol>
-&lt;li>Self-explanatory: (almost) no additional caption needed to understand the visualization.&lt;/li>
-&lt;li>Human-made: telescope images and nature photography are not allowed. Simulation images are allowed.&lt;/li>
-&lt;li>Interesting: the visualization is not just a pretty picture or a schematic illustration.&lt;/li>
-&lt;li>Beautiful: the visualization is aesthetically pleasing.&lt;/li>
-&lt;/ol>
-&lt;p>Send candidate submissions &lt;a href="mailto:haykh.astro+bestscivis@gmail.com">to my e-mail&lt;/a>.&lt;/p></description></item></channel></rss>
+&lt;!-- &lt;/div> --></description></item></channel></rss>
