@@ -1,3 +1,19 @@
+{{ with resources.Get "scss/layouts/_table.scss" | css.Sass (dict
+  "transpiler" "dartsass"
+  "targetPath" "css/table.css"
+  "includePaths" (slice "assets/scss")
+  ) | minify | fingerprint
+}}
+  <link
+    rel="stylesheet"
+    href="{{ .RelPermalink }}"
+    integrity="{{ .Data.Integrity }}"
+    crossorigin="anonymous"
+  />
+{{ else }}
+  {{ errorf "Failed to process SCSS for table.scss" }}
+{{ end }}
+
 {{- if strings.ContainsNonSpace .Inner -}}
   {{- with .Inner |
     replaceRE `^\n|\n$` `` |

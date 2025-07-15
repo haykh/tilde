@@ -1,6 +1,22 @@
 {{ partial "header.html" . }}
 
+{{ with resources.Get "scss/layouts/_terms-sized.scss" | css.Sass (dict
+  "transpiler" "dartsass"
+  "targetPath" "css/terms-sized.css"
+  "includePaths" (slice "assets/scss")
+  ) | minify | fingerprint
+}}
+  <link
+    rel="stylesheet"
+    href="{{ .RelPermalink }}"
+    integrity="{{ .Data.Integrity }}"
+    crossorigin="anonymous"
+  />
+{{ else }}
+  {{ errorf "Failed to process SCSS for terms-sized.scss" }}
+{{ end }}
 
+<br />
 <div class="content-wrapper">
   <main>
     <div class="terms-sized">
@@ -19,11 +35,6 @@
 </div>
 
 <script type="text/javascript">
-  {
-    {
-      /*  get a.tag elements and change their size according to data-count attribute    */
-    }
-  }
   const tags = document
     .getElementsByClassName("terms-sized")[0]
     .getElementsByClassName("tag");

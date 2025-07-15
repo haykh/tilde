@@ -1,8 +1,9 @@
+@use "../colors";
+
 .font-switchers {
   .font-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 1em;
     padding-bottom: 0.5em;
   }
 
@@ -14,12 +15,13 @@
     cursor: pointer;
     background: none;
     border: none;
-    color: var(--md-sys-color-primary);
+    margin-left: 0.75em;
+    color: colors.$md-sys-color-primary;
     padding: 0px;
 
     &:hover {
       text-decoration: underline;
-      color: var(--md-sys-color-on-primary-container);
+      color: colors.$md-sys-color-on-primary-container;
     }
 
     &.active {
@@ -29,7 +31,7 @@
 }
 
 .font-present {
-  border: 1px dashed var(--md-sys-color-outline);
+  border: 1px dashed colors.$md-sys-color-outline;
   padding: 0.5em;
 
   h3 {

@@ -13,6 +13,7 @@ pkgs.mkShell ({
     gopls
     gotools
     hugo
+    dart-sass
     prettier-plugin-go-template
     black
     pyright

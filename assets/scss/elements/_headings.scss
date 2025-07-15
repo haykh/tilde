@@ -1,0 +1,44 @@
+@use "../sizes";
+
+.heading-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  @for $i from 1 through 6 {
+    h#{$i} {
+      margin-bottom: #{(6 - $i) * 0.25rem};
+    }
+  }
+
+  .heading-anchor-lg,
+  .heading-anchor-sm {
+    opacity: 0.1;
+
+    &:hover {
+      opacity: 0.9;
+    }
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .heading-anchor-lg {
+    position: absolute;
+    left: 0%;
+    transform: translateX(-150%);
+
+    @media (max-width: sizes.$main-width) {
+      display: none;
+    }
+  }
+
+  .heading-anchor-sm {
+    @media (min-width: sizes.$main-width) {
+      display: none;
+    }
+    @media (max-width: sizes.$main-width) {
+      margin-left: 0.5rem;
+    }
+  }
+}

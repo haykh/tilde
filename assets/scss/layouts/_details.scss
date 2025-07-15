@@ -1,0 +1,11 @@
+@use "../colors";
+
+details[open] summary,
+summary:hover {
+  color: colors.$md-sys-color-primary;
+  text-decoration: underline;
+}
+
+summary {
+  cursor: pointer;
+}

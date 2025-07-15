@@ -1,0 +1,17 @@
+@use "../fonts";
+
+.content {
+  @media (min-width: 600px) {
+    display: flex;
+    .whoami-me {
+      min-width: 300px;
+    }
+  }
+  .whoami-me {
+    overflow: hidden;
+    font-size: 7px;
+    font-family: fonts.$font-family-monospace;
+    color: white;
+    line-height: 8px;
+  }
+}
