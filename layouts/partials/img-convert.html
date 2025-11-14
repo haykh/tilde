@@ -52,32 +52,32 @@
     {{- else -}}
       {{- errorf "Failed to resize image %s" .RelPermalink -}}
     {{- end -}}
-      {{- /* large size */ -}}
-      {{- $w = math.Min $size_lg $orig_width | cast.ToInt -}}
-      {{- with .Resize (printf "%dx webp Lanczos q90" $w)  -}}
-        {{- $img_legacy = . -}}
-        {{- if gt $orig_width $size_md -}}
-          {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
-        {{- end -}}
-        {{- $w = mul $size_lg (div ($fraction | cast.ToFloat) 100.0) | cast.ToInt -}}
-        {{- $img_width = sub $w $gap -}}
-        {{- $img_height = (mul (div ($img_width | cast.ToFloat) ($img_legacy.Width | cast.ToFloat)) ($img_legacy.Height | cast.ToFloat)) | cast.ToInt -}}
-        {{- $sizes = add $sizes (printf "%dpx" $w) -}}
-      {{- else -}}
-        {{- errorf "Failed to resize image %s" .RelPermalink -}}
+    {{- /* large size */ -}}
+    {{- $w = math.Min $size_lg $orig_width | cast.ToInt -}}
+    {{- with .Resize (printf "%dx webp Lanczos q90" $w) -}}
+      {{- $img_legacy = . -}}
+      {{- if gt $orig_width $size_md -}}
+        {{- $srcset = add $srcset (printf ", %s %dw" .RelPermalink $w) -}}
       {{- end -}}
+      {{- $w = mul $size_lg (div ($fraction | cast.ToFloat) 100.0) | cast.ToInt -}}
+      {{- $img_width = sub $w $gap -}}
+      {{- $img_height = (mul (div ($img_width | cast.ToFloat) ($img_legacy.Width | cast.ToFloat)) ($img_legacy.Height | cast.ToFloat)) | cast.ToInt -}}
+      {{- $sizes = add $sizes (printf "%dpx" $w) -}}
+    {{- else -}}
+      {{- errorf "Failed to resize image %s" .RelPermalink -}}
     {{- end -}}
+  {{- end -}}
 {{- else -}}
   {{- errorf "The %q shortcode did not find the image %s" $.Name . -}}
 {{- end -}}
+
 
 <img
   srcset="{{ $srcset }}"
   sizes="{{ $sizes }}"
   alt="{{ .alt }}"
   style="max-width:{{- $fraction -}}%;{{- .style | safeCSS -}}"
-  class="image{{ if .caption}} captioned{{end}}"
+  class="image{{ if .caption }}captioned{{ end }}"
   src="{{ $img_legacy.RelPermalink }}"
   height="{{ $img_height }}"
->
-
+/>

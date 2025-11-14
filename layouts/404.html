@@ -1,8 +1,8 @@
 {{ partial "header.html" . }}
 
+
 <div class="ascii-container">
-  <pre class="ascii-element">
-</pre>
+  <pre class="ascii-element"></pre>
 </div>
 
 <style>
@@ -13,8 +13,6 @@
   }
 
   .ascii-element {
-    margin-top: -100px;
-    margin-bottom: -65px;
     color: var(--md-source);
   }
 
@@ -32,18 +30,34 @@
     "i mean it's a 404, just leave",
     "ever heard of 404? en.wikipedia.org/wiki/HTTP_404",
     "just click yourself away",
-    "waiting for some easter egg, aren't you?"
+    "waiting for some easter egg, aren't you?",
   ];
-  window.onload = () => {
+  document.addEventListener("DOMContentLoaded", () => {
     var num = Math.floor(Math.random() * msgs.length);
+    var element = document.getElementsByClassName("ascii-element")[0];
+    AsciiMorph(element, { x: 50, y: 25 });
     AsciiMorph.render([msgs[num]]);
     num++;
     setInterval(() => {
       AsciiMorph.morph([msgs[num % msgs.length]]);
       num++;
     }, 5000);
-  }
-
+  });
 </script>
 
 {{ partial "footer.html" . }}
+
+{{ with resources.Get `modules/asciiMorph/asciiMorph.min.js` }}
+  {{ with . | fingerprint }}
+    <script
+      src="{{ .RelPermalink }}"
+      integrity="{{ .Data.Integrity }}"
+      crossorigin="anonymous"
+      defer
+    ></script>
+  {{ else }}
+    {{ errorf "Failed to process modules/asciiMorph/asciiMorph.min.js" }}
+  {{ end }}
+{{ else }}
+  {{ errorf "Unable to find modules/asciiMorph/asciiMorph.min.js" }}
+{{ end }}

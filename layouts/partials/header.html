@@ -1,44 +1,68 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
-
+<!doctype html>
 <head>
+  <link rel="manifest" href="{{ `images/site.webmanifest` | relURL }}" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+  />
+  <meta
+    name="description"
+    content="{{ if .Description }}
+      {{ .Description }}
+    {{ else }}
+      {{ .Site.Params.Description }}
+    {{ end }}
+      "
+  />
 
-  <link rel="manifest" href="{{ `images/site.webmanifest` | relURL }}">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description"
-    content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.Description }}{{ end }}">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="{{ `favicon/favicon.svg` | relURL }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    href="{{ `favicon/favicon.png` | relURL }}"
+  />
 
-  <link rel="icon" type="image/svg+xml" href="{{ `favicon/favicon.svg` | relURL }}">
-  <link rel="icon" type="image/png" href="{{ `favicon/favicon.png` | relURL }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-    rel="preload"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Podkova:wght@400..800&display=swap"
-    as="style"
-    onload="this.onload=null;this.rel='stylesheet'"
-/>
-<noscript>
-    <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Podkova:wght@400..800&display=swap"
-        rel="stylesheet"
-        type="text/css"
-    />
-</noscript>
-
-  {{ with resources.Get "scss/style.scss" | toCSS (dict 
-    "transpiler" "libsass" 
+  {{ with resources.Get "scss/style.scss" | css.Sass (dict
+    "transpiler" "dartsass"
     "targetPath" "css/style.css"
     "includePaths" (slice "assets/scss")
-    ) | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    ) | minify | fingerprint
+  }}
+    <link
+      rel="stylesheet"
+      href="{{ .RelPermalink }}"
+      integrity="{{ .Data.Integrity }}"
+      crossorigin="anonymous"
+    />
   {{ else }}
     {{ errorf "Failed to process SCSS for style.scss" }}
   {{ end }}
+
+  {{ range $scss := .Page.Params.extra_scss }}
+    {{ with resources.Get (printf "scss/%s.scss" $scss) | css.Sass (dict
+      "transpiler" "dartsass"
+      "targetPath" (printf "css/%s.css" $scss)
+      "includePaths" (slice "assets/scss")
+      ) | minify | fingerprint
+    }}
+      <link
+        rel="stylesheet"
+        href="{{ .RelPermalink }}"
+        integrity="{{ .Data.Integrity }}"
+        crossorigin="anonymous"
+      />
+    {{ else }}
+      {{ errorf "Failed to process SCSS for %s" . }}
+    {{ end }}
+  {{ end }}
+
 
   <title>
     {{ if .Page.IsPage }}
@@ -57,40 +81,44 @@
       <ul>
         {{ $title := lower .Title }}
         {{ $section := lower .Section }}
-        <li class="pull-left {{ if .IsHome }}current{{ end }}">
-          <a href="{{ .Site.BaseURL }}">{{ lower .Site.Title}}</a>
+        <li class="nav-home {{ if .IsHome }}current{{ end }}">
+          <a href="{{ .Site.BaseURL }}">{{ lower .Site.Title }}</a>
         </li>
         {{ range .Site.Menus.main }}
-        {{ $name := replace (lower .Name) ":" "_" }}
-        <li
-          class="pull-left {{ if eq $name $title }}current{{ else if eq $section $name }}current{{ else if eq $title (pluralize $name) }}current{{ end }}">
-          <a href="{{ .ConfiguredURL }}">~/{{ lower .Name }}</a>
-        </li>
-        {{end}}
-      
-      {{ $url := lower .Page.RelPermalink }}
-      {{ $about := "/about/" }}
-      {{ range .Site.Menus.about }}
-        <li class="pull-right {{ if eq $url $about }}current{{ end }}">
-          <a href="{{ .ConfiguredURL }}">/usr/{{ lower .Name }}</a>
-        </li>
-      {{ end }}
+          {{ $name := replace (lower .Name) ":" "_" }}
+          <li
+            class="nav-home {{ if eq $name $title }}
+              current
+            {{ else if eq $section $name }}
+              current
+            {{ else if eq $title (pluralize $name) }}
+              current
+            {{ end }}"
+          >
+            <a href="{{ .ConfiguredURL }}">~/{{ lower .Name }}</a>
+          </li>
+        {{ end }}
 
-      {{ range $page := .Site.Menus.mount }}
-      <li class="pull-right">
-        <a href="{{ .ConfiguredURL }}">/mnt/{{ lower .Name }}</a>
-      </li>
-      {{ end }}
+        {{ $url := lower .Page.RelPermalink }}
+        {{ $whoami := "/whoami/" }}
+        {{ range .Site.Menus.whoami }}
+          <li class="nav-extra {{ if eq $url $whoami }}current{{ end }}">
+            <a href="{{ .ConfiguredURL }}">{{ lower .Name }}</a>
+          </li>
+        {{ end }}
 
-      {{ range $page := .Site.Menus.extern }}
-      <li class="pull-right">
-        <a href="{{ .ConfiguredURL }}">/ext/{{ lower .Name }}</a>
-      </li>
-      {{ end }}
+        {{ range $page := .Site.Menus.mount }}
+          <li class="nav-extra">
+            <a href="{{ .ConfiguredURL }}">/mnt/{{ lower .Name }}</a>
+          </li>
+        {{ end }}
+
+        {{ range $page := .Site.Menus.extern }}
+          <li class="nav-extra">
+            <a href="{{ .ConfiguredURL }}">/ext/{{ lower .Name }}</a>
+          </li>
+        {{ end }}
       </ul>
     </nav>
   </header>
 </head>
-
-<body>
-  <br />

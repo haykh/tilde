@@ -1,3 +1,19 @@
+{{ with resources.Get "scss/layouts/_details.scss" | css.Sass (dict
+  "transpiler" "dartsass"
+  "targetPath" "css/details.css"
+  "includePaths" (slice "assets/scss")
+  ) | minify | fingerprint
+}}
+  <link
+    rel="stylesheet"
+    href="{{ .RelPermalink }}"
+    integrity="{{ .Data.Integrity }}"
+    crossorigin="anonymous"
+  />
+{{ else }}
+  {{ errorf "Failed to process SCSS for details.scss" }}
+{{ end }}
+
 <details>
   <summary>{{ (.Get 0) | markdownify }}</summary>
   {{ .Inner | markdownify }}

@@ -1,0 +1,23 @@
+@use "../fonts";
+@use "../colors";
+@use "../sizes";
+
+footer {
+  border-top-width: 2px;
+  border-top-style: dotted;
+
+  background-color: colors.$md-sys-color-tertiary-container;
+  border-top-color: colors.$md-sys-color-tertiary;
+
+  margin-top: 0.5rem;
+
+  font-family: fonts.$font-family-monospace;
+  font-optical-sizing: auto;
+
+  text-align: center;
+
+  a {
+    color: colors.$md-sys-color-tertiary;
+    text-decoration: none;
+  }
+}

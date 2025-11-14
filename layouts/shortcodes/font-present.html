@@ -1,0 +1,62 @@
+{{ $id := delimit (shuffle (split (md5 123) "" )) "" }}
+{{ $groups := slice
+  (dict "label" "Title fonts" "key" "title_fonts")
+  (dict "label" "Serif fonts" "key" "serif_fonts")
+  (dict "label" "Sans-serif fonts" "key" "sans_serif_fonts")
+  (dict "label" "Monospace fonts" "key" "mono_fonts")
+  (dict "label" "Quirky fonts" "key" "quirky_fonts")
+}}
+
+
+<div class="font-switchers">
+  {{ range $groups }}
+    <div class="font-group">
+      <h4>{{ .label }}:</h4>
+      {{ range (split ($.Get .key) ",") }}
+        <button onclick="setFont(this, '{{ . }}', '{{ $id }}')">{{ . }}</button>
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+
+<div class="font-present" id="{{ $id }}">
+  <h3>in c. verrem oratio. actio prima</h3>
+  <p>ABCDE FGHIJ KLMNO PQRST UVWXYZ, abcde fghij klmno pqrst uvwxyz, 01234 56789</p>
+  <p>
+    Quod erat optandum maxime, iudices, et quod unum ad invidiam vestri ordinis
+    infamiamque iudiciorum sedandam maxime pertinebat, id non humano consilio,
+    sed prope divinitus datum atque oblatum vobis summo rei publicae tempore
+    videtur. Inveteravit enim iam opinio perniciosa rei publicae, vobisque
+    periculosa, quae non modo apud <b>populum Romanum</b>, sed etiam apud
+    exteras nationes, omnium sermone percrebruit: his iudiciis quae nunc sunt,
+    pecuniosum hominem, quamvis sit nocens, neminem posse damnari. Nunc, in ipso
+    discrimine ordinis iudiciorumque vestrorum, cum sint parati qui contionibus
+    et legibus hanc invidiam <em>senatus inflammare conentur</em>, [reus] in
+    iudicium adductus est [C. Verres], homo vita atque factis omnium iam
+    opinione damnatus, <b><em>pecuniae magnitudine sua spe</em></b> et
+    praedicatione absolutus.
+  </p>
+  <p>
+    Huic ego causae, iudices, cum summa voluntate et expectatione populi Romani,
+    actor accessi, non ut augerem invidiam ordinis, sed ut infamiae communi
+    succurrerem.
+  </p>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const rnd_font_group =
+      document.querySelectorAll(".font-group")[
+        Math.floor(
+          Math.random() * document.querySelectorAll(".font-group").length,
+        )
+      ];
+    const rnd_font_btn =
+      rnd_font_group.querySelectorAll("button")[
+        Math.floor(
+          Math.random() * rnd_font_group.querySelectorAll("button").length,
+        )
+      ];
+    rnd_font_btn.click();
+  });
+</script>

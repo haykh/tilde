@@ -7,33 +7,37 @@
     </span>
   </h1>
   {{ if gt (len $a) 1 }}
-  <h2>
-    <span class="subtitle">
-      [or] {{ index $a 1 | markdownify }}
-    </span>
-  </h2>
+    <h2>
+      <span class="subtitle">
+        [or]
+        {{ index $a 1 | markdownify }}
+      </span>
+    </h2>
   {{ end }}
   {{ with .Params.author }}
-  <h3 class="author">
-    {{ . }}
-  </h3>
+    <h3 class="author">
+      {{ . }}
+    </h3>
   {{ end }}
   {{ if .Params.date }}
-  <span class="date">
-    {{ .Date.Format "Jan 2 2006" }}
-  </span>
+    <span class="date">
+      {{ .Date.Format "Jan 2 2006" }}
+    </span>
   {{ end }}
   <p class="terms">
     {{ range $i := (slice "categories" "tags") }}
       {{ with ($.Param $i) }}
-        {{ $i | title }}: {{ range $k := . }}<a href="{{ printf "tags/%s" $k | relURL }}">{{$k}}</a> {{ end }}
+        {{ $i | title }}:
+        {{ range $k := . }}
+          <a href="{{ printf "tags/%s" $k | relURL }}">{{ $k }}</a>
+        {{ end }}
       {{ end }}
     {{ end }}
   </p>
 </div>
 
 {{ if .Params.toc }}
-{{ .TableOfContents }}
+  {{ .TableOfContents }}
 {{ end }}
 <div class="content-wrapper">
   <main>

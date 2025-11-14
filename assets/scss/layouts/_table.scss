@@ -1,0 +1,32 @@
+@use "../colors";
+
+table {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-top-style: solid;
+  border-bottom-style: solid;
+
+  margin: auto;
+
+  border-top-color: #666;
+  border-bottom-color: #666;
+
+  thead th {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: #666;
+  }
+
+  tbody tr:nth-child(odd) td {
+    background-color: colors.$md-ref-palette-neutral20;
+  }
+
+  tbody tr td[rowspan] {
+    background-color: transparent;
+  }
+
+  th,
+  td {
+    padding: 0.3rem 1rem;
+  }
+}

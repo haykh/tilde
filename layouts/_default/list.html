@@ -1,8 +1,9 @@
 {{ partial "header.html" . }}
 
+
 <div class="content-wrapper">
   {{ if .IsHome }}
-  {{ .Content }}
+    {{ .Content }}
   {{ end }}
 
   {{ $pages := .Pages }}
@@ -10,32 +11,69 @@
     {{ $pages = .Site.RegularPages }}
   {{- else -}}
     {{- if not .IsSection -}}
-      <h2>posts with tag 
-        <span class="active-tag">{{ math.Add "`" .Name "`" | markdownify }}</span>
+      {{ with resources.Get "scss/layouts/_tags.scss" | css.Sass (dict
+        "transpiler" "dartsass"
+        "targetPath" "css/tags.css"
+        "includePaths" (slice "assets/scss")
+        ) | minify | fingerprint
+      }}
+        <link
+          rel="stylesheet"
+          href="{{ .RelPermalink }}"
+          integrity="{{ .Data.Integrity }}"
+          crossorigin="anonymous"
+        />
+      {{ else }}
+        {{ errorf "Failed to process SCSS for tags.scss" }}
+      {{ end }}
+      <h2>
+        posts with tag
+        <span class="active-tag"
+          >{{ math.Add "`" .Name "`" | markdownify }}</span
+        >
       </h2>
     {{- end -}}
   {{- end -}}
   {{ range (.Site.Params.blogs) }}
-  {{ $blog := . }}
-  {{ $posts := where (where $pages "Section" "!=" "") "Params.blog" "==" $blog }}
-  {{ if gt (len $posts) 0 }}
-  <h2> {{ $blog }} </h2>
-  <ul class="blog-items">
-    {{ range $posts }}
-    <li>
-      {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
-      {{ $opacity := 1.0 }}
-      {{ if gt $ageMonths 0 }}
-      {{ $opacity = (div 50.0 $ageMonths) }}
-      {{ end }}
-      <span class="date">{{ .Date.Format "Jan 2 2006" }}:</span>
-      <a class="blog-item" style="opacity: {{ $opacity }}" href="{{ .RelPermalink }}">
-        {{ lower .Title | markdownify }}
-      </a>
-    </li>
+    {{ with resources.Get "scss/layouts/_blog-items.scss" | css.Sass (dict
+      "transpiler" "dartsass"
+      "targetPath" "css/blog-items.css"
+      "includePaths" (slice "assets/scss")
+      ) | minify | fingerprint
+    }}
+      <link
+        rel="stylesheet"
+        href="{{ .RelPermalink }}"
+        integrity="{{ .Data.Integrity }}"
+        crossorigin="anonymous"
+      />
+    {{ else }}
+      {{ errorf "Failed to process SCSS for blog-items.scss" }}
     {{ end }}
-  </ul>
-  {{end}}
+    {{ $blog := . }}
+    {{ $posts := where (where $pages "Section" "!=" "") "Params.blog" "==" $blog }}
+    {{ if gt (len $posts) 0 }}
+      <h2>{{ $blog }}</h2>
+      <ul class="blog-items">
+        {{ range $posts }}
+          <li>
+            {{ $ageMonths := div (sub now.Unix .Date.Unix) 2592000 }}
+            {{ $opacity := 1.0 }}
+            {{ if gt $ageMonths 0 }}
+              {{ $opacity = (div 50.0 $ageMonths) }}
+            {{ end }}
+            <span class="date">{{ .Date.Format "Jan 2 2006" }}:</span>
+            <a
+              class="blog-item"
+              style="opacity: {{ $opacity }}"
+              href="{{ .RelPermalink }}"
+            >
+              {{ lower .Title | markdownify }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
   {{ end }}
 </div>
 {{ partial "footer.html" . }}

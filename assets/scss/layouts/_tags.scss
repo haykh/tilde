@@ -1,0 +1,9 @@
+@use "../colors";
+
+.active-tag {
+  border-radius: 0.25em;
+  padding: 0.1rem 0.4rem;
+
+  color: colors.$md-ref-palette-tertiary80;
+  background-color: colors.$md-ref-palette-neutral20;
+}

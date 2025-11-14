@@ -1,0 +1,110 @@
+@use "../colors";
+@use "../sizes";
+@use "../fonts";
+
+body {
+  max-width: sizes.$main-width;
+  margin: auto;
+  line-height: 1.555rem;
+
+  color: white;
+  background-color: colors.$md-sys-color-background;
+}
+
+main {
+  font-size: 1.1rem;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+a {
+  color: colors.$md-sys-color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+h5,
+h6 {
+  font-size: 1.1rem;
+}
+
+p,
+li {
+  > code {
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+    background-color: colors.$md-ref-palette-neutral-variant20;
+  }
+}
+
+code,
+.highlight {
+  font-family: fonts.$font-family-monospace;
+  font-optical-sizing: auto;
+}
+
+code {
+  font-size: 85%;
+}
+
+code:not([class]),
+code[class=""] {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.content-wrapper {
+  font-family: fonts.$font-family-base;
+  padding: 0px 12px 0px 12px;
+}
+
+@for $i from 1 through 6 {
+  .content-wrapper h#{$i},
+  .article-meta h#{$i} {
+    font-family: fonts.$font-family-title;
+  }
+}
+
+.highlight {
+  background-color: #282a36;
+  overflow: auto;
+
+  > pre {
+    padding: 0 1em;
+  }
+}
+
+.back-to-top {
+  font-family: fonts.$font-family-monospace;
+  font-optical-sizing: auto;
+
+  &:last-child {
+    float: right;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  cursor: grab;
+  border-radius: 5px;
+  background: colors.$md-ref-palette-primary50;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: colors.$md-ref-palette-primary70;
+}
+
+::-webkit-scrollbar-thumb:active {
+  cursor: grabbing;
+}

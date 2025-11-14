@@ -1,0 +1,8 @@
+@use "../fonts";
+
+.terms-sized {
+  text-align: center;
+  font-size: 85%;
+  font-family: fonts.$font-family-monospace;
+  font-optical-sizing: auto;
+}

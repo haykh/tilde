@@ -1,48 +1,64 @@
-{{- if strings.ContainsNonSpace .Inner -}}
-  {{- with .Inner | 
-    replaceRE `^\n|\n$` `` | 
-    replaceRE `[^\\]\|` `&&&&&&&&&&` | 
-    replaceRE `\\\|` `|` | 
-    replaceRE `[^\\];;` `%%%%%%%%%%` | 
-    replaceRE `\\;;` `;;` -}}
+{{ with resources.Get "scss/layouts/_table.scss" | css.Sass (dict
+  "transpiler" "dartsass"
+  "targetPath" "css/table.css"
+  "includePaths" (slice "assets/scss")
+  ) | minify | fingerprint
+}}
+  <link
+    rel="stylesheet"
+    href="{{ .RelPermalink }}"
+    integrity="{{ .Data.Integrity }}"
+    crossorigin="anonymous"
+  />
+{{ else }}
+  {{ errorf "Failed to process SCSS for table.scss" }}
+{{ end }}
 
-  <table 
-    {{- if $.Get "id" -}}
-      id="{{ $.Get "id" }}"
-    {{- end -}}
-    {{- if $.Get "class" -}}
-      class="{{ $.Get "class" }}"
-    {{- end -}}
-  >
-    <thead>
-      {{- with (index (split . "%%%%%%%%%%") 0) -}}
-        <tr>
-          {{- range split . "&&&&&&&&&&" -}}
-            <th>{{ . | safeHTML }}</th>
-          {{- end -}}
-        </tr>
+{{- if strings.ContainsNonSpace .Inner -}}
+  {{- with .Inner |
+    replaceRE `^\n|\n$` `` |
+    replaceRE `[^\\]\|` `&&&&&&&&&&` |
+    replaceRE `\\\|` `|` |
+    replaceRE `[^\\];;` `%%%%%%%%%%` |
+    replaceRE `\\;;` `;;`
+  -}}
+    <table
+      {{- if $.Get "id" -}}
+        id="{{ $.Get "id" }}"
       {{- end -}}
-    </thead>
-    <tbody>
-      {{- range after 1 (split . "%%%%%%%%%%") -}}
-        <tr>
-          {{- range split . "&&&&&&&&&&" -}}
-            {{- $cell := . -}}
-            <td 
-              {{- if findRE `[^\\]#rowspan="??([\d]+?)"??` . }}
-                {{- with index (findRE `[^\\]#rowspan="??([\d]+?)"??` .) 0 }}
-                  rowspan="{{ replace (index (split . `=`) 1) `"` `` | cast.ToInt }}"
+      {{- if $.Get "class" -}}
+        class="{{ $.Get "class" }}"
+      {{- end -}}
+    >
+      <thead>
+        {{- with (index (split . "%%%%%%%%%%") 0) -}}
+          <tr>
+            {{- range split . "&&&&&&&&&&" -}}
+              <th>{{ . | safeHTML }}</th>
+            {{- end -}}
+          </tr>
+        {{- end -}}
+      </thead>
+      <tbody>
+        {{- range after 1 (split . "%%%%%%%%%%") -}}
+          <tr>
+            {{- range split . "&&&&&&&&&&" -}}
+              {{- $cell := . -}}
+              <td
+                {{- if findRE `[^\\]#rowspan="??([\d]+?)"??` . }}
+                  {{- with index (findRE `[^\\]#rowspan="??([\d]+?)"??` .) 0 }}
+                    rowspan="{{ replace (index (split . `=`) 1) `"` `` | cast.ToInt }}"
+                  {{- end }}
+                  {{- $cell = replaceRE `[^\\]#rowspan="??([\d]+?)"??` `` . -}}
                 {{- end }}
-                {{- $cell = replaceRE `[^\\]#rowspan="??([\d]+?)"??` `` . -}}
-              {{- end }}
-            >
-            {{ $cell | safeHTML }}
-            </td>
-          {{- end -}}
-        </tr>
-      {{- end -}}
-    </tbody>
-  </table>
+              >
+                {{ $cell | safeHTML }}
+              </td>
+            {{- end -}}
+          </tr>
+        {{- end -}}
+      </tbody>
+    </table>
   {{- end -}}
 {{- else -}}
   {{- errorf "table shortcode requires a non-empty inner block" -}}

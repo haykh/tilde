@@ -1,6 +1,25 @@
+@use "../colors";
+@use "../sizes";
+@use "../fonts";
+
 figure {
   width: 100%;
   position: relative;
+
+  .caption {
+    background-color: colors.$md-ref-palette-neutral20;
+  }
+
+  span.download {
+    &:hover svg {
+      opacity: 0.75;
+    }
+
+    svg {
+      color: white;
+      opacity: 0.1;
+    }
+  }
 
   span.download {
     position: absolute;
@@ -24,7 +43,6 @@ figure {
 
   .caption {
     padding: 0.2em 0.4em;
-
   }
 }
 
@@ -32,7 +50,7 @@ figure {
   position: relative;
   max-width: 100%;
 
-  & .titleimage-label {
+  .titleimage-label {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -43,6 +61,10 @@ figure {
 .gallery,
 .gallery-short {
   margin-bottom: 1rem;
+
+  .gal-item {
+    border-color: colors.$md-ref-palette-neutral10;
+  }
 }
 
 @function pow($base, $exponent) {
@@ -52,9 +74,7 @@ figure {
     @for $i from 1 through $exponent {
       $result: $result * $base;
     }
-  }
-
-  @else if $exponent < 0 {
+  } @else if $exponent < 0 {
     @for $i from 1 through -$exponent {
       $result: $result / $base;
     }
@@ -63,27 +83,24 @@ figure {
   @return $result;
 }
 
-
 $gutter: 0px;
 
 .gallery {
-
-  @media (min-width: $main-width) {
+  @media (min-width: sizes.$main-width) {
     .gal-sizer {
       width: calc(20% - #{$gutter});
     }
 
     @for $i from 1 through 3 {
-      $i_value: 20.0 * pow(2.0, $i - 1);
+      $i_value: 20 * pow(2, $i - 1);
 
       .gal-item--width#{$i} {
         width: calc(#{$i_value * 1%} - #{$gutter});
-
       }
     }
   }
 
-  @media (max-width: $main-width) {
+  @media (max-width: sizes.$main-width) {
     .gal-sizer {
       width: calc(50% - #{$gutter});
     }
@@ -99,7 +116,6 @@ $gutter: 0px;
     .gal-item--width3 {
       width: calc(50% - #{$gutter});
     }
-
   }
 }
 
@@ -130,5 +146,34 @@ $gutter: 0px;
   & img {
     display: block;
     max-width: 100%;
+  }
+}
+
+.fancybox__container {
+  font-family: fonts.$font-family-base;
+}
+
+figure .caption small {
+  font-size: 1rem;
+}
+
+.titleimage-container {
+  text-align: center;
+
+  & .titleimage-label {
+    line-height: 1;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.6);
+  }
+}
+
+figure .caption {
+  border-radius: 0 0 4px 4px;
+}
+
+.gallery,
+.gallery-short {
+  & .gal-item {
+    border-width: 2px;
+    border-style: solid;
   }
 }
