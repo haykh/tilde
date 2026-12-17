@@ -25,7 +25,7 @@ tags = ["movies", "reviews"]
   src="images/pic2.jpg"
 >}}
 
-> "From his troubled childhood, Harry has grown up into a lonely man. He lives alone, has no entertainment except playing his saxophone with jazz records (again trying to make a recording more complete). No woman has any influence over him, that’s for sure, or he wouldn’t be seen in that crappy plastic raincoat, the kind that folds up into a travel pouch."  
+> "From his troubled childhood, Harry has grown up into a lonely man. He lives alone, has no entertainment except playing his saxophone with jazz records (again trying to make a recording more complete). No woman has any influence over him, that's for sure, or he wouldn't be seen in that crappy plastic raincoat, the kind that folds up into a travel pouch."  
 [Roger Ebert](https://www.rogerebert.com/reviews/great-movie-the-conversation-1974)
 
 Такое четкое разделение миров ведется также в хичкоковском Vertigo. Тогда это все вылилось обратно на главного героя, полностью перевернув его мир изнутри. То же мы наблюдали и в Psycho, где весь фильм был основан на очень плавном и четком переходе между двумя мирами: кровавым миром, где было совершено жестокое убийство, и миром, где всего этого не было, вход в который лежал через сливное отверстие в ванной. Это же сливное отверстие детектив Коул, словно мысля в терминах убийцы-психопата Нормана Бейтса, исследовал в комнате 773, где предположительно было совершено убийство, словно пытаясь нащупать тонкие ниточки, связывающие его с тем миром.
@@ -46,7 +46,7 @@ tags = ["movies", "reviews"]
   src="images/pic5.jpg"
 >}}
 
-> ""The Conversation" comes from another time and place than today’s thrillers, which are so often simple-minded. This movie is a sadly observant character study, about a man who has removed himself from life, thinks he can observe it dispassionately at an electronic remove, and finds that all of his barriers are worthless."  
+> ""The Conversation" comes from another time and place than today's thrillers, which are so often simple-minded. This movie is a sadly observant character study, about a man who has removed himself from life, thinks he can observe it dispassionately at an electronic remove, and finds that all of his barriers are worthless."  
 [Roger Ebert](https://www.rogerebert.com/reviews/great-movie-the-conversation-1974)
 
 Дистанциирующая операторская работа Уекслера в начале с камерой телефото и параноидальная игра Джена Хэкмана дают нам замечательное ощущение разделения двух хичкоковских миров, которое Коппола так тщательно проводил своей блестящей режиссурой и сценарием. Разговор, являвшийся в течении всего фильма связующим звеном между его миром и миром внешним замолк к концу. Перевернувшись единожды в самом конце, сюжет так и остался нескончаемо вращаться, не давая зрителю понять, как же все таки следили за Коулом, или же это вообще была его паранойя. Что можно сказать точно, мир Коула более никогда не будет прежним, трансцендентальное существо приводящее за собой абстрактное чувство слежения полностью вторглось в его мир.

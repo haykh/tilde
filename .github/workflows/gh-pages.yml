@@ -34,8 +34,19 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Build toys
+        run: |
+          for d in toys/*/; do
+            [[ -f "$d/package.json" ]] || continue
+            echo "building $d"
+            (cd "$d" && npm ci && npm run build)
+          done
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

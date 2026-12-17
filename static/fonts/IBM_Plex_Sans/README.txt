@@ -12,7 +12,7 @@ This means all the styles are contained in these files:
   IBM_Plex_Sans/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf
 
 If your app fully supports variable fonts, you can now pick intermediate styles
-that aren’t available as static fonts. Not all apps support variable fonts, and
+that aren't available as static fonts. Not all apps support variable fonts, and
 in those cases you can use the static font files for IBM Plex Sans:
   IBM_Plex_Sans/static/IBMPlexSans_Condensed-Thin.ttf
   IBM_Plex_Sans/static/IBMPlexSans_Condensed-ExtraLight.ttf

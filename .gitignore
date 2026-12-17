@@ -8,3 +8,6 @@ node_modules/
 
 # Temporary lock file while building
 /.hugo_build.lock
+
+# Built toys (see toys/, built by the gh-pages workflow)
+/static/toys/

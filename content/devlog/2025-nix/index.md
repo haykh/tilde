@@ -72,7 +72,7 @@ Speaking of rebuilding the system, you will be doing that quite a lot. In fact e
 
 # Flakey NixOS
 
-It was time to step up the game. I mean, sure, having all my packages listed neatly in a list in a single `.nix` document was great already, but I kept wondering about this Flake thing everyone was talking about. To understand what Flakes are, I think we first need to understand what the `nixpkgs` is. `nixpkgs` is the giant repository that contains (almost) every package and NixOS module you use. Traditionally you'd point your system at a channel (e.g., `nixos-24.11`) and updates would move that pointer forward. That works... until it doesn't. Your workstation moves ahead, your laptop lags behind, the server is on a different minor release, and suddenly you’re juggling three subtly different worlds.
+It was time to step up the game. I mean, sure, having all my packages listed neatly in a list in a single `.nix` document was great already, but I kept wondering about this Flake thing everyone was talking about. To understand what Flakes are, I think we first need to understand what the `nixpkgs` is. `nixpkgs` is the giant repository that contains (almost) every package and NixOS module you use. Traditionally you'd point your system at a channel (e.g., `nixos-24.11`) and updates would move that pointer forward. That works... until it doesn't. Your workstation moves ahead, your laptop lags behind, the server is on a different minor release, and suddenly you're juggling three subtly different worlds.
 
 Flakes fix that by giving you two small, explicit files in your repo:
 

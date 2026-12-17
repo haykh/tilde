@@ -46,7 +46,7 @@ Ok, first, one should introduce the coordinate frame, i.e., in case of spherical
 coord = {t, r, \[Theta], \[Phi]};
 ```
 
-The `coord` name is of course not important, it’s just a notation for this particular list of the format `{*, *, *, *}`.
+The `coord` name is of course not important, it's just a notation for this particular list of the format `{*, *, *, *}`.
 
 Next we should define the metric tensor - usually square {{< katex "n\times n" true />}} matrix (i.e.  {{< katex "4\times 4" true />}}) consisted of the components of metric tensor:
 
@@ -94,11 +94,11 @@ SCurvature[metric,coord]
 ```mathematica
 EinsteinTensor[metric,coord]
 ```
-- square of Ricci tensor’s norm:
+- square of Ricci tensor's norm:
 ```mathematica
 SqRicci[metric,coord]
 ```
-- square of Riemann tensor’s norm:
+- square of Riemann tensor's norm:
 ```mathematica
 SqRiemann[metric,coord]
 ```
@@ -110,7 +110,7 @@ As an example we can consider the RWJ-metrics for a homogeneous and isotropic un
 ds^2=-c^2\mathrm{d}t^2 + a^2(t)\left[\frac{\mathrm{d}r^2}{1-kr^2}+r^2\left(\mathrm{d}\theta^2 + \sin^2{\theta}\mathrm{d}\phi^2\right)\right]
 ```
 
-Let’s first import our library, define the coordinate reference frame and metric:
+Let's first import our library, define the coordinate reference frame and metric:
 
 ```mathematica
 << GenRel.m
@@ -137,7 +137,7 @@ Ricci[met,sph] //MatrixForm
 
 SCurvature[met,sph] //Expand
 
-(* comment: 'Expand’ separates factors *)
+(* comment: 'Expand' separates factors *)
 ```
 
 ## Comments

@@ -2,6 +2,7 @@
   "name": "tilde",
   "scripts": {},
   "devDependencies": {
+    "dart-sass": "^1.25.0",
     "prettier-plugin-go-template": "^0.0.15"
   }
 }
