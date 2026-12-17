@@ -1,0 +1,275 @@
+<!doctype html><head><link rel=manifest href=/tilde/images/site.webmanifest><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=apple-mobile-web-app-capable content="yes"><meta name=apple-mobile-web-app-status-bar-style content="black-translucent"><meta name=description content="
+      ~ thoughts: no place like home
+    
+      "><link rel=icon type=image/svg+xml href=/tilde/favicon/favicon.svg><link rel=icon type=image/png href=/tilde/favicon/favicon.png><link rel=stylesheet href=/tilde/css/style.min.bc5f0a6055a8d251fa3cabf5870923587f8b2040e14017ad8217b68023fb423c.css integrity="sha256-vF8KYFWo0lH6PKv1hwkjWH+LIEDhQBetghe2gCP7Qjw=" crossorigin=anonymous><title>~/devlog/fluidsim</title><header><nav><ul><li class=nav-home><a href=https://haykh.github.io/tilde/>~/</a></li><li class="nav-home
+current"><a href=/tilde/devlog/>~/devlog</a></li><li class=nav-home><a href=/tilde/blog_en/>~/blog:en</a></li><li class=nav-home><a href=/tilde/blog_ru/>~/blog:ru</a></li><li class=nav-home><a href=/tilde/tags/>~/tags</a></li><li class=nav-extra><a href=/tilde/whoami/>whoami</a></li><li class=nav-extra><a href=/tilde/collections/>/mnt/collections</a></li></ul></nav></header></head><div class=article-meta><h1><span class=title>writing your own fluid simulator</span></h1><h2><span class=subtitle>[or]
+learning gpgpu the hard way</span></h2><span class=date>Dec 3 2025</span><p class=terms>Tags:
+<a href=/tilde/tags/science>science</a>
+<a href=/tilde/tags/code>code</a>
+<a href=/tilde/tags/diy>diy</a>
+<a href=/tilde/tags/shaders>shaders</a>
+<a href=/tilde/tags/gpu>gpu</a></p></div><div class=content-wrapper><main><div class=heading-container><h2 class=heading-anchor-lg><a href=#theory>#</a></h2><h2 class=heading-content id=theory>Theory</h2><h2 class=heading-anchor-sm><a href=#theory><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h2></div><p>First, let&rsquo;s check out the set of equations we&rsquo;re going to try to tackle. If you don&rsquo;t recognize any of the symbols here, don&rsquo;t worry, we&rsquo;ll go over each of them step by step. Here&rsquo;re the monsters:</p><div class=katex-output>$$\frac{\partial \rho}{\partial t} = -\nabla\cdot (\rho \bm{u}), \\
+\rho\frac{\partial \bm{u}}{\partial t} =
+-\underbrace{
+\rho (\bm{u}\cdot\nabla)\bm{u}
+}_{
+\text{advection}
+}
+-\underbrace{
+\nabla P
+}_{
+\text{pressure}
+} +
+\underbrace{
+\mu\nabla^2\bm{u}
+}_{
+\text{viscous diffusion}
+} +
+\underbrace{\bm{F}_{\rm ext}}_{\text{external force}}.$$</div><p>Despite these formulas looking quite indimidating at first, in essence, they&rsquo;re telling a simple story.</p><p>The first one, which is called the <em>continuity equation</em> is just telling us that the amount of matter is conserved, while the second one, also called the <em>Navier-Stokes equation</em> is just the Newton&rsquo;s second law,
+<span class="katex-output katex-output-inline">\(m\bm{a}=\bm{F}\)
+</span>, written in a slightly more complicated form.</p><blockquote><p>Bold symbols here indicate vectors:
+<span class="katex-output katex-output-inline">\(\bm{u} = (u_x, u_y, u_z)\)
+</span>. We will get to what the
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>symbol means in a bit.</p></blockquote><p>First, instead of considering a single body with mass
+<span class="katex-output katex-output-inline">\(m\)
+</span>, we consider an infinitessimally small volume of fluid with density
+<span class="katex-output katex-output-inline">\(\rho\)
+</span>, and velocity
+<span class="katex-output katex-output-inline">\(\bm{u}\)
+</span>. We want to think of a fluid as a continuous medium, so a fluid element at position
+<span class="katex-output katex-output-inline">\(\bm{x}\)
+</span>at time
+<span class="katex-output katex-output-inline">\(t\)
+</span>will have density
+<span class="katex-output katex-output-inline">\(\rho(\bm{x},t)\)
+</span>and density
+<span class="katex-output katex-output-inline">\(\bm{u}(\bm{x},t)\)
+</span>&ndash; functions of both space and time.</p><p>Thus, the rate of change in density at a location
+<span class="katex-output katex-output-inline">\(\bm{x}\)
+</span>is simply written as a partial derivative
+<span class="katex-output katex-output-inline">\(\partial \rho/\partial t\)
+</span>, while the rate of change in velocity, the acceleration, can be written as:
+<span class="katex-output katex-output-inline">\(\partial\bm{u}/\partial t\)
+</span>.</p><blockquote><p>Partial derivatives are just ways to indicate that we consider a change in function&rsquo;s value when varying one parameter, in this case
+<span class="katex-output katex-output-inline">\(t\)
+</span>, while keeping the other parameters constant, in this case
+<span class="katex-output katex-output-inline">\(\bm{x}\)
+</span>.</p></blockquote><p>The continuity equation is simply a statement about how the amount of matter changes within each fluid element: it&rsquo;s simply stating that the rate of that change
+<span class="katex-output katex-output-inline">\(\partial \rho/\partial t\)
+</span>is simply due to the fluid flowing in and out: in other words, if it flows into the neighboring element, the amount should change in the current element. Mathematically, this is written in the form of a divergence of the mass flux:
+<span class="katex-output katex-output-inline">\(\rho \bm{u}\)
+</span>.</p><blockquote><p>The
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>symbol that we use here can be thought of as differential vector operator. A differential operator, is like a function &ndash; it takes another function as an input, does some differentiation on it, and returns the result. Since
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>is a <em>vector</em> operator, it returns a vector, the components of which are some operations on the input function. An easy way to write the components of this operator is the following:
+<span class="katex-output katex-output-inline">\(\nabla = (\partial/\partial x, \partial / \partial y, \partial / \partial z)\)
+</span>.
+If you take a dot product of
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>with any other vector function, the result is just a scalar with each component of
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>applied to each component of the vector function and then summed up:</p><div class=katex-output>$$\nabla\cdot(\rho\bm{u}) = \frac{\partial \rho u_x}{\partial x} + \frac{\partial \rho u_y}{\partial y} + \frac{\partial \rho u_z}{\partial z},$$</div><p>which is also called the <em>divergence</em>. Note, that the derivatives are taken from a function
+<span class="katex-output katex-output-inline">\(\rho u_i\)
+</span>.</p></blockquote><p>There are a few different ways the velocity of the fluid (at a given position) can be changed. First of all, the fluid has pressure,
+<span class="katex-output katex-output-inline">\(P(\bm{x},t)\)
+</span>, and the misbalance of pressure on different sides of the fluid element produces a force. The direction of the force coincides with the gradient of the pressure; and so we can write that force as simply
+<span class="katex-output katex-output-inline">\(-\nabla P\)
+</span>(with a negative sign to indicate that the force is directed towards lower pressure).</p><blockquote><p>If you apply
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>to some scalar function
+<span class="katex-output katex-output-inline">\(P(\bm{x},t)\)
+</span>, you get the following vector as an output:
+$$
+\nabla P = \left(\frac{\partial P}{\partial x},~ \frac{\partial P}{\partial y},~ \frac{\partial P}{\partial z}\right),
+$$
+a vector pointing in the direction of the <em>gradient</em> (change) of the function w.r.t. each of the spatial components.</p></blockquote><p>Second, particles in different fluid elements can intermix, and because of that the velocity can effectively &ldquo;diffuse out.&rdquo; The process is also called viscosity, and the associated force is the viscous diffusion. You can think of it, as a tendency for the velocity in each fluid element to become more similar to those in neighboring fluid elements. In other words, the force that will try to do that equilibration is proportional to the gradient of the gradient of the velocity &ndash; the difference between the velocity of the current fluid element, and the mean velocity in neighboring elements. Conveniently, this can be written as
+<span class="katex-output katex-output-inline">\(\nabla^2 \bm{u}\)
+</span>, where the symbol
+<span class="katex-output katex-output-inline">\(\nabla^2\)
+</span>is called the Laplace operator. Since this intermixing is an inherent property of the fluid itself which we can&rsquo;t easily measure without modeling each individual particle, we parametrize it using a proportionality constant,
+<span class="katex-output katex-output-inline">\(\mu\)
+</span>, also called the <em>viscosity</em> of the fluid.</p><blockquote><p>You can think of the Laplace operator,
+<span class="katex-output katex-output-inline">\(\nabla^2\)
+</span>, as the dot product of the regular
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>operator with itself:
+<span class="katex-output katex-output-inline">\(\nabla^2 = \partial^2/\partial x^2 + \partial^2 / \partial y^2 + \partial^2 / \partial z^2\)
+</span>, which is a scalar (i.e. returns a scalar function when applied to another scalar function). The result of applying the Laplacian to a vector function, such as
+<span class="katex-output katex-output-inline">\(\bm{u}\)
+</span>, is another vector function, the components of which are the sum of second derivatives in all direction for each component of
+<span class="katex-output katex-output-inline">\(\bm{u}\)
+</span>:
+<span class="katex-output katex-output-inline">\(\nabla^2 \bm{u} = (\nabla^2 u_x, \nabla^2 u_y, \nabla^2 u_z)\)
+</span>, where each of the components:
+$$
+\nabla^2 u_i = \frac{\partial^2 u_i}{\partial x^2} + \frac{\partial^2 u_i}{\partial y^2} + \frac{\partial^2 u_i}{\partial z^2}.
+$$</p></blockquote><p>The velocity of the given fluid element can also be subject to &ldquo;external&rdquo; forces not part of the fluid itself, which we denoted as
+<span class="katex-output katex-output-inline">\(\bm{F}_{\rm ext}\)
+</span>.</p><p>Finally, we need to remember that we are modeling, well&mldr; a fluid&mldr; and the fluid has a tendency of flowing. Because of that, the velocity in a given element can also be simply advected away due to the motion of the fluid itself. Basically, each of the components,
+<span class="katex-output katex-output-inline">\((u_x, u_y, u_z)\)
+</span>, will change according to the gradient of each component <em>in the direction of the velocity</em>. Mathematically, this gradient in the direction of the velocity is expressed as a dot product:
+<span class="katex-output katex-output-inline">\(\bm{u}\cdot \nabla\)
+</span>&mdash; which gives us a <em>scalar</em> differential operator which we apply to the velocity itself:
+<span class="katex-output katex-output-inline">\((\bm{u}\cdot \nabla)\bm{u}\)
+</span>.</p><blockquote><p>Component-wise, this operation has the following form:</p><div class=katex-output>$$(\bm{u}\cdot \nabla)\bm{u} = \left(
+(\bm{u}\cdot \nabla)u_x,~
+(\bm{u}\cdot \nabla)u_y,~
+(\bm{u}\cdot \nabla)u_z
+\right),$$</div><p>where each of the components</p><div class=katex-output>$$(\bm{u}\cdot \nabla)u_i = u_x\frac{\partial u_i}{\partial x} + u_y\frac{\partial u_i}{\partial y} + u_z\frac{\partial u_i}{\partial z}.$$</div></blockquote><div class=heading-container><h2 class=heading-anchor-lg><a href=#simplifications>#</a></h2><h2 class=heading-content id=simplifications>Simplifications</h2><h2 class=heading-anchor-sm><a href=#simplifications><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h2></div><p>Now that we have some basic understanding of how to describe the evolution of the fluid, let&rsquo;s simplify the system a little bit. First of all, we will be considering an <em>incompressible fluid</em>, meaning a fluid the density of which is constant in both time and space. This turns out to be a pretty good approximation for most of the liquids we encounter in real life. Immediately, we see that the continuity equation simplifies a lot. In particular,
+<span class="katex-output katex-output-inline">\(\partial\rho/\partial t = 0\)
+</span>, and we can take out the density from under the divergence (since it&rsquo;s constant in space), and find</p><div class=katex-output>$$\nabla\cdot\bm{u} = 0,$$</div><p>which is also called the <em>incompressibility</em> condition. This formula is basically saying, that, since the density cannot change, anything that flows out from the current fluid element has to be balanced by whatever is flowing in from the neighboring elements and vice versa.</p><p>Let&rsquo;s also divide our Navier-Stokes equation by
+<span class="katex-output katex-output-inline">\(\rho\)
+</span>:</p><div class=katex-output>$$\frac{\partial \bm{u}}{\partial t} =
+-(\bm{u}\cdot\nabla)\bm{u}
+-\frac{1}{\rho}\nabla P +
+\nu\nabla^2\bm{u} +
+\frac{1}{\rho}\bm{F}_{\rm ext},$$</div><p>where we also denoted
+<span class="katex-output katex-output-inline">\(\nu\equiv \mu / \rho\)
+</span>(also referred to as the <em>kinematic viscosity</em>). Since we are free to pick arbitrary units for our calculations (i.e., measure coordinates, time, and velocities in an arbitrary way), let us pick some nominal length,
+<span class="katex-output katex-output-inline">\(l_0\)
+</span>, and nominal time
+<span class="katex-output katex-output-inline">\(t_0\)
+</span>, which will also give us a nominal velocity
+<span class="katex-output katex-output-inline">\(u_0\equiv l_0/t_0\)
+</span>(in the world of numerical schemes, these are often called <em>fiducial</em> quantities). We can then rewrite our equation in a dimensionless form using the following substitutions (I&rsquo;m using the same notation for normalized quantities simplify):</p><div class=katex-output>$$\nabla\to \frac{1}{l_0}\nabla,~~~\frac{\partial}{\partial t}\to \frac{1}{t_0}\frac{\partial}{\partial t},~~~\bm{u}\to u_0 \bm{u}.$$</div><p>to obtain</p><div class=katex-output>$$\frac{\partial \bm{u}}{\partial t} =
+-(\bm{u}\cdot\nabla)\bm{u}
+-\frac{1}{\rho u_0^2}\nabla P +
+\frac{\nu}{u_0 l_0}\nabla^2\bm{u} +
+\frac{l_0}{\rho u_0^2}\bm{F}_{\rm ext},$$</div><p>Notice, that each individual member in this equation is now dimensionless! We can further introduce simplifying notations to make this even more dimensionless. Notice, that the dimensionality of pressure is secretely the same as
+<span class="katex-output katex-output-inline">\(\rho u_0^2\)
+</span>which is twice the kinetic energy density (nominal). Further,
+<span class="katex-output katex-output-inline">\(l_0 \bm{F}_{\rm ext}\)
+</span>is the work per unit volume performed by an external force over the distance
+<span class="katex-output katex-output-inline">\(l_0\)
+</span>which is then divided by the nominal kinetic energy density. Even better, the ratio
+<span class="katex-output katex-output-inline">\(\mathrm{Re}\equiv u_0 l_0 / \nu\)
+</span>is a dimensionless number called the <em>Reynolds number</em>, and can be conveniently used to parametrize how viscous our fluid is (low values of
+<span class="katex-output katex-output-inline">\(\mathrm{Re}\)
+</span>correspond to highly viscous fluids). Perfect! now let&rsquo;s introduce our final set of notations, by measuring the pressure
+<span class="katex-output katex-output-inline">\(P\)
+</span>in units of nominal kinetic energy density (we put the density inside
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>, since we assume it to be constant), and the external force, in units of
+<span class="katex-output katex-output-inline">\(\rho u_0^2 / l_0\)
+</span>. We finally arrive at a fully dimensionless expression for the Navier-Stokes equation of an incompressible fluid:</p><div class=katex-output>$$\frac{\partial \bm{u}}{\partial t} =
+-(\bm{u}\cdot\nabla)\bm{u}
+-\nabla p +
+\mathrm{Re}^{-1}\nabla^2\bm{u} +
+\bm{f},$$</div><p>where
+<span class="katex-output katex-output-inline">\(p \equiv P / \rho u_0^2\)
+</span>, and
+<span class="katex-output katex-output-inline">\(\bm{f} \equiv \bm{F}_{\rm ext} l_0 / \rho u_0^2\)
+</span>. Ok, now let&rsquo;s get rid of these
+<span class="katex-output katex-output-inline">\(\nabla\)
+</span>&rsquo;s and write down everything in terms of explicit components and partial derivatives. We will be working in 2D, so we only need to worry about two components, and while we&rsquo;re at it, let&rsquo;s simplify our life with indices by introducing
+<span class="katex-output katex-output-inline">\(u\equiv u_x\)
+</span>, and
+<span class="katex-output katex-output-inline">\(v\equiv u_x\)
+</span>.</p><p>Then we can rewrite the two components of our equation explicitly:</p><div class=katex-output>$$\frac{\partial u}{\partial t} = -\left(
+u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}
+\right) -
+\frac{\partial p}{\partial x} +
+\mathrm{Re}^{-1}\left(
+\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}
+\right) + f_x, \\
+\frac{\partial v}{\partial t} = -\left(
+u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}
+\right) -
+\frac{\partial p}{\partial y} + \mathrm{Re}^{-1}\left(
+\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}
+\right) + f_y.$$</div><p>Neat, now we&rsquo;re ready to solve this bad boy numerically!</p><div class=heading-container><h2 class=heading-anchor-lg><a href=#numerical-scheme>#</a></h2><h2 class=heading-content id=numerical-scheme>Numerical scheme</h2><h2 class=heading-anchor-sm><a href=#numerical-scheme><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h2></div><p>Before formulating the scheme, let&rsquo;s think about how exactly the evolution of the fluid velocities would happen. There are two equations we need to satisfy, the Navier-Stokes equation, and the incompressibility condition:
+<span class="katex-output katex-output-inline">\(\nabla\cdot\bm{u} = 0\)
+</span>. Notice, that there is no evolution equation on the pressure; you can think of it as being an auxiliary property of the fluid, which will change over time and space in such a way to ensure incompressibility is not violated. Thus, our hope is that by reconstructing the pressure in a very specific way we can automatically satisfy the incompressibility condition without actually having to solve any additional equation.</p><p>Ok now how do we solve this thing numerically?</p><p>There are countless of different ways of doing it, some solutions have better qualities than others at a cost of efficiency (some references: <a href=https://www.cs.rpi.edu/~cutler/classes/advancedgraphics/S10/papers/harlow_welch.pdf>Harlow, & Welch (1965)</a>, <a href=https://ntrs.nasa.gov/api/citations/19870002531/downloads/19870002531.pdf>Rogers+ (1986)</a>, <a href=https://math.berkeley.edu/~chorin/chorin67.pdf>Chorin (1997)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5201324">Kocharina, & Chirkov (2026)</a>). In our case, we will rely on the so-called operator splitting (or Chorin projection) scheme. Here&rsquo;s roughly how it goes.</p><p>First, we split our space into discrete cells; I will assume that the cells have some sizes in
+<span class="katex-output katex-output-inline">\(x\)
+</span>and
+<span class="katex-output katex-output-inline">\(y\)
+</span>:
+<span class="katex-output katex-output-inline">\(\Delta x\)
+</span>,
+<span class="katex-output katex-output-inline">\(\Delta y\)
+</span>. This means, that the bottom left corner of a cell with indexes
+<span class="katex-output katex-output-inline">\((i,~j)\)
+</span>will be located at a position:
+<span class="katex-output katex-output-inline">\((x_i,~y_j) = (i\Delta x,~j\Delta y)\)
+</span>. We will also advance in discrete timesteps separated by an interval of
+<span class="katex-output katex-output-inline">\(\Delta t\)
+</span>, meaning that each timestep will describe the condition of our fluid at time
+<span class="katex-output katex-output-inline">\(t_n = n \Delta t\)
+</span>(where
+<span class="katex-output katex-output-inline">\(n\)
+</span>is a positive whole number).</p><p>We will keep track of the pressure at each timestep
+<span class="katex-output katex-output-inline">\(n\)
+</span>for each cell
+<span class="katex-output katex-output-inline">\((i,~j)\)
+</span>in the center, denoting:</p><div class=katex-output>$$p^{i+1/2,~j+1/2;~n} \equiv p(x_i+\Delta x/2,~y_j + \Delta y/2;~t_n).$$</div><p>Instead of keepin track of the velocities in the same location, turns out it is more convenient to stagger them, storing the values on the edges of each cell:</p><div class=katex-output>$$u^{i,~j+1/2;~n} \equiv u(x_i,~y_j + \Delta y/2;~t_n),\\
+v^{i+1/2,~j;~n} \equiv v(x_i + \Delta x/2,~y_j;~t_n).$$</div><p>Here&rsquo;s what it looks like:</p><figure class=figure style="margin:0 auto"><img srcset="/tilde/devlog/2025/fluidsim/images/fig1_hu12892457283341558987.webp 320w, /tilde/devlog/2025/fluidsim/images/fig1_hu15539196316100648742.webp 768w, /tilde/devlog/2025/fluidsim/images/fig1_hu4341312004850791006.webp 900w" sizes="(max-width: 768px) calc(60vw - 24px), (max-width: 900px) calc(60vw - 24px), 540px" alt=fig1 style=max-width:60% class=image src=/tilde/devlog/2025/fluidsim/images/fig1_hu4341312004850791006.webp height=516>
+<a href=/tilde/devlog/2025/fluidsim/images/fig1.png aria-label="Download fig1.png" download=fig1.png><span class=download><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 512 512" width="1em"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v242.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3.0s-12.5 32.8.0 45.3l128 128c12.5 12.5 32.8 12.5 45.3.0l128-128c12.5-12.5 12.5-32.8.0-45.3s-32.8-12.5-45.3.0L288 274.7V32zM64 352c-35.3.0-64 28.7-64 64v32c0 35.3 28.7 64 64 64h384c35.3.0 64-28.7 64-64v-32c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5.0L165.5 352H64zm368 56a24 24 0 110 48 24 24 0 110-48z"/></svg></span></a></figure><p>There is a reason why it makes sense to discretize it this way, and we will get back to it, but for now let&rsquo;s talk about timestepping.</p><div class=heading-container><h3 class=heading-anchor-lg><a href=#time-discretization>#</a></h3><h3 class=heading-content id=time-discretization>Time discretization</h3><h3 class=heading-anchor-sm><a href=#time-discretization><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h3></div><p>As mentioned, we will be using the so-called Chorin projection method, which splits the update of the velocity into two parts. First, we ignore the pressure term and find an intermediate velocity, which we will denote as
+<span class="katex-output katex-output-inline">\(u^*\)
+</span>, and
+<span class="katex-output katex-output-inline">\(v^*\)
+</span>, using an explicit forward scheme:</p><div class=katex-output>$$\frac{u^*-u^n}{\Delta t} = -\left(
+u^n\frac{\partial u^n}{\partial x} + v^n\frac{\partial u^n}{\partial y}
+\right) +
+\mathrm{Re}^{-1}\left(
+\frac{\partial^2 u^n}{\partial x^2} + \frac{\partial^2 u^n}{\partial y^2}
+\right) + f_x, \\
+\frac{v^*-v^n}{\Delta t} = -\left(
+u^n\frac{\partial v^n}{\partial x} + v^n\frac{\partial v^n}{\partial y}
+\right) + \mathrm{Re}^{-1}\left(
+\frac{\partial^2 v^n}{\partial x^2} + \frac{\partial^2 v^n}{\partial y^2}
+\right) + f_y.$$</div><p>We will then use pressure (nominally, at time
+<span class="katex-output katex-output-inline">\(t_{n+1}\)
+</span>) to find the velocity at a new timestep:</p><div class=katex-output>$$\frac{u^{n+1}-u^*}{\Delta t} = -\frac{\partial p^{n+1}}{\partial x}, \\
+\frac{v^{n+1}-v^*}{\Delta t} = -\frac{\partial p^{n+1}}{\partial y}.$$</div><p>Where do we get the
+<span class="katex-output katex-output-inline">\(p^{n+1}\)
+</span>? Now remember, our goal is to make sure that the divergence of the velocity at
+<span class="katex-output katex-output-inline">\(t_{n+1}\)
+</span>is zero. As of this point, the divergence of the intermediate velocity,
+<span class="katex-output katex-output-inline">\(\bm{u}^*\equiv (u^*, v^*)\)
+</span>is, in general, not zero. So to get the proper pressure to correct for it, we can take the divergence of the equations above, assuming that
+<span class="katex-output katex-output-inline">\(\nabla\cdot\bm{u}^{n+1}=0\)
+</span>. We then get a parabolic Poisson&rsquo;s equation on the pressure:</p><div class=katex-output>$$\nabla^2 p^{n+1} = \frac{1}{\Delta t}\nabla\cdot \bm{u}^*.$$</div><p>So in short, the time-stepping scheme advances in the following way:</p><ol><li>We first find the intermediate velocity using the explicit scheme ignoring the pressure.</li><li>We then solve the Poisson&rsquo;s equation on pressure using the intermediate velocity.</li><li>Then we correct the velocity using the newly found pressure to make the resulting velocity field divergence free.</li></ol><div class=heading-container><h3 class=heading-anchor-lg><a href=#spatial-discretization>#</a></h3><h3 class=heading-content id=spatial-discretization>Spatial discretization</h3><h3 class=heading-anchor-sm><a href=#spatial-discretization><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h3></div><p>We can now discretize the derivatives for step (1), and write down the equation for the unknown intermediate velocity components (all terms are taken at time
+<span class="katex-output katex-output-inline">\(t_{n}\)
+</span>):</p><div class=katex-output>$$\frac{{\color{cyan}u^{*~i,~j+1/2}} - u^{i,~j+1/2}}{\Delta t} = -
+\left(
+u^{i,~j+1/2} \mathcal{D}_x^{i,~j+1/2}(u)+
+\tilde{v}^{i,~j+1/2} \mathcal{D}_y^{i,~j+1/2}(u)
+\right)
++ \mathrm{Re}^{-1} \mathcal{L}^{i,~j+1/2}(u)
++ f_x, \\
+\frac{{\color{cyan}v^{*~i+1/2,~j}} - v^{i+1/2,~j}}{\Delta t} =
+-\left(
+\tilde{u}^{i+1/2,~j} \mathcal{D}_x^{i+1/2,~j}(v) +
+v^{i+1/2,~j} \mathcal{D}_y^{i+1/2,~j}(v)
+\right)
++ \mathrm{Re}^{-1} \mathcal{L}^{i+1/2,~j}(u)
++ f_y.$$</div><p>Where we used shorthand notations for the central derivatives and the laplacians (moving forward, let&rsquo;s assume
+<span class="katex-output katex-output-inline">\(\Delta x=\Delta y \equiv h\)
+</span>):</p><div class=katex-output>$$\mathcal{D}_x^{i,~j}(a)\equiv \frac{a^{i+1,~j}-a^{i-1,~j}}{2h},\\
+\mathcal{D}_y^{i,~j}(a)\equiv \frac{a^{i,~j+1}-a^{i,~j-1}}{2h},\\
+\mathcal{L}^{i,~j}(a)\equiv \frac{a^{i+1,~j}+a^{i-1,~j}+a^{i,~j+1}+a^{i,~j-1}-4a^{i,~j}}{h^2}.$$</div><p>Note, that there are quantities with a tilde
+<span class="katex-output katex-output-inline">\(\tilde{u}\)
+</span>, and
+<span class="katex-output katex-output-inline">\(\tilde{v}\)
+</span>&mdash; these are not stored in proper places, and have to be interpolated from the know values:</p><div class=katex-output>$$\tilde{u}^{i+1/2,~j} \equiv \frac{1}{4}\left(
+u^{i,~j+1/2} + u^{i+1,~j+1/2} + u^{i,~j-1/2} + u^{i+1,~j-1/2}
+\right),\\
+\tilde{v}^{i,~j+1/2} \equiv \frac{1}{4}\left(
+v^{i+1/2,~j} + v^{i+1/2,~j+1} + v^{i-1/2,~j} + v^{i-1/2,~j+1}
+\right).$$</div><p>The corrector step is discretized trivially, because of our choice of storing pressures half-staggered w.r.t. the velocities:</p><div class=katex-output>$$\frac{{\color{cyan}u^{i,~j+1/2;~n+1}}-u^{*~i,~j+1/2}}{\Delta t} = - \frac{p^{i+1/2,~j+1/2} - p^{i-1/2,~j+1/2}}{h},\\
+\frac{{\color{cyan}v^{i+1/2,~j;~n+1}}-v^{*~i+1/2,~j}}{\Delta t} = - \frac{p^{i+1/2,~j+1/2} - p^{i+1/2,~j-1/2}}{h},\\$$</div><p>Where the pressures are nominally assumed to be at
+<span class="katex-output katex-output-inline">\(n+1\)
+</span>(even though at this point it really doesn&rsquo;t matter, since the pressure is just used for the correction of incompressibility). And finally, for the Poisson step we simply have:</p><div class=katex-output>$$\frac{p^{i+3/2,~j+1/2} + p^{i-1/2,~j+1/2} + p^{i+1/2,~j+3/2} + p^{i+1/2,~j-1/2} - 4 {\color{cyan}p^{i+1/2,~j+1/2}}}{h^2}=\frac{1}{\Delta t}\frac{u^{*~i+1,~j+1/2}- u^{*~i,~j+1/2} + v^{*~i+1/2,~j+1}- v^{*~i+1/2,~j}}{h},\\$$</div><p>In all these equations, I highlighted the unknown terms with the <em style=color:cyan>cyan</em>; for the Poisson&rsquo;s case, we will be solving the equation iteratively.</p><div class=heading-container><h3 class=heading-anchor-lg><a href=#boundary-conditions>#</a></h3><h3 class=heading-content id=boundary-conditions>Boundary conditions</h3><h3 class=heading-anchor-sm><a href=#boundary-conditions><svg aria-hidden="true" class="hi-svg-inline" fill="currentcolor" height="1em" viewBox="0 0 640 512" width="1em"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6 31.5 31.5 31.5 82.5.0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5.0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5 50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0 27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5.0L60.2 244.3z"/></svg></a></h3></div><p>We will impose very simple boundary conditions on our walls. First of all, since nothing can flow into and out of the walls, the normal component of the velocity has to be zero:
+<span class="katex-output katex-output-inline">\(\bm{u}\cdot\hat{\bm{n}} = 0\)
+</span>, where
+<span class="katex-output katex-output-inline">\(\hat{\bm{n}}\)
+</span>is a normal vector to the wall. This also implies that the pressure gradient in the direction of the wall is zero, or
+<span class="katex-output katex-output-inline">\(\partial p/\partial \hat{\bm{n}}=0\)
+</span>. Furthermore, we will impose a no-slip condition, by requiring that the velocity component parallel to the wall vanishes. Since the parallel components are not stored, we will instead assume the interpolated value is zero, yielding that the sum of components of the neighboring velocity components is zero. For instance, for the vertical wall at
+<span class="katex-output katex-output-inline">\(i=i_L\)
+</span>(where
+<span class="katex-output katex-output-inline">\(i_L\)
+</span>is the index of the cell touching the left wall):</p><div class=katex-output>$$v^{i_L+1/2,~j}+v^{i_L-1/2,~j} = 0.$$</div><a class=back-to-top href=https://haykh.github.io/tilde/>cd ~</a>
+<a class="back-to-top pull-right" href=#>gg</a></main></div><footer>&ndash; <a href=https://github.com/haykh>@morninbru</a></footer><link rel=stylesheet href=/tilde/css/katex.css><script src=/tilde/js/katex.js defer onload=renderMathInElement(document.body)></script></body></html>
