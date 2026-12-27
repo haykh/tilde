@@ -1,0 +1,2 @@
+# Blog post images stored via Git LFS
+content/blog_en/2019-roadtrip-usa/*.jpg filter=lfs diff=lfs merge=lfs -text

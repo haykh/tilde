@@ -19,74 +19,74 @@ You know that I hate traveling right? You might also know that I love doing thin
 _Trip route shown above. Impressive, eh?_ 
 
 {{< titleimage 
-  src="https://live.staticflickr.com/65535/48524334046_3f1028d0a6_o_d.jpg" 
+  src="48524334046_3f1028d0a6_o.jpg" 
   label="Along the Blue Ridge parkway"
 >}}
 
 Blue Ridge is basically a National park (with a free entrance!) spanning across a few Eastern states. It goes along Appalachian mountains threaded by a neat two-way car road (called Blue Ridge parkway) which you can drive through while enjoying the views or parking near the trails and overlooks. There are hiking trails, climbing trails, local museums exposing the life and culture of the first settlers in this area.
 
 {{< gallery
-  "https://live.staticflickr.com/65535/48524501212_c936316610_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524501137_97db6951da_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524334721_6fea219b41_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524334516_722a568aad_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524334421_e58f579d81_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524500587_1c6872ffb3_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524500357_7c363dfe4b_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524499462_448fd6fca4_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524499887_e429c1420b_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524499827_08ab1a638c_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524499717_a2db0263e0_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524333211_6956d23bc3_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524333136_7e3a67dd60_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332746_2addd1d611_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332586_bafe03d621_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524499072_f469775872_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332401_17fa3d57b3_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332281_f35eb170ba_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332021_f83e900bcf_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524332141_1ecd113089_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524497892_99803f8565_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524331086_57b349073a_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524331026_1882bde9e4_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524330966_f6ff081ecb_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524330501_303665ebd3_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524496467_defe19a591_k_d.jpg"
+  "48524501212_c936316610_k.jpg"
+  "48524501137_97db6951da_k.jpg"
+  "48524334721_6fea219b41_k.jpg"
+  "48524334516_722a568aad_k.jpg"
+  "48524334421_e58f579d81_k.jpg"
+  "48524500587_1c6872ffb3_k.jpg"
+  "48524500357_7c363dfe4b_k.jpg"
+  "48524499462_448fd6fca4_k.jpg"
+  "48524499887_e429c1420b_k.jpg"
+  "48524499827_08ab1a638c_k.jpg"
+  "48524499717_a2db0263e0_k.jpg"
+  "48524333211_6956d23bc3_k.jpg"
+  "48524333136_7e3a67dd60_k.jpg"
+  "48524332746_2addd1d611_k.jpg"
+  "48524332586_bafe03d621_k.jpg"
+  "48524499072_f469775872_k.jpg"
+  "48524332401_17fa3d57b3_k.jpg"
+  "48524332281_f35eb170ba_k.jpg"
+  "48524332021_f83e900bcf_k.jpg"
+  "48524332141_1ecd113089_k.jpg"
+  "48524497892_99803f8565_k.jpg"
+  "48524331086_57b349073a_k.jpg"
+  "48524331026_1882bde9e4_k.jpg"
+  "48524330966_f6ff081ecb_k.jpg"
+  "48524330501_303665ebd3_k.jpg"
+  "48524496467_defe19a591_k.jpg"
 >}}
 
-{{< titleimage src="https://live.staticflickr.com/65535/48524330301_937d3658d1_k_d.jpg" label="Great Smoky Mountains" >}}
+{{< titleimage src="48524330301_937d3658d1_k.jpg" label="Great Smoky Mountains" >}}
 
 Just like the Blue Ridge, Smoky Mountains is another National park across the Appalachian mountains with a few roads threading it through and lots of natural wonders and overlooks. And, yes, they really are smoky, especially in the morning.
 
 {{< gallery 
-  "https://live.staticflickr.com/65535/48524330326_eea7e6c644_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524496202_2b87c661f0_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524496147_e553e17fa7_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524330031_7af22b9357_k_d.jpg"
+  "48524330326_eea7e6c644_k.jpg"
+  "48524496202_2b87c661f0_k.jpg"
+  "48524496147_e553e17fa7_k.jpg"
+  "48524330031_7af22b9357_k.jpg"
 >}}
 
 Along with the great nature, you can also see the actual (partially conserved) houses and farms of the [first settlers](https://www.wikiwand.com/en/Cades_Cove#/European_settlement) in this area called the Cades Cove.
 
 {{< gallery 
-  "https://live.staticflickr.com/65535/48524329996_93bf9f999b_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524495922_5c70cd5662_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524329761_d361a065a6_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524329691_8ba3369069_k_d.jpg"
+  "48524329996_93bf9f999b_k.jpg"
+  "48524495922_5c70cd5662_k.jpg"
+  "48524329761_d361a065a6_k.jpg"
+  "48524329691_8ba3369069_k.jpg"
 >}}
 
-{{< titleimage src="https://live.staticflickr.com/65535/48524329081_0eaba81958_k_d.jpg" label="Niagara Falls" >}}
+{{< titleimage src="48524329081_0eaba81958_k.jpg" label="Niagara Falls" >}}
 
 I think this sight doesn't need an introduction. Although you might think that crowds of tourists from all over the world and an overall money-making environment completely abolishes the purity and wilderness of this beast, that's not quite true. Once you stand right below even the smallest of the fall, the rest of the world goes away, leaving you one-on-one with a primal power of this eternal creation. It's sort of ironic and powerful, that the nature itself disallows you from capturing that emotion and spirit when you're standing either on the boat (Maid of the Myst) or down on the stairs below the American Falls. Anyway, I would suggest you forget for a moment about trying to photograph the beast and just enjoy its power.
 
 {{< gallery 
-  "https://live.staticflickr.com/65535/48524495512_7a7452e142_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524329446_8be77586a4_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524329406_b209a1241b_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524495382_ab70eb1082_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524495267_afa3d7afcb_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524495147_f52545d1d8_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524329011_26d4ba091f_k_d.jpg"
-  "https://live.staticflickr.com/65535/48524494962_291d5c1c61_k_d.jpg"
+  "48524495512_7a7452e142_k.jpg"
+  "48524329446_8be77586a4_k.jpg"
+  "48524329406_b209a1241b_k.jpg"
+  "48524495382_ab70eb1082_k.jpg"
+  "48524495267_afa3d7afcb_k.jpg"
+  "48524495147_f52545d1d8_k.jpg"
+  "48524329011_26d4ba091f_k.jpg"
+  "48524494962_291d5c1c61_k.jpg"
 >}}
 
 ## Few final thoughts and tips
