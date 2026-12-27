@@ -5,6 +5,7 @@ date = "2025-12-03"
 blog = "devlog"
 tags = ["science", "code", "diy", "shaders", "gpu"]
 dither = false
+draft = true
 +++
 
 ## Theory

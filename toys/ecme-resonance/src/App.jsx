@@ -45,7 +45,7 @@ const U_MAX = 5;
 const uFromSlider = (v) => U_MIN * (U_MAX / U_MIN) ** v;
 const sliderFromU = (u) => Math.log(u / U_MIN) / Math.log(U_MAX / U_MIN);
 
-const NPAR = String.raw`n_\parallel`;
+const NPAR = String.raw`n_\parallel\equiv ck_\parallel/\omega`;
 const RATIO = String.raw`\omega_c/\omega`;
 const RESONANCE = String.raw`\gamma - n_\parallel u_\parallel = s\,\dfrac{\omega_c}{\omega}, \qquad \gamma = \sqrt{1 + u_\perp^2 + u_\parallel^2}`;
 const DRIVE = String.raw`\hat{D} f_0 = \dfrac{\gamma - n_\parallel u_\parallel}{u_\perp}\dfrac{\partial f_0}{\partial u_\perp} + n_\parallel \dfrac{\partial f_0}{\partial u_\parallel}`;
@@ -166,7 +166,7 @@ export default function App() {
           <div className="group">
             <h2>Wave</h2>
             <Slider
-              label={<>Parallel refractive index <Tex>{NPAR}</Tex></>}
+              label={<><Tex>{NPAR}</Tex></>}
               value={n}
               display={n.toFixed(2)}
               min={0}
@@ -175,7 +175,7 @@ export default function App() {
               onChange={setN}
             />
             <Slider
-              label={<>Frequency ratio <Tex>{RATIO}</Tex></>}
+              label={<><Tex>{RATIO}</Tex></>}
               value={ratio}
               display={ratio.toFixed(3)}
               min={0.5}
@@ -192,8 +192,13 @@ export default function App() {
               step={1}
               onChange={setSMax}
             />
+          </div>
+
+          <div className="group">
+            <h2>Distribution</h2>
+            <Segmented options={DIST_KINDS} value={distKind} onChange={setDistKind} />
             <Slider
-              label={<>View range <Tex>{String.raw`|u| \le`}</Tex></>}
+              label={<>Plot range <Tex>{String.raw`|u| \le`}</Tex></>}
               value={uSlider}
               display={U < 1 ? U.toFixed(2) : U.toFixed(1)}
               min={0}
@@ -201,11 +206,6 @@ export default function App() {
               step={0.001}
               onChange={setUSlider}
             />
-          </div>
-
-          <div className="group">
-            <h2>Distribution</h2>
-            <Segmented options={DIST_KINDS} value={distKind} onChange={setDistKind} />
             {showDist && (
               <>
                 <Slider

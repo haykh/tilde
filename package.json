@@ -1,8 +1,10 @@
 {
   "name": "tilde",
-  "scripts": {},
+  "scripts": {
+    "dev": "bash -c 'trap \"kill 0\" EXIT; for d in toys/*/; do [ -f \"$d/package.json\" ] || continue; (cd \"$d\" && { [ -d node_modules ] || npm ci; } && npx vite build --watch --logLevel warn) & done; hugo server'"
+  },
   "devDependencies": {
-    "dart-sass": "^1.25.0",
-    "prettier-plugin-go-template": "^0.0.15"
+    "prettier-plugin-go-template": "^0.0.15",
+    "sass-embedded": "^2.3.0"
   }
 }

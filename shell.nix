@@ -10,7 +10,7 @@ pkgs.mkShell rec {
     gotools
     hugo
     prettier-plugin-go-template
-    taplo
+    tombi
     vscode-langservers-extracted
     yaml-language-server
     typescript-language-server
